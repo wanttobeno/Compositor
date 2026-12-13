@@ -2,12 +2,18 @@ import AppKit
 
 /// The Blur tool's modes. Smudge and Liquify push the active layer's pixels around under the brush.
 /// The Brush tool's modes.
-nonisolated enum BrushToolMode: String, CaseIterable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum BrushToolMode: String, CaseIterable, Sendable {
     case paint = "Paint"
     case erase = "Erase"
 }
 
-nonisolated enum BlurToolMode: String, CaseIterable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum BlurToolMode: String, CaseIterable, Sendable {
     case liquify = "Liquify"
     case blur = "Blur"
     case smudge = "Smudge"
@@ -16,7 +22,7 @@ nonisolated enum BlurToolMode: String, CaseIterable, Sendable {
 /// A Smudge or Liquify stroke in progress. It works on the active layer as the canvas shows it, at document size,
 /// changing it dab by dab; the canvas shows that working copy in place of the layer. When the stroke ends, the result
 /// is painted into the layer's own pixels along the stroke's path (see `EditorSession.finishWarp`).
-final class WarpStroke {
+@MainActor final class WarpStroke {
     let layer: ImageLayer
     let mode: BlurToolMode
     let diameter: CGFloat
@@ -226,7 +232,7 @@ final class WarpStroke {
 }
 
 extension EditorSession {
-    func beginWarp(at point: CGPoint) {
+    @MainActor func beginWarp(at point: CGPoint) {
         guard canPaint, !isMaskSelected, let active = activeLayer, let document else {
             brushError = isMaskSelected ? "Smudge and Liquify work on a layer's pixels, not its mask." : paintRefusal
             return
@@ -249,7 +255,7 @@ extension EditorSession {
     /// Puts the finished Smudge or Liquify result into the layer's pixels, as one undo step: copied in over the area
     /// the stroke reached, which is the only place it changed anything. Replaying the stroke with a solid tip to copy
     /// it, as this once did, was most of the wait on letting go of a big brush.
-    func finishWarp() {
+    @MainActor func finishWarp() {
         guard let warp = warpStroke else { return }
         warpStroke = nil
         brushRevision += 1

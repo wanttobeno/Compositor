@@ -1,11 +1,17 @@
 import Foundation
 import CoreGraphics
 
-nonisolated enum CanvasUnit: String, CaseIterable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum CanvasUnit: String, CaseIterable, Sendable {
     case pixels = "Pixels", percent = "Percent", inches = "Inches", centimeters = "Centimeters"
 }
 
-nonisolated struct CanvasSizeDraft {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct CanvasSizeDraft {
     let originalWidth: Int
     let originalHeight: Int
     let resolution: Double
@@ -59,7 +65,10 @@ nonisolated struct CanvasSizeDraft {
     }
 }
 
-nonisolated struct CanvasSizeOptions: Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct CanvasSizeOptions: Sendable {
     let width: Int
     let height: Int
     var anchor = 4 // Row-major, top-left through bottom-right.
@@ -75,7 +84,10 @@ nonisolated struct CanvasSizeOptions: Sendable {
     }
 }
 
-nonisolated struct CanvasExtensionColor: Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct CanvasExtensionColor: Sendable {
     let red: CGFloat
     let green: CGFloat
     let blue: CGFloat

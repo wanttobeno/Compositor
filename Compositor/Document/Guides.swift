@@ -2,7 +2,10 @@ import CoreGraphics
 import Foundation
 
 /// A user-placed alignment line. Horizontal guides sit at a document Y; vertical at a document X.
-nonisolated struct CanvasGuide: Codable, Equatable, Sendable, Hashable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct CanvasGuide: Codable, Equatable, Sendable, Hashable {
     enum Axis: String, Codable, Sendable { case horizontal, vertical }
     var id: UUID
     var axis: Axis
@@ -131,7 +134,7 @@ struct GuideDrag: Equatable {
 extension EditorSession {
     /// Cyan, as Photoshop's default guide color.
     static let guideColor = CGColor(srgbRed: 0, green: 1, blue: 1, alpha: 0.9)
-    static let guideHitDistance: CGFloat = 5
+    nonisolated static let guideHitDistance: CGFloat = 5
 
     var canClearGuides: Bool { document.map { !$0.guides.isEmpty } ?? false }
     var canEditGuides: Bool {

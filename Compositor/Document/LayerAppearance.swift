@@ -1,7 +1,10 @@
 import Foundation
 import CoreGraphics
 
-nonisolated enum LayerBlendMode: String, Codable, CaseIterable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum LayerBlendMode: String, Codable, CaseIterable, Sendable {
     case normal = "Normal"
     case darken = "Darken", multiply = "Multiply", colorBurn = "Color Burn"
     case linearBurn = "Linear Burn"

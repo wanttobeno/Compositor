@@ -4,6 +4,7 @@ import Testing
 
 /// The app hosts these tests, and an update out since this build would stop them with Sparkle's alert, so the app
 /// doesn't check for updates while it does.
+@MainActor
 struct UpdateCheckTests {
     @Test func theTestHostKnowsItRunsTests() {
         #expect(CompositorApplicationDelegate.runsTests)

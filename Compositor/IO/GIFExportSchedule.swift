@@ -1,7 +1,10 @@
 import Foundation
 
 /// A shared export clock, in 10 ms GIF ticks. Shorter tracks hold their final frame.
-nonisolated struct GIFExportSchedule {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct GIFExportSchedule {
     struct Track {
         let layer: ProjectLayerRecord
         let animation: GIFAnimation

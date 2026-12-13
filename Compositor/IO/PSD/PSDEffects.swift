@@ -3,7 +3,10 @@ import Foundation
 
 /// A Photoshop layer's effects (its `lfx2` descriptor, or `lmfx` when it has several of one kind), as the layer
 /// effects Compositor has, with a line for each part that couldn't come across.
-nonisolated enum PSDEffects {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum PSDEffects {
     struct Result {
         var effects: LayerEffects
         var notes: [String]

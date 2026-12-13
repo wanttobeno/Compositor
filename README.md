@@ -93,8 +93,8 @@ AI apps that speak MCP, such as ChatGPT, Claude and Claude Code, can work in Com
 
 ## Requirements
 
-- macOS 26.0 or later on a Mac with Apple silicon
-- Xcode 26 or later (to build from source)
+- macOS 15.5 or later on a Mac with Apple silicon
+- Xcode 16.1 or later (to build from source)
 
 ## Translations
 

@@ -34,9 +34,10 @@ struct LensEffectsTests {
     @Test func anamorphicFlareStreaksSidewaysInBlue() throws {
         let original = try night(), flared = try run { $0.effect = .anamorphicFlare; $0.flareAmount = 80 }
         let beside = try color(flared, 300, 120), above = try color(flared, 200, 30)
-        #expect(beside[2] > (try color(original, 300, 120))[2] + 10, "the streak reaches across: \(beside)")
+        let originalBeside = try color(original, 300, 120), originalAbove = try color(original, 200, 30)
+        #expect(beside[2] > originalBeside[2] + 10, "the streak reaches across: \(beside)")
         #expect(beside[2] > beside[0], "and is blue: \(beside)")
-        #expect(above == (try color(original, 200, 30)), "but not up: \(above)")
+        #expect(above == originalAbove, "but not up: \(above)")
     }
 
     @Test func anamorphicFlareKeepsTheLightsColorWithoutBlue() throws {
@@ -71,31 +72,40 @@ struct LensEffectsTests {
             let flared = try PixelFilter.run(FilterJob(kind: .lensEffects, image: light, settings: settings, scale: 1, selection: nil, mapping: .identity))
             return (try color(flared, 280, 120))[2] - (try color(light, 280, 120))[2]
         }
-        #expect(try streak(75) > 8, "below the light: it flares")
-        #expect(try streak(95) <= 1, "above it: nothing")
+        let belowThreshold = try streak(75), aboveThreshold = try streak(95)
+        #expect(belowThreshold > 8, "below the light: it flares")
+        #expect(aboveThreshold <= 1, "above it: nothing")
     }
 
     @Test func starburstSpikesAlongItsAngle() throws {
         let original = try night(), starred = try run { $0.effect = .starburst; $0.starAngle = 0; $0.starPoints = 4; $0.starAmount = 100 }
         // Four points at 0°: spikes left, right, up and down; none on the diagonal.
-        #expect((try color(starred, 240, 120))[1] > (try color(original, 240, 120))[1] + 10)
-        #expect((try color(starred, 200, 70))[1] > (try color(original, 200, 70))[1] + 10)
-        #expect((try color(starred, 240, 70))[1] <= (try color(original, 240, 70))[1] + 2)
+        let right = try color(starred, 240, 120), originalRight = try color(original, 240, 120)
+        let top = try color(starred, 200, 70), originalTop = try color(original, 200, 70)
+        let diagonal = try color(starred, 240, 70), originalDiagonal = try color(original, 240, 70)
+        #expect(right[1] > originalRight[1] + 10)
+        #expect(top[1] > originalTop[1] + 10)
+        #expect(diagonal[1] <= originalDiagonal[1] + 2)
     }
 
     @Test func mistGlowsAroundTheLightWithoutBrighteningThePicture() throws {
         let original = try night(), misted = try run { $0.effect = .mist; $0.mistStrength = 80 }
-        #expect((try color(misted, 225, 120))[1] > (try color(original, 225, 120))[1] + 5, "a halo beside the light")
-        #expect((try color(misted, 10, 10))[1] <= (try color(original, 10, 10))[1] + 3, "far corners barely lift")
+        let halo = try color(misted, 225, 120), originalHalo = try color(original, 225, 120)
+        let corner = try color(misted, 10, 10), originalCorner = try color(original, 10, 10)
+        #expect(halo[1] > originalHalo[1] + 5, "a halo beside the light")
+        #expect(corner[1] <= originalCorner[1] + 3, "far corners barely lift")
     }
 
     @Test func prismGhostsASharpCopy() throws {
         let original = try night()
         // Pushed left by a quarter of the width: the light's copy lands 100 pixels left of it, and stays crisp.
         let ghosted = try run { $0.effect = .prism; $0.prismAngle = 180; $0.prismOffset = 25; $0.prismCopies = 1; $0.prismAmount = 100 }
-        #expect((try color(ghosted, 100, 120))[1] > (try color(original, 100, 120))[1] + 20)
-        #expect((try color(ghosted, 70, 120)) == (try color(original, 70, 120)), "a sharp copy, not a smear")
-        #expect((try color(ghosted, 300, 120)) == (try color(original, 300, 120)), "the other side is untouched")
+        let copy = try color(ghosted, 100, 120), originalCopy = try color(original, 100, 120)
+        let leftEdge = try color(ghosted, 70, 120), originalLeftEdge = try color(original, 70, 120)
+        let rightEdge = try color(ghosted, 300, 120), originalRightEdge = try color(original, 300, 120)
+        #expect(copy[1] > originalCopy[1] + 20)
+        #expect(leftEdge == originalLeftEdge, "a sharp copy, not a smear")
+        #expect(rightEdge == originalRightEdge, "the other side is untouched")
     }
 
     @Test func prismBothWaysEchoesOnEachSide() throws {
@@ -122,8 +132,9 @@ struct LensEffectsTests {
             }
             return apart
         }
-        #expect(try split(0) == 0, "crisp")
-        #expect(try split(100) >= 4, "fringed")
+        let crisp = try split(0), fringed = try split(100)
+        #expect(crisp == 0, "crisp")
+        #expect(fringed >= 4, "fringed")
     }
 
     @Test func prismCopiesEchoFartherOut() throws {
@@ -133,16 +144,19 @@ struct LensEffectsTests {
             let image = try run { $0.effect = .prism; $0.prismCopies = copies; $0.prismOffset = 10; $0.prismAmount = 100 }
             return (try color(image, 85, 120))[1] - (try color(original, 85, 120))[1]
         }
-        #expect(try echo(1) <= 2)
-        #expect(try echo(3) > 10)
+        let oneCopy = try echo(1), threeCopies = try echo(3)
+        #expect(oneCopy <= 2)
+        #expect(threeCopies > 10)
     }
 
     @Test func bokehOpensTheLightIntoABrightDisc() throws {
         let original = try night()
         // A radius of 3% of 400 pixels, 12: inside it the light spreads evenly; well past it, nothing.
         let blurred = try run { $0.effect = .bokeh; $0.bokehRadius = 3; $0.bokehRing = 0 }
-        #expect((try color(blurred, 200, 135))[1] > (try color(original, 200, 135))[1] + 40, "the disc reaches past the light")
-        #expect((try color(blurred, 200, 160))[1] <= (try color(original, 200, 160))[1] + 2, "but not far past its radius")
+        let inside = try color(blurred, 200, 135), originalInside = try color(original, 200, 135)
+        let outside = try color(blurred, 200, 160), originalOutside = try color(original, 200, 160)
+        #expect(inside[1] > originalInside[1] + 40, "the disc reaches past the light")
+        #expect(outside[1] <= originalOutside[1] + 2, "but not far past its radius")
     }
 
     @Test func ovalBokehIsTallerThanWide() throws {

@@ -326,7 +326,8 @@ struct TiledLayerTests {
         let photo = try #require(context.makeImage())
         session.insert(ImportedImage(image: photo, thumbnail: photo, name: "Photo"))
         let index = try #require(session.document?.layers.firstIndex { $0.id == session.activeLayerID })
-        var transform = try #require(session.document?.layers[index].transform)
+        let layer = try #require(session.document?.layers[index])
+        var transform = layer.transform
         transform.origin = CGPoint(x: -3, y: 9)
         transform.size = CGSize(width: 1518, height: 2028)
         transform.rotation = rotation

@@ -1,7 +1,10 @@
 import Foundation
 import CoreGraphics
 
-nonisolated struct ImageSizeOptions: Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct ImageSizeOptions: Sendable {
     var width: Int
     var height: Int
     var resolution: Double

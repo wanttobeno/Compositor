@@ -2,7 +2,10 @@ import CoreGraphics
 import Foundation
 
 /// The Move tool's Align and Distribute commands, as in Photoshop.
-nonisolated enum LayerAlignment: String, CaseIterable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum LayerAlignment: String, CaseIterable, Sendable {
     case left = "Left Edges", horizontalCenter = "Horizontal Centers", right = "Right Edges"
     case top = "Top Edges", verticalCenter = "Vertical Centers", bottom = "Bottom Edges"
 
@@ -30,7 +33,10 @@ nonisolated enum LayerAlignment: String, CaseIterable, Sendable {
     }
 }
 
-nonisolated enum LayerDistribution: String, CaseIterable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum LayerDistribution: String, CaseIterable, Sendable {
     case horizontalCenters = "Horizontal Centers", verticalCenters = "Vertical Centers"
     case horizontalSpacing = "Horizontal Spacing", verticalSpacing = "Vertical Spacing"
 
@@ -121,7 +127,7 @@ extension EditorSession {
     var canAlignLayers: Bool { canEditLayersOnceTransformCommitted && transformEdit?.corners == nil && !selectedLayerIDs.isEmpty }
     var canDistributeLayers: Bool { canAlignLayers && selectedLayerIDs.count > 2 }
 
-    func alignLayers(_ alignment: LayerAlignment) {
+    @MainActor func alignLayers(_ alignment: LayerAlignment) {
         commitTransform()
         let items = alignmentItems
         guard let document, !items.isEmpty else { return }
@@ -132,7 +138,7 @@ extension EditorSession {
         move(items, by: items.map { alignment.offset(of: $0.box, to: target) }, name: "Align " + alignment.rawValue)
     }
 
-    func distributeLayers(_ distribution: LayerDistribution) {
+    @MainActor func distributeLayers(_ distribution: LayerDistribution) {
         commitTransform()
         let items = alignmentItems
         guard items.count > 2 else { return }

@@ -3,7 +3,10 @@ import CoreGraphics
 
 /// Immutable, normalized layer-local coverage. Regular grayscale images use white
 /// for reveal, black for hide, and intermediate gray for soft coverage.
-nonisolated struct LayerMask: Equatable, @unchecked Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct LayerMask: Equatable, @unchecked Sendable {
     let asset: ImportedImage
     var isEnabled = true
     /// Where the mask sits on the document once it has been moved apart from its layer; nil while it covers the
@@ -130,7 +133,10 @@ nonisolated struct LayerMask: Equatable, @unchecked Sendable {
 
 /// Masks resampled into their layers' grids (`LayerMask.clipImage`), so redraws reuse them; the least recently used
 /// go beyond a few entries or a pixel budget.
-nonisolated final class MaskPlacementCache: @unchecked Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+final class MaskPlacementCache: @unchecked Sendable {
     static let shared = MaskPlacementCache()
     private struct Entry {
         let mask: CGImage
@@ -172,7 +178,10 @@ nonisolated final class MaskPlacementCache: @unchecked Sendable {
 /// layers inside are drawn straight onto what is below, never composited as a unit — so a
 /// folder mask applies to each of those layers, multiplied with the layer's own mask and the
 /// masks of any folders further out (Core Graphics multiplies nested mask clips).
-nonisolated struct FolderMaskClip {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct FolderMaskClip {
     let image: CGImage
     let transform: LayerTransform
 

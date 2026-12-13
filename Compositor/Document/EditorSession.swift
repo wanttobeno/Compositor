@@ -117,6 +117,7 @@ private struct GIFLayerTimelineState {
 }
 
 @Observable
+@MainActor
 final class EditorSession {
     var skipsInitialClipboardCanvasSize = false
     var document: CanvasDocument?
@@ -588,7 +589,7 @@ final class EditorSession {
               let minY = points.map(\.y).min(), let maxY = points.map(\.y).max() else { return nil }
         return LayerTransform(origin: CGPoint(x: minX, y: minY), size: CGSize(width: max(1, maxX - minX), height: max(1, maxY - minY)))
     }
-    func selectLayer(_ id: UUID?) {
+    @MainActor func selectLayer(_ id: UUID?) {
         effectSelection = nil
         if id != activeLayerID, !finishText() { return }
         guard brushStroke == nil, warpStroke == nil, levels == nil else { return }
@@ -597,7 +598,7 @@ final class EditorSession {
         revealActiveLayer()
         if tool == .shape { adoptShapeKindFromSelection() }
     }
-    func selectTool(_ value: NavigationTool) {
+    @MainActor func selectTool(_ value: NavigationTool) {
         if tool != value, !finishText() { return }
         guard !isProjectBusy, brushStroke == nil, warpStroke == nil, levels == nil else { return }
         if tool != value { commitTransform(); cancelCrop(); resolveGradient(); cancelLasso(); cancelShape() }
@@ -669,7 +670,7 @@ final class EditorSession {
         transformEdit?.draft = value
     }
     /// Option-drag duplicates selected roots with their descendants and drags the copies.
-    func beginDuplicateTransform() {
+    @MainActor func beginDuplicateTransform() {
         guard transformDuplicate == nil, let primary = activeLayerID else { return }
         commitTransform()
         guard canTransform else { return }
@@ -687,7 +688,7 @@ final class EditorSession {
         selectLayers(copies, primary: activeLayerID)
         beginTransform(persistent: false)
     }
-    func commitTransform() {
+    @MainActor func commitTransform() {
         snapGuides = ([], [])
         blendPreview = nil
         finishOpacityEdit()
@@ -775,13 +776,13 @@ final class EditorSession {
     }
     /// Option-arrow with the Move tool: a copy of the selected layers, moved by the arrow's step, as an Option-drag
     /// makes, in one undo step.
-    func duplicateAndNudgeLayer(dx: CGFloat, dy: CGFloat) {
+    @MainActor func duplicateAndNudgeLayer(dx: CGFloat, dy: CGFloat) {
         beginDuplicateTransform()
         guard transformDuplicate != nil else { return }
         nudgeLayer(dx: dx, dy: dy)
         commitTransform()
     }
-    func nudgeLayer(dx: CGFloat, dy: CGFloat) {
+    @MainActor func nudgeLayer(dx: CGFloat, dy: CGFloat) {
         let alreadyEditing = transformEdit != nil
         if !alreadyEditing { beginTransform(persistent: false) }
         guard var value = transformEdit?.draft else { return }
@@ -1455,7 +1456,7 @@ final class EditorSession {
 
     /// `emptyLayer` starts the canvas with a selected blank "Layer 1", as File > New does.
     /// `background`: white or black fills the first layer, named Background as in Photoshop; nil leaves it transparent.
-    func createDocument(width: Int, height: Int, emptyLayer: Bool = false, resolution: Double = 72, background: CGColor? = nil) {
+    @MainActor func createDocument(width: Int, height: Int, emptyLayer: Bool = false, resolution: Double = 72, background: CGColor? = nil) {
         guard !isProjectBusy, !isImporting, (1...DocumentLimits.maxSide).contains(width), (1...DocumentLimits.maxSide).contains(height) else { return }
         commitTransform()
         beginEdit("New Canvas")

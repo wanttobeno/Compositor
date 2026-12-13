@@ -158,7 +158,8 @@ import Testing
     @Test func duplicatingABaseWithItsClippedLayerMakesASecondStack() throws {
         let s = EditorSession(); s.createDocument(width: 2, height: 2)
         s.insert(try asset([255, 255, 0, 0])); s.insert(try asset([255, 255, 255, 255], color: 0))
-        let base = try #require(s.document?.layers[0].id), clipped = try #require(s.document?.layers[1].id)
+        let originals = try #require(s.document?.layers)
+        let base = originals[0].id, clipped = originals[1].id
         #expect(s.linkMask(source: base, target: clipped))
         s.selectLayers([base, clipped], primary: clipped)
         s.duplicateActiveLayer()

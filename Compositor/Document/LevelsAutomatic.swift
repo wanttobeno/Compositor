@@ -1,7 +1,13 @@
 import AppKit
 
-nonisolated enum LevelsSample: String, CaseIterable { case black = "Black", gray = "Gray", white = "White" }
-nonisolated enum LevelsAuto: String, CaseIterable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum LevelsSample: String, CaseIterable { case black = "Black", gray = "Gray", white = "White" }
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum LevelsAuto: String, CaseIterable {
     case contrast = "Contrast", color = "Color", neutral = "Color + neutral midtones"
     func settings(histogram: [[Double]]) -> LevelsSettings {
         var result = LevelsSettings()

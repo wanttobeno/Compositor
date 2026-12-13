@@ -2,7 +2,10 @@ import Compression
 import CoreGraphics
 import Foundation
 
-nonisolated struct PSDCrop: Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct PSDCrop: Sendable {
     let x: Int
     let y: Int
     let width: Int
@@ -11,7 +14,10 @@ nonisolated struct PSDCrop: Sendable {
 
 /// Unpacks Photoshop layer channels from Adobe’s 2019 Photoshop File Formats
 /// Specification (Image Data, compression 0 raw, 1 PackBits, 2 ZIP and 3 ZIP with prediction).
-nonisolated enum PSDChannelCoder {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum PSDChannelCoder {
     /// A channel's bytes, `bytesPerSample` to a pixel: 2 in a 16-bit file, each sample big-endian as stored. Raw and
     /// PackBits work on bytes, so a 16-bit row is just twice as many of them.
     static func decode(compression: Int, width: Int, height: Int, data: Data, largeDocument: Bool = false,

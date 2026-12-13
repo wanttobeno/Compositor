@@ -3,7 +3,10 @@ import SwiftUI
 import CoreImage
 import AVFoundation
 
-nonisolated struct MovieLink: Codable, Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct MovieLink: Codable, Equatable, Sendable {
     let bookmark: Data
     let duration: Double
     var seconds: Double

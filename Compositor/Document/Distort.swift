@@ -5,7 +5,10 @@ import CoreImage
 /// Layer transforms are affine, so a distortion is previewed live and, on Apply, the pixels (and
 /// mask) are resampled into the new shape — as Photoshop does for pixel layers — leaving an
 /// ordinary axis-aligned layer over the shape's bounds.
-nonisolated enum DistortWarp {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum DistortWarp {
     /// The transform's corners in handle order: top-left, top-right, bottom-right, bottom-left.
     static func corners(of transform: LayerTransform) -> [CGPoint] {
         [CGPoint(x: 0, y: 0), CGPoint(x: 1, y: 0), CGPoint(x: 1, y: 1), CGPoint(x: 0, y: 1)].map(transform.point)
@@ -346,7 +349,7 @@ extension EditorSession {
     }
 
     /// Apply for a distortion: each distorted layer's pixels and mask are resampled into its shape, as one undo step.
-    func commitDistort(_ edit: TransformEdit, corners shape: [CGPoint]) {
+    @MainActor func commitDistort(_ edit: TransformEdit, corners shape: [CGPoint]) {
         distortPreviewCache = [:]
         defer { distortEffectsCache = [:] }
         let ids = edit.group.map { Array($0.originals.keys) } ?? [edit.layerID]

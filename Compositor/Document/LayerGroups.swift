@@ -1,6 +1,9 @@
 import Foundation
 
-nonisolated enum LayerHierarchy {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum LayerHierarchy {
     struct Entry {
         let layer: ProjectLayerRecord
         let depth: Int
@@ -58,7 +61,10 @@ nonisolated enum LayerHierarchy {
 /// shows at 25%, while the layer itself still reads 50% in the panel. Folders are pass-through —
 /// what's inside is drawn straight onto what is below, never composited as a unit — so the
 /// folder's opacity is applied to each of those layers rather than to the folder as a whole.
-nonisolated enum LayerOpacity {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum LayerOpacity {
     static func effective(_ own: Double, parent: UUID?,
                           folder: (UUID) -> (opacity: Double, parentID: UUID?)?) -> Double {
         var opacity = own, id = parent, depth = 0
@@ -81,7 +87,10 @@ extension ImageLayer {
             imageFile: asset?.file(for: id), parentID: parentID, isGroup: isGroup, opacity: opacity, blendMode: blendMode, maskFile: mask == nil ? nil : "\(id.uuidString).mask.png", maskEnabled: mask?.isEnabled, maskSourceID: maskSourceID, adjustment: adjustment, maskPlacement: mask?.placement, maskLinked: mask?.isLinked)
     }
 }
-nonisolated extension ProjectLayerRecord {
+#if compiler(>=6.2)
+nonisolated
+#endif
+extension ProjectLayerRecord {
     /// The opacity this layer is drawn at, folders included (see LayerOpacity).
     func effectiveOpacity(in byID: [UUID: ProjectLayerRecord]) -> Double {
         LayerOpacity.effective(opacity ?? 1, parent: parentID) { byID[$0].map { ($0.opacity ?? 1, $0.parentID) } }
@@ -106,7 +115,10 @@ extension CanvasDocument {
 /// The layer hierarchy worked out from only what shapes it — each layer's id, folder, and visibility — and kept until
 /// one of those changes. The canvas asks for it several times on every event; rebuilt each time from whole layer
 /// records, a document of hundreds of layers spent most of its time on it.
-nonisolated enum LayerOrder {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum LayerOrder {
     struct Node: Equatable {
         let id: UUID
         let parentID: UUID?
@@ -156,7 +168,7 @@ nonisolated enum LayerOrder {
 }
 
 extension EditorSession {
-    func selectLayers(_ ids: Set<UUID>, primary: UUID?) {
+    @MainActor func selectLayers(_ ids: Set<UUID>, primary: UUID?) {
         effectSelection = nil
         if ids != selectedLayerIDs, !finishText() { return }
         guard brushStroke == nil else { return }
@@ -180,7 +192,7 @@ extension EditorSession {
     }
 
     /// Cmd-Shift-click on the canvas: adds a layer to the selection, or takes it out again when it is already in it.
-    func extendSelection(with id: UUID) {
+    @MainActor func extendSelection(with id: UUID) {
         guard canEditLayers || transformEdit != nil, document?.layers.contains(where: { $0.id == id }) == true else { return }
         var ids = selectedLayerIDs
         if ids.contains(id), ids.count > 1 {
@@ -245,7 +257,7 @@ extension EditorSession {
     /// Reverses Group from Layers: the folder's direct children take its place among its own siblings, in the
     /// order they had inside it, and the folder goes. Its own opacity, blend mode, mask and effects are
     /// discarded along with it, as Photoshop's Ungroup does.
-    func ungroupLayers() {
+    @MainActor func ungroupLayers() {
         guard canUngroupLayers, let group = activeLayer, let document else { return }
         let childIDs = Set(document.layers.filter { $0.parentID == group.id }.map(\.id))
         var children = document.layers.filter { childIDs.contains($0.id) }
@@ -295,7 +307,7 @@ extension EditorSession {
         if let parent = group.parentID { collapsedGroupIDs.remove(parent) }
         endEdit()
     }
-    func toggleGroupExpansion(_ id: UUID) {
+    @MainActor func toggleGroupExpansion(_ id: UUID) {
         guard !isProjectBusy, document?.layers.first(where: { $0.id == id })?.isGroup == true else { return }
         if collapsedGroupIDs.contains(id) { collapsedGroupIDs.remove(id) }
         else {

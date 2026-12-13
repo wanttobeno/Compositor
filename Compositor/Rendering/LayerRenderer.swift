@@ -1,7 +1,10 @@
 import CoreGraphics
 
 /// Draws into a top-left coordinate system, shared by the canvas and export.
-nonisolated enum LayerRenderer {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum LayerRenderer {
     static func draw(_ image: CGImage, transform: LayerTransform, center: CGPoint,
                      scale: CGFloat = 1, opacity: Double = 1, blendMode: LayerBlendMode = .normal, mask: CGImage? = nil, in context: CGContext) {
         let width = transform.size.width * scale

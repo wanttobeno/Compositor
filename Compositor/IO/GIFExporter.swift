@@ -3,7 +3,10 @@ import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
 
-nonisolated struct GIFExportOptions: Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct GIFExportOptions: Equatable, Sendable {
     var loopsForever = true
     var keepsTransparency = true
     var red: CGFloat = 1
@@ -11,7 +14,10 @@ nonisolated struct GIFExportOptions: Equatable, Sendable {
     var blue: CGFloat = 1
 }
 
-nonisolated enum GIFExportError: LocalizedError {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum GIFExportError: LocalizedError {
     case tooLarge, invalidTimeline
 
     var errorDescription: String? {
@@ -24,7 +30,10 @@ nonisolated enum GIFExportError: LocalizedError {
 }
 
 /// Only the encoded bytes and one decoded preview cross actors; their image is immutable.
-nonisolated struct GIFExportResult: @unchecked Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct GIFExportResult: @unchecked Sendable {
     let data: Data
     let preview: CGImage
     let durations: [TimeInterval]

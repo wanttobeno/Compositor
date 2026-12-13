@@ -189,7 +189,7 @@ import QuartzCore
     /// place by the GPU, in order with everything else it does to that texture. Written straight into the texture's
     /// memory instead, a tile isn't seen on every GPU — a virtual machine's keeps its own copy, and parts of the texture
     /// came out empty.
-    private final class TileWrites {
+    @MainActor private final class TileWrites {
         let renderer: GPUCanvasRenderer
         let texture: MTLTexture
         let mask: Bool
@@ -512,7 +512,10 @@ final class MetalCanvasView: NSView {
     }
 }
 
-nonisolated enum GPUBlend {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum GPUBlend {
     /// `top` composited over `bottom` in `mode`.
     static func blend(_ top: CIImage, over bottom: CIImage, mode: LayerBlendMode) -> CIImage {
         guard let name = filterName(mode) else { return top.composited(over: bottom) }
@@ -554,7 +557,10 @@ nonisolated enum GPUBlend {
     }
 }
 
-nonisolated enum GPUAdjustment {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum GPUAdjustment {
     /// `image` adjusted, laid out in frame pixels: `scale` frame pixels per document pixel, and `mapping` from document
     /// pixels to the frame (for Grain, whose pattern belongs to the document).
     /// `hdr`: the document has an HDR layer, so what's below may be brighter than white. Exposure then works on its full

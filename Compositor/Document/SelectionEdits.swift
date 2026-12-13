@@ -1,7 +1,10 @@
 import AppKit
 
 /// Carries a CGImage out of a detached task.
-nonisolated private struct Box: @unchecked Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+private struct Box: @unchecked Sendable {
     let image: CGImage
     init(_ image: CGImage) { self.image = image }
 }
@@ -42,7 +45,10 @@ final class PixelMove {
 }
 
 extension EditorSession {
-    nonisolated enum FillSource: Sendable { case foreground, background }
+    #if compiler(>=6.2)
+    nonisolated
+    #endif
+    enum FillSource: Sendable { case foreground, background }
 
     /// Whether the active layer (or its mask) can take a fill or clear right now.
     var canEditPixels: Bool { canPaint }

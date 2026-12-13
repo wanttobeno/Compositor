@@ -61,7 +61,7 @@ extension EditorSession {
         return stroke
     }
     /// `pressure` is a pen's, 0–1; nil for a mouse or trackpad, which presses fully.
-    func beginBrush(at point: CGPoint, pressure: CGFloat? = nil) {
+    @MainActor func beginBrush(at point: CGPoint, pressure: CGFloat? = nil) {
         // Spot Healing and Clone Stamp rework image pixels; they have nothing to do on a mask.
         if tool == .blur, blurMode != .blur { beginWarp(at: point); return }
         guard tool == .brush || tool == .blur || (tool.isBrushTool && !isMaskSelected) else { return }
@@ -132,7 +132,7 @@ extension EditorSession {
             brushRevision += 1
         } catch { cancelBrush(); brushError = error.localizedDescription }
     }
-    func continueBrush(at point: CGPoint, pressure: CGFloat? = nil) {
+    @MainActor func continueBrush(at point: CGPoint, pressure: CGFloat? = nil) {
         if let warpStroke { warpStroke.append(point); lastBrushPoint?.point = point; brushRevision += 1; return }
         guard let brushStroke else { return }
         brushPointer = point
@@ -245,7 +245,7 @@ extension EditorSession {
     }
     /// Called directly by mouse-up, before the next input event can be handled.
     @discardableResult
-    func finishBrushImmediately() -> Bool {
+    @MainActor func finishBrushImmediately() -> Bool {
         if warpStroke != nil {
             guard !isProjectBusy else { return false }
             finishWarp()

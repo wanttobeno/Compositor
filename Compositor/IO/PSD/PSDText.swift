@@ -8,7 +8,10 @@ import Foundation
 /// The engine dictionary inside `EngineData` supplies the font, size, color,
 /// tracking, leading and alignment. Anything this model cannot represent
 /// (vertical text, shear, uneven scale) stays a raster.
-nonisolated enum PSDText {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum PSDText {
     struct Source: Sendable {
         var style: LayerTextStyle
         var notes: [String]
@@ -277,7 +280,10 @@ nonisolated enum PSDText {
     }
 }
 
-private nonisolated enum Engine {
+#if compiler(>=6.2)
+nonisolated
+#endif
+private enum Engine {
     case number(Double)
     case bool(Bool)
     case string(String)
@@ -328,7 +334,10 @@ private nonisolated func dictionary(in data: Data, at start: Int) -> Engine? {
     return .dict(items)
 }
 
-private nonisolated struct EngineCursor {
+#if compiler(>=6.2)
+nonisolated
+#endif
+private struct EngineCursor {
     let bytes: [UInt8]
     var index = 0
 
@@ -510,7 +519,10 @@ private nonisolated struct EngineCursor {
     }
 }
 
-nonisolated enum PSDDescriptorValue {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum PSDDescriptorValue {
     case text(String)
     case number(Double)
     case enumeration(String)
@@ -519,7 +531,10 @@ nonisolated enum PSDDescriptorValue {
     case list([PSDDescriptorValue])
 }
 
-nonisolated extension Dictionary where Key == String, Value == PSDDescriptorValue {
+#if compiler(>=6.2)
+nonisolated
+#endif
+extension Dictionary where Key == String, Value == PSDDescriptorValue {
     func string(_ key: String) -> String? {
         if case .text(let text) = self[key] { return text }
         return nil
@@ -545,7 +560,10 @@ nonisolated extension Dictionary where Key == String, Value == PSDDescriptorValu
 }
 
 /// Descriptor walker from the same specification (class and keys are length-prefixed, or 4 bytes when the length is 0).
-nonisolated struct PSDDescriptorReader {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct PSDDescriptorReader {
     let data: Data
     var offset = 0
     var remaining: Int { data.count - offset }

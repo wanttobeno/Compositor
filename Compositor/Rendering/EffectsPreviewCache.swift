@@ -5,7 +5,12 @@ import AppKit
 /// starts is skipped; one already rendering finishes and is shown, so a drag keeps the canvas moving.
 @MainActor
 final class EffectsPreviewCache {
-    nonisolated private final class Request: @unchecked Sendable {
+    nonisolated init() {}
+
+    #if compiler(>=6.2)
+    nonisolated
+    #endif
+    private final class Request: @unchecked Sendable {
         let id = UUID()
         let image: CGImage
         let mask: CGImage?
@@ -50,7 +55,10 @@ final class EffectsPreviewCache {
                 && effects == other.effects && sideLimit == other.sideLimit
         }
     }
-    nonisolated private struct Result: @unchecked Sendable {
+    #if compiler(>=6.2)
+    nonisolated
+    #endif
+    private struct Result: @unchecked Sendable {
         let image: CGImage
         let inset: CGFloat
         /// Set only on a seeded result: where that image belongs on the document, which an inset can't express

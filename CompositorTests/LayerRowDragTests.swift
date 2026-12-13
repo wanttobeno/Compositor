@@ -107,7 +107,9 @@ import Testing
         let after = names(rig.session)
         #expect(after.first == before[2], "the dragged layer should be first: \(after)")
         for (index, data) in shots.enumerated() where index == 1 || index == 3 || index == shots.count - 1 {
+            #if compiler(>=6.2)
             Attachment.record(data, named: "drag-step-\(index).png")
+            #endif
         }
     }
 
@@ -241,7 +243,8 @@ import Testing
     @Test func optionDraggingAClippingStackCopiesIt() throws {
         let rig = try rig(layers: 2)
         defer { rig.window.orderOut(nil) }
-        let base = try #require(rig.session.document?.layers[0].id), clipped = try #require(rig.session.document?.layers[1].id)
+        let originals = try #require(rig.session.document?.layers)
+        let base = originals[0].id, clipped = originals[1].id
         #expect(rig.session.linkMask(source: base, target: clipped))
         RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.05))
         let coordinator = try #require(rig.table.delegate as? NativeLayerList.Coordinator)

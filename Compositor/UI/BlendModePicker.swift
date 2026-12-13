@@ -17,7 +17,9 @@ struct BlendModePicker: NSViewRepresentable {
         button.action = #selector(Coordinator.choose(_:))
         button.setAccessibilityLabel("Blend mode")
         // A capsule like the SwiftUI buttons and menus (`roundedControls`), which don't reach this AppKit pop-up.
-        button.borderShape = .capsule
+#if compiler(>=6.2)
+        if #available(macOS 26.0, *) { button.borderShape = .capsule }
+#endif
         return button
     }
     /// As wide as it's offered. Left to itself, the pop-up insists on the width of its longest mode, wider than a
@@ -66,7 +68,7 @@ struct BlendModePicker: NSViewRepresentable {
                 self.session.previewBlendMode(nil, for: nil)
             }
         }
-        @objc func choose(_ button: NSPopUpButton) {
+        @MainActor @objc func choose(_ button: NSPopUpButton) {
             guard session.activeLayerID == layerID,
                   let mode = highlightedMode ?? button.selectedItem.flatMap({ LayerBlendMode(rawValue: $0.title) }) else { return }
             session.setLayerBlendMode(mode)

@@ -1,10 +1,25 @@
 import AppKit
 
-nonisolated enum CameraRawCurvePage: String, CaseIterable, Sendable { case parametric = "Parametric", point = "Point" }
-nonisolated enum CameraRawPointChannel: String, CaseIterable, Sendable { case rgb = "RGB", red = "Red", green = "Green", blue = "Blue" }
-nonisolated enum CameraRawMixerPage: String, CaseIterable, Sendable { case hsl = "HSL", color = "Color", point = "Point Color" }
-nonisolated enum CameraRawMixerTab: String, CaseIterable, Sendable { case hue = "Hue", saturation = "Saturation", luminance = "Luminance" }
-nonisolated enum CameraRawGradePage: String, CaseIterable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum CameraRawCurvePage: String, CaseIterable, Sendable { case parametric = "Parametric", point = "Point" }
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum CameraRawPointChannel: String, CaseIterable, Sendable { case rgb = "RGB", red = "Red", green = "Green", blue = "Blue" }
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum CameraRawMixerPage: String, CaseIterable, Sendable { case hsl = "HSL", color = "Color", point = "Point Color" }
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum CameraRawMixerTab: String, CaseIterable, Sendable { case hue = "Hue", saturation = "Saturation", luminance = "Luminance" }
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum CameraRawGradePage: String, CaseIterable, Sendable {
     case threeWay = "Three-Way", shadows = "Shadows", midtones = "Midtones", highlights = "Highlights", global = "Global"
 }
 
@@ -16,7 +31,10 @@ struct CameraRawDrag {
 }
 
 /// Parametric regions and point curves. Amounts are −100…100. Curve points use 0…1 on both axes.
-nonisolated struct CameraRawCurveSettings: Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct CameraRawCurveSettings: Equatable, Sendable {
     var shadows: Double = 0
     var darks: Double = 0
     var lights: Double = 0
@@ -155,7 +173,10 @@ nonisolated struct CameraRawCurveSettings: Equatable, Sendable {
 }
 
 /// Eight color families, each with hue, saturation, and luminance shifts of −100…100.
-nonisolated struct CameraRawMixerSettings: Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct CameraRawMixerSettings: Equatable, Sendable {
     static let names = ["Reds", "Oranges", "Yellows", "Greens", "Aquas", "Blues", "Purples", "Magentas"]
     static let centers = [0.0, 30.0, 60.0, 120.0, 180.0, 240.0, 270.0, 300.0]
     var hue = Array(repeating: 0.0, count: 8)
@@ -200,7 +221,10 @@ nonisolated struct CameraRawMixerSettings: Equatable, Sendable {
 }
 
 /// One picked color and how far its adjustment reaches.
-nonisolated struct CameraRawPointColor: Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct CameraRawPointColor: Equatable, Sendable {
     var hue: Double = 0
     var saturation: Double = 0
     var luminance: Double = 0
@@ -228,7 +252,10 @@ nonisolated struct CameraRawPointColor: Equatable, Sendable {
 }
 
 /// Four color wheels plus how the three tonal wheels overlap and which end they favor.
-nonisolated struct CameraRawGradingSettings: Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct CameraRawGradingSettings: Equatable, Sendable {
     var shadows = CameraRawGradeWheel()
     var midtones = CameraRawGradeWheel()
     var highlights = CameraRawGradeWheel()
@@ -257,7 +284,10 @@ nonisolated struct CameraRawGradingSettings: Equatable, Sendable {
     }
 }
 
-nonisolated struct CameraRawGradeWheel: Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct CameraRawGradeWheel: Equatable, Sendable {
     var hue: Double = 0
     var saturation: Double = 0
     var luminance: Double = 0
@@ -268,7 +298,10 @@ nonisolated struct CameraRawGradeWheel: Equatable, Sendable {
     }
 }
 
-nonisolated extension CameraRawSettings {
+#if compiler(>=6.2)
+nonisolated
+#endif
+extension CameraRawSettings {
     /// Curve, Color Mixer and Color Grading run over a composed table (or no change, when there's none yet), so they
     /// cost a pixel nothing more than the lookup it makes already.
     func foldingColor(into composed: [Float]?) -> [Float]? {

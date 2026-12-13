@@ -1,7 +1,10 @@
 import CoreGraphics
 import Foundation
 
-nonisolated struct PSDImport: @unchecked Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct PSDImport: @unchecked Sendable {
     let width: Int
     let height: Int
     let resolution: Double
@@ -9,7 +12,10 @@ nonisolated struct PSDImport: @unchecked Sendable {
     let conversions: [PSDConversion]
 }
 
-nonisolated enum PSDDocumentBuilder {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum PSDDocumentBuilder {
     static func assets(from document: PSDDocument) throws -> [UUID: ImportedImage] {
         var result: [UUID: ImportedImage] = [:]
         for record in document.layers {

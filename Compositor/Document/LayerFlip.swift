@@ -21,7 +21,7 @@ extension EditorSession {
     /// Flips the selected layer about its own middle — or several selected layers, or a folder's contents, about
     /// the middle of the box around them — as one undo step. Masks follow the link: a linked mask flips with its
     /// layer, an unlinked one stays where it is.
-    func flipLayers(horizontally: Bool) {
+    @MainActor func flipLayers(horizontally: Bool) {
         commitTransform()
         guard canTransform, let document else { return }
         let members: [ImageLayer]
@@ -52,7 +52,7 @@ extension EditorSession {
 
     /// Flips the whole canvas: every layer, folder and placed mask, and the selection, mirrored across its middle,
     /// as one undo step.
-    func flipCanvas(horizontally: Bool) {
+    @MainActor func flipCanvas(horizontally: Bool) {
         commitTransform()
         cancelCrop()
         guard canEditLayers, let document else { return }

@@ -15,7 +15,10 @@ extension UTType {
     static let radianceHDR = UTType("public.radiance") ?? .image
 }
 
-nonisolated struct ProjectManifest: Codable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct ProjectManifest: Codable, Sendable {
     /// The format version new saves write.
     static let current = 24
     /// Every version `load` accepts: each one a release has written (1 through `current`), and 27 from the
@@ -36,7 +39,10 @@ nonisolated struct ProjectManifest: Codable, Sendable {
     var guides: [CanvasGuide]? = nil
 }
 
-nonisolated struct ProjectLayerRecord: Codable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct ProjectLayerRecord: Codable, Sendable {
     let id: UUID
     let name: String
     var isVisible: Bool
@@ -64,7 +70,10 @@ nonisolated struct ProjectLayerRecord: Codable, Sendable {
     var movie: MovieLink? = nil
 }
 
-nonisolated struct ProjectGIFRecord: Codable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct ProjectGIFRecord: Codable, Sendable {
     let sourceFile: String
     let selectedFrameIndex: Int
     var geometry: GIFFrameGeometry? = nil
@@ -99,7 +108,10 @@ nonisolated struct ProjectGIFRecord: Codable, Sendable {
     }
 }
 
-nonisolated struct ProjectGIFTimingRecord: Codable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct ProjectGIFTimingRecord: Codable, Sendable {
     var mode: GIFDelayMode
     var uniformDelay: TimeInterval
     var frameDelays: [ProjectGIFDelayRecord]
@@ -123,17 +135,26 @@ nonisolated struct ProjectGIFTimingRecord: Codable, Sendable {
     }
 }
 
-nonisolated struct ProjectGIFDelayRecord: Codable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct ProjectGIFDelayRecord: Codable, Sendable {
     let index: Int
     let duration: TimeInterval
 }
 
-nonisolated struct ProjectGIFPixelsRecord: Codable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct ProjectGIFPixelsRecord: Codable, Sendable {
     let index: Int
     let imageFile: String
 }
 
-nonisolated struct ProjectSnapshot: @unchecked Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct ProjectSnapshot: @unchecked Sendable {
     // Snapshot dictionaries are value copies; their CGImages and GIF sources are immutable across actors.
     let manifest: ProjectManifest
     let images: [UUID: ImportedImage]
@@ -141,7 +162,10 @@ nonisolated struct ProjectSnapshot: @unchecked Sendable {
     var animations: [UUID: GIFAnimation] = [:]
 }
 
-nonisolated enum ProjectError: LocalizedError {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum ProjectError: LocalizedError {
     case invalid, version(Int), missingImage, tooLarge, encode
     var errorDescription: String? {
         switch self {

@@ -28,29 +28,35 @@ final class ColorRangeEdit {
     var hasColors: Bool { !include.isEmpty }
 }
 
-private nonisolated struct ColorRangeJob: @unchecked Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+private struct ColorRangeJob: @unchecked Sendable {
     let image: CGImage
     let include: [UInt8], exclude: [UInt8]
     let fuzziness: Int32, invert: Bool
 }
 
-private nonisolated struct ColorRangeResult: @unchecked Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+private struct ColorRangeResult: @unchecked Sendable {
     var path: CGPath?
     var preview: CGImage?
     var error: Error?
 }
 
 extension EditorSession {
-    var canSelectColorRange: Bool { document != nil && colorRange == nil && canEditSelection }
+    @MainActor var canSelectColorRange: Bool { document != nil && colorRange == nil && canEditSelection }
 
-    func beginColorRange() {
+    @MainActor func beginColorRange() {
         guard canSelectColorRange, let document, let image = selectionSample(document, sampleAllLayers: true) else { return }
         colorRange = ColorRangeEdit(image: image, original: selection)
     }
 
     /// A click on the canvas while the panel is open. Shift adds the color and Option takes it away, whichever
     /// eyedropper is chosen.
-    func sampleColorRange(at point: CGPoint, shift: Bool, option: Bool) {
+    @MainActor func sampleColorRange(at point: CGPoint, shift: Bool, option: Bool) {
         guard let edit = colorRange, let color = Self.color(in: edit.image, at: point) else { return }
         switch option ? .remove : shift ? .add : edit.sampleMode {
         case .replace: edit.include = color; edit.exclude = []
@@ -62,7 +68,7 @@ extension EditorSession {
 
     /// Matches the image against the picked colors off the main thread and shows the result as the selection, without
     /// an undo step. A newer change supersedes one still being worked out.
-    func updateColorRange() {
+    @MainActor func updateColorRange() {
         guard let edit = colorRange, let document else { return }
         edit.generation += 1
         let generation = edit.generation
@@ -79,7 +85,7 @@ extension EditorSession {
         }
     }
 
-    func commitColorRange() {
+    @MainActor func commitColorRange() {
         guard let edit = colorRange else { return }
         let result = selection
         document?.selection = edit.original
@@ -88,7 +94,7 @@ extension EditorSession {
         if let result { setSelection(result, name: "Color Range") } else { deselect() }
     }
 
-    func cancelColorRange() {
+    @MainActor func cancelColorRange() {
         guard let edit = colorRange else { return }
         document?.selection = edit.original
         colorRange = nil

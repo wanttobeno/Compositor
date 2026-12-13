@@ -6,7 +6,10 @@ import Foundation
 /// modes and masks; folders become groups and clipping stacks stay clipped. Text, shapes and layer effects go out as
 /// the pixels they draw; adjustment layers are left out. A flattened copy is written too, for apps that don't read
 /// layers. With a 16-bit layer in the document, the whole file is 16 bits a channel.
-nonisolated enum PSDWriter {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum PSDWriter {
     /// Something that doesn't go into the file as it is in Compositor, said in the Export As sheet.
     struct Note: Equatable {
         let layerName: String
@@ -455,7 +458,10 @@ nonisolated enum PSDWriter {
 }
 
 /// A rectangle as Photoshop stores it: top, left, bottom, right.
-nonisolated struct PSDRect: Equatable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct PSDRect: Equatable {
     var top = 0, left = 0, bottom = 0, right = 0
     static let empty = PSDRect()
     var width: Int { right - left }
@@ -467,7 +473,10 @@ nonisolated struct PSDRect: Equatable {
 }
 
 /// Photoshop's run-length compression, a row at a time.
-nonisolated enum PackBits {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum PackBits {
     static func rows(_ plane: Data, width: Int, height: Int) -> [Data] {
         plane.withUnsafeBytes { raw in
             let bytes = raw.bindMemory(to: UInt8.self)
@@ -502,7 +511,10 @@ nonisolated enum PackBits {
 }
 
 /// Big-endian bytes, as every number in a Photoshop file is.
-nonisolated struct PSDBytes {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct PSDBytes {
     var bytes = Data()
     mutating func u8(_ value: Int) { bytes.append(UInt8(truncatingIfNeeded: value)) }
     mutating func u16(_ value: Int) { u8(value >> 8); u8(value) }

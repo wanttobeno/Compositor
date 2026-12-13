@@ -167,6 +167,26 @@ struct ContentView: View {
 
     // Split again for 1.1: the chain outgrew the type checker once more.
     @ViewBuilder private var editorChrome: some View {
+        editorSurface
+        .onDrop(of: [UTType.fileURL.identifier, UTType.image.identifier, ProjectWorkspace.layerType], delegate: editorDropDelegate)
+        .overlay {
+            if isDropTargeted, acceptsDrop {
+                RoundedRectangle(cornerRadius: 8).strokeBorder(Color.accentColor, lineWidth: 3)
+                    .frame(width: max(0, canvasFrame.width - 6), height: max(0, canvasFrame.height - 6))
+                    .position(x: canvasFrame.midX, y: canvasFrame.midY)
+                    .allowsHitTesting(false)
+            }
+        }
+        .onAppear { applicationDelegate?.showEditor = { openWindow(id: "editor") } }
+        // Canvas Only (F): the canvas runs up under where the title bar was, so no gray strip is left across the top.
+        // The toolbar itself is hidden and shown by the window (see `toggleCanvasOnly`), which lays its buttons out
+        // again properly; hidden here instead, it came back with the tabs over the window buttons.
+        .ignoresSafeArea(.container, edges: session.canvasOnly ? .top : [])
+        .navigationTitle(session.projectURL?.deletingPathExtension().lastPathComponent ?? "Untitled")
+        .toolbar { editorToolbar }
+    }
+
+    private var editorSurface: some View {
         editorStack
         .background(CompositorAppearance.editorBackground)
         .background {
@@ -176,8 +196,11 @@ struct ContentView: View {
         }
         .frame(minWidth: 800, minHeight: 520)
         .coordinateSpace(name: "editor")
-        .onDrop(of: [UTType.fileURL.identifier, UTType.image.identifier, ProjectWorkspace.layerType],
-                delegate: EditorDropDelegate(session: session, targeted: $isDropTargeted) { providers, location in
+
+    }
+
+    private var editorDropDelegate: EditorDropDelegate {
+        EditorDropDelegate(session: session, targeted: $isDropTargeted) { providers, location in
             guard session.levels == nil, !session.isProjectBusy, !session.showsNewDocument, !session.showsImporter, session.renamingLayerID == nil else { return false }
             let point: CGPoint?
             if let document = session.document, canvasFrame.contains(location) {
@@ -193,22 +216,10 @@ struct ContentView: View {
                 Task { await ImageFileDrop.importProviders(providers, into: session, at: point) }
             }
             return true
-        })
-        .overlay {
-            if isDropTargeted, acceptsDrop {
-                RoundedRectangle(cornerRadius: 8).strokeBorder(Color.accentColor, lineWidth: 3)
-                    .frame(width: max(0, canvasFrame.width - 6), height: max(0, canvasFrame.height - 6))
-                    .position(x: canvasFrame.midX, y: canvasFrame.midY)
-                    .allowsHitTesting(false)
-            }
         }
-        .onAppear { applicationDelegate?.showEditor = { openWindow(id: "editor") } }
-        // Canvas Only (F): the canvas runs up under where the title bar was, so no gray strip is left across the top.
-        // The toolbar itself is hidden and shown by the window (see `toggleCanvasOnly`), which lays its buttons out
-        // again properly; hidden here instead, it came back with the tabs over the window buttons.
-        .ignoresSafeArea(.container, edges: session.canvasOnly ? .top : [])
-        .navigationTitle(session.projectURL?.deletingPathExtension().lastPathComponent ?? "Untitled")
-        .toolbar {
+    }
+
+    @ToolbarContentBuilder private var editorToolbar: some ToolbarContent {
             ToolbarItem(placement: .navigation) {
                 Button { requestNewCanvas() } label: {
                     Image(systemName: "plus")
@@ -219,8 +230,15 @@ struct ContentView: View {
                     .disabled(session.isImporting || session.showsBusy || session.levels != nil)
                     .modifier(NewProjectDropTarget(workspace: applicationDelegate?.workspace))
             }
-            .sharedBackgroundVisibility(.hidden)
-            ToolbarSpacer(.fixed, placement: .navigation)
+#if compiler(>=6.2)
+            if #available(macOS 26.0, *) {
+                ToolbarSpacer(.fixed, placement: .navigation)
+            } else {
+                ToolbarItem(placement: .navigation) { Color.clear.frame(width: 8).accessibilityHidden(true) }
+            }
+#else
+            ToolbarItem(placement: .navigation) { Color.clear.frame(width: 8).accessibilityHidden(true) }
+#endif
             if let workspace = applicationDelegate?.workspace {
                 ToolbarItem(placement: .navigation) {
                     ProjectTabStrip(workspace: workspace)
@@ -229,11 +247,18 @@ struct ContentView: View {
                         // strip scrolls instead.
                         .frame(width: max(200, windowWidth - 352), height: 34, alignment: .center)
                 }
-                .sharedBackgroundVisibility(.hidden)
             }
             // Absorb all remaining navigation-toolbar width before the zoom controls.
             // Without this spacer, the growing tab strip pushes the primary actions left.
-            ToolbarSpacer(.flexible, placement: .navigation)
+#if compiler(>=6.2)
+            if #available(macOS 26.0, *) {
+                ToolbarSpacer(.flexible, placement: .navigation)
+            } else {
+                ToolbarItem(placement: .navigation) { Color.clear.frame(maxWidth: .infinity).accessibilityHidden(true) }
+            }
+#else
+            ToolbarItem(placement: .navigation) { Color.clear.frame(maxWidth: .infinity).accessibilityHidden(true) }
+#endif
             ToolbarItem(placement: .primaryAction) {
                 HStack(spacing: 6) {
                     Button("Fit") { session.fit() }
@@ -254,8 +279,6 @@ struct ContentView: View {
                 .buttonStyle(EditorToolbarPillStyle())
                 .disabled(session.document == nil)
             }
-            .sharedBackgroundVisibility(.hidden)
-        }
     }
 
     var body: some View {

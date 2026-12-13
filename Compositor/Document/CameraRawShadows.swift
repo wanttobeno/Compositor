@@ -9,7 +9,10 @@ import Foundation
 ///
 /// Photoshop works a picture under about 1020 pixels on its long side differently, lifting much less, so there are two
 /// sets of coefficients. Which one applies goes by the layer's own size, so a preview drawn smaller matches the result.
-nonisolated enum CameraRawShadows {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum CameraRawShadows {
     struct Tables {
         /// The long side, in pixels, from which a picture takes the second set.
         let normalFrom: Double
@@ -36,8 +39,17 @@ nonisolated enum CameraRawShadows {
         guard sets == 2, amounts > 0, terms == 3, data.count == header + amounts * 4 + sets * amounts * per * 4 else { return nil }
         let values = (0..<amounts).map { Double(float(header + $0 * 4)) }
         let start = header + amounts * 4
-        let coefficients = (0..<sets).map { s in
-            (0..<amounts).map { a in (0..<per).map { float(start + ((s * amounts + a) * per + $0) * 4) } }
+        var coefficients: [[[Float]]] = []
+        for set in 0..<sets {
+            var amountCoefficients: [[Float]] = []
+            for amount in 0..<amounts {
+                var termsForAmount: [Float] = []
+                for term in 0..<per {
+                    termsForAmount.append(float(start + ((set * amounts + amount) * per + term) * 4))
+                }
+                amountCoefficients.append(termsForAmount)
+            }
+            coefficients.append(amountCoefficients)
         }
         return Tables(normalFrom: Double(float(14)), amounts: values, coefficients: coefficients, xCount: xCount, kCount: kCount,
                       xLow: float(18), xStep: float(22), kLow: float(26), kStep: float(30))
@@ -55,7 +67,14 @@ nonisolated enum CameraRawShadows {
         let (low, lower) = points[index], (high, upper) = points[index + 1]
         let t = Float((value - low) / (high - low))
         let count = tables.coefficients[set][0].count
-        return (0..<count).map { i in (lower?[i] ?? 0) * (1 - t) + (upper?[i] ?? 0) * t }
+        var result: [Float] = []
+        result.reserveCapacity(count)
+        for i in 0..<count {
+            let lowerValue = lower.map { $0[i] } ?? 0
+            let upperValue = upper.map { $0[i] } ?? 0
+            result.append(lowerValue * (1 - t) + upperValue * t)
+        }
+        return result
     }
 
     /// Runs Shadows at `amount` over 8-bit premultiplied RGBA. `scale` is pixels here per layer pixel, so a preview

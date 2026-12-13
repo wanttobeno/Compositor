@@ -4,38 +4,39 @@ import Synchronization
 import Testing
 @testable import Compositor
 
-@MainActor
-struct GIFPreviewPlaybackTests {
-    private enum Stop: Error, Equatable { case finished, excessiveSleeps }
+private enum Stop: Error, Equatable { case finished, excessiveSleeps }
 
-    /// Clock reads and simulated decode work share locked time, including across suspension points.
-    private nonisolated final class TestClock: Clock {
-        struct Instant: InstantProtocol {
-            var offset = Duration.zero
-            func advanced(by duration: Duration) -> Self { Self(offset: offset + duration) }
-            func duration(to other: Self) -> Duration { other.offset - offset }
-            static func < (lhs: Self, rhs: Self) -> Bool { lhs.offset < rhs.offset }
-        }
-        private struct State {
-            var now = Instant()
-            var sleeps = 0
-        }
-        private let state = Mutex(State())
-        var now: Instant { state.withLock { $0.now } }
-        var minimumResolution: Duration { .nanoseconds(1) }
-        var sleeps: Int { state.withLock { $0.sleeps } }
-        var elapsed: Double { now.offset / .seconds(1) }
+/// Clock reads and simulated decode work share locked time, including across suspension points.
+private final class TestClock: Clock {
+    struct Instant: InstantProtocol {
+        var offset = Duration.zero
+        func advanced(by duration: Duration) -> Self { Self(offset: offset + duration) }
+        func duration(to other: Self) -> Duration { other.offset - offset }
+        static func < (lhs: Self, rhs: Self) -> Bool { lhs.offset < rhs.offset }
+    }
+    private struct State {
+        var now = Instant()
+        var sleeps = 0
+    }
+    private let state = Mutex(State())
+    var now: Instant { state.withLock { $0.now } }
+    var minimumResolution: Duration { .nanoseconds(1) }
+    var sleeps: Int { state.withLock { $0.sleeps } }
+    var elapsed: Double { now.offset / .seconds(1) }
 
-        func advance(by duration: Duration) { state.withLock { $0.now = $0.now.advanced(by: duration) } }
-        func sleep(until deadline: Instant, tolerance: Duration?) async throws {
-            try Task.checkCancellation()
-            try state.withLock {
-                $0.sleeps += 1
-                guard $0.sleeps < 100 else { throw Stop.excessiveSleeps }
-                if deadline > $0.now { $0.now = deadline }
-            }
+    func advance(by duration: Duration) { state.withLock { $0.now = $0.now.advanced(by: duration) } }
+    func sleep(until deadline: Instant, tolerance: Duration?) async throws {
+        try Task.checkCancellation()
+        try state.withLock {
+            $0.sleeps += 1
+            guard $0.sleeps < 100 else { throw Stop.excessiveSleeps }
+            if deadline > $0.now { $0.now = deadline }
         }
     }
+}
+
+@MainActor
+struct GIFPreviewPlaybackTests {
 
     @Test(arguments: [0.25, 1.0, 4.0])
     func decodingDoesNotAccumulateDelayAtAnyPlaybackSpeed(speed: Double) async throws {

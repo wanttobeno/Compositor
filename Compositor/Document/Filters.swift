@@ -4,7 +4,10 @@ import Observation
 
 /// Filters from the Filter menu. Each runs on the active image layer, inside the selection if
 /// there is one, with a live preview and one undo step on OK.
-nonisolated enum FilterKind: String, CaseIterable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum FilterKind: String, CaseIterable, Sendable {
     case gaussianBlur = "Gaussian Blur"
     case motionBlur = "Motion Blur"
     case progressiveBlur = "Progressive Blur"
@@ -63,13 +66,19 @@ nonisolated enum FilterKind: String, CaseIterable, Sendable {
 
 /// Remove Background's two ways of working: Apple's own subject mask on its own, or that mask refined against the
 /// layer's detail, which recovers hair and fur but takes longer.
-nonisolated enum BackgroundQuality: String, CaseIterable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum BackgroundQuality: String, CaseIterable, Sendable {
     case basic = "Basic"
     case advanced = "Advanced"
 }
 
 /// Every filter's settings; each filter reads only its own.
-nonisolated struct FilterSettings: Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct FilterSettings: Equatable, Sendable {
     /// Gaussian Blur radius in layer pixels (the blur's standard deviation), 0.1–250.
     var radius: Double = 5
     /// Gaussian Blur keeps every pixel's transparency: only the colors blur, from the layer's own pixels, so its
@@ -207,12 +216,18 @@ nonisolated struct FilterSettings: Equatable, Sendable {
 }
 
 /// Sides of a layer, in its own pixels (top is row 0).
-nonisolated struct LayerSides: OptionSet, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct LayerSides: OptionSet, Sendable {
     let rawValue: Int
     static let left = Self(rawValue: 1), right = Self(rawValue: 2), top = Self(rawValue: 4), bottom = Self(rawValue: 8)
 }
 
-nonisolated struct FilterJob: @unchecked Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct FilterJob: @unchecked Sendable {
     let kind: FilterKind
     var image: CGImage
     let settings: FilterSettings
@@ -249,7 +264,10 @@ nonisolated struct FilterJob: @unchecked Sendable {
     var showsSharpenMask = false
 }
 
-nonisolated enum PixelFilter {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum PixelFilter {
     /// `image` cropped to the pixels that are actually there, with the transform that keeps them in place: a blur
     /// is given generous room to spread, and whatever it leaves empty is cut away again.
     static func trimmed(_ image: CGImage, placed: LayerTransform) throws -> (image: CGImage, transform: LayerTransform) {
@@ -322,8 +340,8 @@ nonisolated enum PixelFilter {
             // Rows run top-down here, so up on screen is a smaller row.
             direction: SIMD2(Float(cos(angle)), Float(-sin(angle))),
             distance: Float(distance), blur: Float(blur), reach: Float(reach), radial: settings.rgbSplitRadial ? 1 : 0,
-            sides: (sides.contains(.left) ? 1 : 0) | (sides.contains(.right) ? 2 : 0) | (sides.contains(.top) ? 4 : 0)
-                | (sides.contains(.bottom) ? 8 : 0),
+            sides: UInt32((sides.contains(.left) ? 1 : 0) | (sides.contains(.right) ? 2 : 0) | (sides.contains(.top) ? 4 : 0)
+                | (sides.contains(.bottom) ? 8 : 0)),
             spectral: distance > 0 ? UInt32(min(32, max(3, Int(spread)))) : 1,
             smear: blur > 0 ? UInt32(min(24, max(2, Int(smear / 2)))) : 1))
         guard let image = context.makeImage() else { throw ExportError.render }
@@ -832,7 +850,7 @@ extension EditorSession {
         canAdjustColors && !isMaskSelected && selection?.isEmpty == false && filterEdit == nil && hueSaturation == nil
     }
     /// `repeating` is Last Filter: the settings go on as they are, without a preview or the panel.
-    func beginFilter(_ kind: FilterKind, repeating: Bool = false) {
+    @MainActor func beginFilter(_ kind: FilterKind, repeating: Bool = false) {
         if kind == .contentAwareFill && !canContentAwareFill { return }
         MouseGesture.watch()
         guard filterEdit == nil, hueSaturation == nil, kind == .vignette ? canVignette : canAdjustColors else { NSSound.beep(); return }
@@ -943,7 +961,7 @@ extension EditorSession {
     }
 
     /// RGB Split's Radial center, clicked or dragged on the canvas (document coordinates).
-    func moveRGBSplitCenter(to point: CGPoint) {
+    @MainActor func moveRGBSplitCenter(to point: CGPoint) {
         guard let edit = filterEdit, edit.kind == .rgbSplit, edit.settings.rgbSplitRadial, !edit.committing else { return }
         var settings = edit.settings
         settings.rgbSplitCenter = point
@@ -951,7 +969,7 @@ extension EditorSession {
     }
 
     /// Volumetric Light's light, clicked or dragged on the canvas (document coordinates).
-    func moveVolumetricLight(to point: CGPoint) {
+    @MainActor func moveVolumetricLight(to point: CGPoint) {
         guard let edit = filterEdit, edit.kind == .volumetricLight, !edit.committing else { return }
         var settings = edit.settings
         settings.volumetric.center = point
@@ -959,7 +977,7 @@ extension EditorSession {
     }
 
     /// Progressive Blur's line, dragged on the canvas: either end moved (document coordinates).
-    func moveProgressiveBlur(start: CGPoint? = nil, end: CGPoint? = nil) {
+    @MainActor func moveProgressiveBlur(start: CGPoint? = nil, end: CGPoint? = nil) {
         guard let edit = filterEdit, edit.kind == .progressiveBlur, !edit.committing else { return }
         var settings = edit.settings
         if let start { settings.progressiveStart = start }
@@ -967,7 +985,7 @@ extension EditorSession {
         updateFilter(settings, preview: edit.preview)
     }
 
-    func updateFilter(_ settings: FilterSettings, preview: Bool) {
+    @MainActor func updateFilter(_ settings: FilterSettings, preview: Bool) {
         guard let edit = filterEdit, !edit.committing else { return }
         // The panel's sliders write their values back as it opens; while the first preview waits for the depth model,
         // that isn't a change to draw (only one that changes something is).
@@ -1059,17 +1077,17 @@ extension EditorSession {
     var canRedoFilterChange: Bool { filterEdit.map { !$0.committing && !$0.settingsFuture.isEmpty } ?? false }
     /// Steps the open filter's settings back, or on again, in its panel's own undo; the document's history waits until
     /// it closes.
-    func undoFilterChange() {
+    @MainActor func undoFilterChange() {
         guard let edit = filterEdit, !edit.committing, let before = edit.settingsPast.popLast() else { return }
         edit.settingsFuture.append(edit.settings)
         restoreFilterSettings(before, in: edit)
     }
-    func redoFilterChange() {
+    @MainActor func redoFilterChange() {
         guard let edit = filterEdit, !edit.committing, let after = edit.settingsFuture.popLast() else { return }
         edit.settingsPast.append(edit.settings)
         restoreFilterSettings(after, in: edit)
     }
-    private func restoreFilterSettings(_ settings: FilterSettings, in edit: FilterEdit) {
+    @MainActor private func restoreFilterSettings(_ settings: FilterSettings, in edit: FilterEdit) {
         edit.changePress = nil
         edit.restoringSettings = true
         updateFilter(settings, preview: edit.preview)

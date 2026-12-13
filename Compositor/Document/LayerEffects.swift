@@ -3,7 +3,10 @@ import CoreGraphics
 import CoreImage
 
 /// A line drawn around what the layer shows, outside its edge or inside it.
-nonisolated struct StrokeEffect: Codable, Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct StrokeEffect: Codable, Equatable, Sendable {
     /// Supported document-pixel width; preview work is bounded independently of this value.
     static let maxSize: CGFloat = 500
     var enabled: Bool? = nil // Missing in older projects means visible.
@@ -22,7 +25,10 @@ nonisolated struct StrokeEffect: Codable, Equatable, Sendable {
 }
 
 /// The layer's shape repeated behind it, offset and softened.
-nonisolated struct ShadowEffect: Codable, Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct ShadowEffect: Codable, Equatable, Sendable {
     var enabled: Bool? = nil
     var isEnabled: Bool { enabled ?? true }
     /// Where the light comes from, in degrees counterclockwise from the right, as Photoshop's dial is: 90 is from
@@ -50,7 +56,10 @@ nonisolated struct ShadowEffect: Codable, Equatable, Sendable {
 }
 
 /// A flat color over everything the layer shows.
-nonisolated struct ColorOverlayEffect: Codable, Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct ColorOverlayEffect: Codable, Equatable, Sendable {
     var enabled: Bool? = nil
     var isEnabled: Bool { enabled ?? true }
     var red: CGFloat = 0
@@ -64,7 +73,10 @@ nonisolated struct ColorOverlayEffect: Codable, Equatable, Sendable {
 }
 
 /// A shadow cast inside the layer's own edges, as though it were cut out of what is behind it.
-nonisolated struct InnerShadowEffect: Codable, Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct InnerShadowEffect: Codable, Equatable, Sendable {
     var enabled: Bool? = nil
     var isEnabled: Bool { enabled ?? true }
     var angle: CGFloat = 90
@@ -89,7 +101,10 @@ nonisolated struct InnerShadowEffect: Codable, Equatable, Sendable {
 }
 
 /// A soft glow drawn omnidirectionally around the outside of what the layer shows.
-nonisolated struct OuterGlowEffect: Codable, Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct OuterGlowEffect: Codable, Equatable, Sendable {
     var enabled: Bool? = nil
     var isEnabled: Bool { enabled ?? true }
     var size: CGFloat = 20
@@ -106,7 +121,10 @@ nonisolated struct OuterGlowEffect: Codable, Equatable, Sendable {
 }
 
 /// A glow cast inside the layer's own edges, emanating inward from its boundary.
-nonisolated struct InnerGlowEffect: Codable, Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct InnerGlowEffect: Codable, Equatable, Sendable {
     var enabled: Bool? = nil
     var isEnabled: Bool { enabled ?? true }
     var size: CGFloat = 10
@@ -124,7 +142,10 @@ nonisolated struct InnerGlowEffect: Codable, Equatable, Sendable {
 
 /// How much of the layer's own pixels show, leaving its other effects as they are: at 0% only a stroke, a shadow,
 /// a glow or an overlay is left, as Photoshop's Fill opacity does.
-nonisolated struct FillEffect: Codable, Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct FillEffect: Codable, Equatable, Sendable {
     var enabled: Bool? = nil
     var isEnabled: Bool { enabled ?? true }
     /// Added to fade the pixels, so it starts with them gone.
@@ -134,7 +155,10 @@ nonisolated struct FillEffect: Codable, Equatable, Sendable {
 
 /// What a layer draws around itself. Kept with the layer, so it follows every edit and can be changed or removed
 /// at any time; the pixels themselves are never touched.
-nonisolated struct LayerEffects: Codable, Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct LayerEffects: Codable, Equatable, Sendable {
     var stroke: StrokeEffect? = nil
     var shadow: ShadowEffect? = nil
     var colorOverlay: ColorOverlayEffect? = nil
@@ -257,7 +281,10 @@ nonisolated struct LayerEffects: Codable, Equatable, Sendable {
     }
 }
 
-nonisolated enum LayerEffectKind: String, CaseIterable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum LayerEffectKind: String, CaseIterable, Sendable {
     case fill = "Fill"
     case stroke = "Stroke", shadow = "Drop Shadow", colorOverlay = "Color Overlay", innerShadow = "Inner Shadow", outerGlow = "Outer Glow", innerGlow = "Inner Glow"
 }
@@ -279,7 +306,7 @@ extension EditorSession {
         return effectSelection
     }
 
-    func addEffect(_ kind: LayerEffectKind) {
+    @MainActor func addEffect(_ kind: LayerEffectKind) {
         guard canEditEffects, let id = activeLayerID else { return }
         if effectsEditing == LayerEffectSelection(layerID: id, kind: kind) { return }
         finishEffectsEditing(commit: false)
@@ -313,7 +340,7 @@ extension EditorSession {
         effectsEditingOriginal = original
     }
 
-    func selectEffect(_ kind: LayerEffectKind, on id: UUID, editing: Bool = false) {
+    @MainActor func selectEffect(_ kind: LayerEffectKind, on id: UUID, editing: Bool = false) {
         guard canEditLayers, document?.layers.first(where: { $0.id == id })?.effects?.contains(kind) == true else { return }
         let selection = LayerEffectSelection(layerID: id, kind: kind)
         if editing, effectsEditing != selection { finishEffectsEditing(commit: false) }
@@ -332,7 +359,7 @@ extension EditorSession {
     /// the effect as the panel found it (Add for one it added), and Cancel puts it back with nothing recorded. A step
     /// per change took a dragged slider back one pixel per undo. Only this panel's effect is touched, preserving
     /// edits to other effects or layers made meanwhile.
-    func finishEffectsEditing(commit: Bool) {
+    @MainActor func finishEffectsEditing(commit: Bool) {
         guard let editing = effectsEditing else { return }
         if let picker = colorPicker, case .effect = picker.target { closeColorPicker(commit: commit) }
         if let original = effectsEditingOriginal,
@@ -388,7 +415,7 @@ extension EditorSession {
         return true
     }
 
-    func copyEffect(_ kind: LayerEffectKind, from source: UUID, to target: UUID) {
+    @MainActor func copyEffect(_ kind: LayerEffectKind, from source: UUID, to target: UUID) {
         guard canCopyEffect(kind, from: source, to: target),
               let original = document?.layers.first(where: { $0.id == source })?.effects else { return }
         // Close the destination's editor before replacing its effect so a later Cancel cannot undo the copy.
@@ -408,7 +435,7 @@ extension EditorSession {
         setEffects(effects, on: id, name: (enabled ? "Hide " : "Show ") + kind.rawValue)
     }
 
-    func removeSelectedEffect() {
+    @MainActor func removeSelectedEffect() {
         guard let selectedEffect, canEditLayers else { return }
         // Its panel's unrecorded changes go first, so undoing the removal brings back the effect as it last was.
         if effectsEditing == selectedEffect { finishEffectsEditing(commit: false) }
@@ -423,7 +450,10 @@ extension EditorSession {
 /// Draws a layer's effects around its pixels. The result is the layer as it should appear — shadow behind, stroke
 /// around, pixels on top — on a canvas grown by `inset` pixels on every side, so the caller places it by growing
 /// the layer's transform in the same proportion.
-nonisolated enum LayerEffectsRenderer {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum LayerEffectsRenderer {
     /// The last few layers drawn with effects, so the canvas doesn't rebuild them on every redraw.
     private final class Cache: @unchecked Sendable {
         private let lock = NSLock()

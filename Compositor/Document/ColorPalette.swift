@@ -1,7 +1,10 @@
 import AppKit
 import Observation
 
-nonisolated struct PaletteColor: Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct PaletteColor: Equatable, Sendable {
     var red: CGFloat
     var green: CGFloat
     var blue: CGFloat
@@ -100,7 +103,7 @@ extension EditorSession {
         guard canEditPalette, colorPicker == nil, effectsEditing != nil else { return }
         colorPicker = ColorPickerState(target: .effect(kind: kind), original: editingEffects.color(kind) ?? .black)
     }
-    func closeColorPicker(commit: Bool) {
+    @MainActor func closeColorPicker(commit: Bool) {
         if let colorPicker {
             switch colorPicker.target {
             case .palette(let background):
@@ -177,7 +180,7 @@ extension EditorSession {
         refreshCanvasPreview?()
     }
     /// While the picker is open on a Gradient Map end, the gradient (and canvas) follow its working color.
-    func previewGradientMapColor() {
+    @MainActor func previewGradientMapColor() {
         guard let colorPicker, case .gradientMap(let highlights) = colorPicker.target else { return }
         setGradientMapColor(colorPicker.color, highlights: highlights)
     }
@@ -205,11 +208,11 @@ extension EditorSession {
         colorPicker = ColorPickerState(target: .dither(light: light),
                                        original: PaletteColor(red: value.red, green: value.green, blue: value.blue))
     }
-    func previewDitherColor() {
+    @MainActor func previewDitherColor() {
         guard let colorPicker, case .dither(let light) = colorPicker.target else { return }
         setDitherColor(colorPicker.color, light: light)
     }
-    private func setDitherColor(_ color: PaletteColor, light: Bool) {
+    @MainActor private func setDitherColor(_ color: PaletteColor, light: Bool) {
         guard let edit = filterEdit, edit.kind == .dither || edit.kind == .scanlines, !edit.committing else { return }
         var settings = edit.settings
         if edit.kind == .scanlines {
@@ -226,11 +229,11 @@ extension EditorSession {
         colorPicker = ColorPickerState(target: .rimLight(index: index),
                                        original: PaletteColor(red: value.red, green: value.green, blue: value.blue))
     }
-    func previewRimLightColor() {
+    @MainActor func previewRimLightColor() {
         guard let colorPicker, case .rimLight(let index) = colorPicker.target else { return }
         setRimLightColor(colorPicker.color, index: index)
     }
-    private func setRimLightColor(_ color: PaletteColor, index: Int) {
+    @MainActor private func setRimLightColor(_ color: PaletteColor, index: Int) {
         guard let edit = filterEdit, edit.kind == .rimLight, !edit.committing,
               edit.settings.rimLight.lights.indices.contains(index) else { return }
         var settings = edit.settings
@@ -244,29 +247,29 @@ extension EditorSession {
         let value = edit.settings.volumetric.color
         colorPicker = ColorPickerState(target: .volumetricLight, original: PaletteColor(red: value.red, green: value.green, blue: value.blue))
     }
-    func previewVolumetricLightColor() {
+    @MainActor func previewVolumetricLightColor() {
         guard let colorPicker, case .volumetricLight = colorPicker.target else { return }
         setVolumetricLightColor(colorPicker.color)
     }
-    private func setVolumetricLightColor(_ color: PaletteColor) {
+    @MainActor private func setVolumetricLightColor(_ color: PaletteColor) {
         guard let edit = filterEdit, edit.kind == .volumetricLight, !edit.committing else { return }
         var settings = edit.settings
         settings.volumetric.color = AdjustmentColor(color)
         guard settings != edit.settings else { return }
         updateFilter(settings, preview: edit.preview)
     }
-    func previewVignetteColor() {
+    @MainActor func previewVignetteColor() {
         guard let colorPicker, case .vignette = colorPicker.target else { return }
         setVignetteColor(colorPicker.color)
     }
-    private func setVignetteColor(_ color: PaletteColor) {
+    @MainActor private func setVignetteColor(_ color: PaletteColor) {
         guard let edit = filterEdit, edit.kind == .vignette, !edit.committing else { return }
         var settings = edit.settings
         settings.vignetteColor = AdjustmentColor(color)
         guard settings != edit.settings else { return }
         updateFilter(settings, preview: edit.preview)
     }
-    private func setGradientMapColor(_ color: PaletteColor, highlights: Bool) {
+    @MainActor private func setGradientMapColor(_ color: PaletteColor, highlights: Bool) {
         guard let edit = filterEdit, edit.kind == .gradientMap, !edit.committing else { return }
         var settings = edit.settings
         if highlights { settings.gradientMap.highlights = AdjustmentColor(color) } else { settings.gradientMap.shadows = AdjustmentColor(color) }

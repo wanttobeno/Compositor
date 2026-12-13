@@ -52,7 +52,10 @@ final class ProjectWatcher {
     }
 
     /// The dispatch sources, kept outside the actor so `deinit` can cancel them from any context.
-    private nonisolated final class SourceBox: @unchecked Sendable {
+    #if compiler(>=6.2)
+    nonisolated
+    #endif
+    private final class SourceBox: @unchecked Sendable {
         private let lock = NSLock()
         private var list: [DispatchSourceFileSystemObject] = []
         var count: Int { lock.withLock { list.count } }

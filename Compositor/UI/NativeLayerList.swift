@@ -43,7 +43,7 @@ struct NativeLayerList: NSViewRepresentable {
         if let table = scroll.documentView as? NSTableView { context.coordinator.update(table) }
     }
 
-    final class Coordinator: NSObject, NSTableViewDataSource, NSTableViewDelegate, NSMenuItemValidation {
+    @MainActor final class Coordinator: NSObject, NSTableViewDataSource, NSTableViewDelegate, NSMenuItemValidation {
         static let layerType = NSPasteboard.PasteboardType("com.compositor.layer-row")
         /// An Option-drag from a mask thumbnail: the id of the layer whose mask is being copied.
         static let effectType = NSPasteboard.PasteboardType("com.compositor.layer-effect")
@@ -1947,7 +1947,7 @@ extension ImageLayer {
 
 /// The source of a row drag once it has left the Layers list (see `LayerTableView.beginSystemDrag`): moves within the
 /// app, copies with Option held, and when it ends, wherever that is, the panel's controls stop taking it back.
-final class LayerRowDragSource: NSObject, NSDraggingSource {
+@MainActor final class LayerRowDragSource: NSObject, NSDraggingSource {
     weak var table: LayerTableView?
     init(table: LayerTableView) { self.table = table }
     func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
