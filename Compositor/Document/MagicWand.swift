@@ -5,7 +5,14 @@ nonisolated
 #endif
 enum WandSampleSize: Int, CaseIterable, Sendable {
     case point, threeByThree, fiveByFive
-    var title: String { ["Point Sample", "3 by 3 Average", "5 by 5 Average"][rawValue] }
+    /// The menu name; the raw value stays an Int for persistence and indexing.
+    var title: String {
+        switch self {
+        case .point: return String(localized: "Point Sample")
+        case .threeByThree: return String(localized: "3 by 3 Average")
+        case .fiveByFive: return String(localized: "5 by 5 Average")
+        }
+    }
     /// Pixels either side of the click that are averaged into the color to match.
     var radius: Int { rawValue }
 }

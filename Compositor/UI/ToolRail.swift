@@ -67,6 +67,9 @@ struct ToolRailStack: View {
                 else if tool == .cloneStamp { CloneStampToolIcon().frame(width: 18, height: 18) }
                 else if tool == .lasso, session.lassoKind == .polygonal { PolygonalLassoToolIcon().frame(width: 18, height: 18) }
                 else if tool == .wand, session.wandMode == .object { ObjectSelectionToolIcon().frame(width: 18, height: 18) }
+                // textformat is a localized SF Symbol: in a Chinese locale it draws its script variant "格式".
+                // Pin it to Latin so the Type tool keeps the Aa glyph it has in English.
+                else if tool == .type { typeToolIcon }
                 // The Marquee's icon follows its shape: a dashed circle in Ellipse mode.
                 else {
                     Image(systemName: tool == .marquee && session.marqueeKind == .ellipse ? "circle.dashed" : session.symbol(for: tool))
@@ -87,5 +90,16 @@ struct ToolRailStack: View {
         .buttonStyle(.plain).help(Text(verbatim: tool.label)).accessibilityLabel(Text(tool.paletteTitle))
         .foregroundStyle(.primary)
         .accessibilityAddTraits(session.tool == tool ? .isSelected : [])
+    }
+
+    /// The Type tool's Aa, fixed to the Latin symbol variant.
+    private var typeToolIcon: some View {
+        let config = NSImage.SymbolConfiguration(pointSize: 17, weight: .regular)
+        let image = NSImage(systemSymbolName: "textformat", accessibilityDescription: nil)?
+            .withSymbolConfiguration(config)?
+            .withLocale(Locale(identifier: "en_US"))
+        return Group {
+            if let image { Image(nsImage: image) }
+        }
     }
 }

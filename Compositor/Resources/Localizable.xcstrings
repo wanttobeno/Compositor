@@ -368,6 +368,22 @@
         }
       }
     },
+    "3 by 3 Average" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 by 3 Average"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 × 3 平均"
+          }
+        }
+      }
+    },
     "4 colors" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -381,6 +397,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "4 色"
+          }
+        }
+      }
+    },
+    "5 by 5 Average" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 by 5 Average"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 × 5 平均"
           }
         }
       }
@@ -1263,6 +1295,23 @@
         }
       }
     },
+    "Black Level" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black Level"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "黑电平"
+          }
+        }
+      }
+    },
     "Blacks" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1448,6 +1497,23 @@
         }
       }
     },
+    "Boost" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boost"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增强"
+          }
+        }
+      }
+    },
     "Both Ways" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1510,6 +1576,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保留亮于白色的部分 · 保留透明度"
+          }
+        }
+      }
+    },
+    "Brightness" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brightness"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "亮度"
           }
         }
       }
@@ -1688,6 +1771,23 @@
         }
       }
     },
+    "Cell Size" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cell Size"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单元大小"
+          }
+        }
+      }
+    },
     "Center" : {
 
     },
@@ -1779,6 +1879,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "检查更新…"
+          }
+        }
+      }
+    },
+    "Choke" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choke"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收缩"
           }
         }
       }
@@ -2808,6 +2925,23 @@
         }
       }
     },
+    "Color Split" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color Split"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "颜色分离"
+          }
+        }
+      }
+    },
     "Color that fills transparent areas" : {
       "localizations" : {
         "zh-Hans" : {
@@ -3078,6 +3212,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已拷贝"
+          }
+        }
+      }
+    },
+    "Copies" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copies"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "副本数"
           }
         }
       }
@@ -3869,6 +4020,23 @@
         }
       }
     },
+    "Depth Contrast" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depth Contrast"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "深度对比度"
+          }
+        }
+      }
+    },
     "Deselect" : {
       "localizations" : {
         "zh-Hans" : {
@@ -3991,6 +4159,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已断开连接。若要同时从 Claude 中移除，请使用 Claude 的“设置 › 插件”。"
+          }
+        }
+      }
+    },
+    "Displace" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Displace"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "置换"
           }
         }
       }
@@ -4391,6 +4576,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点线"
+          }
+        }
+      }
+    },
+    "Down" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Down"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下"
           }
         }
       }
@@ -4813,6 +5015,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "拖放以在新画布中打开"
+          }
+        }
+      }
+    },
+    "Duplicate / Layer via Copy" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate / Layer via Copy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制图层/通过拷贝新建图层"
           }
         }
       }
@@ -5283,6 +5502,23 @@
         }
       }
     },
+    "Export PNG" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export PNG"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出 PNG"
+          }
+        }
+      }
+    },
     "Export PNG…" : {
       "localizations" : {
         "zh-Hans" : {
@@ -5494,12 +5730,46 @@
         }
       }
     },
+    "Fill with Background" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill with Background"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以背景色填充"
+          }
+        }
+      }
+    },
     "Fill with Background Color" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用背景色填充"
+          }
+        }
+      }
+    },
+    "Fill with Foreground" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill with Foreground"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前景色填充"
           }
         }
       }
@@ -5836,7 +6106,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "格式"
+            "value" : "AAaaa"
           }
         }
       }
@@ -5893,6 +6163,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自由套索"
+          }
+        }
+      }
+    },
+    "Fringe" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fringe"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "边缘"
           }
         }
       }
@@ -6452,6 +6739,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "硬度"
+          }
+        }
+      }
+    },
+    "Haze" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haze"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雾气"
           }
         }
       }
@@ -7522,6 +7826,40 @@
         }
       }
     },
+    "Input black" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Input black"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入黑场"
+          }
+        }
+      }
+    },
+    "Input white" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Input white"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入白场"
+          }
+        }
+      }
+    },
     "Inside" : {
       "localizations" : {
         "zh-Hans" : {
@@ -7569,8 +7907,42 @@
         }
       }
     },
+    "Intensity" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensity"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "强度"
+          }
+        }
+      }
+    },
     "Inverse" : {
       "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反选"
+          }
+        }
+      }
+    },
+    "Inverse Selection" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inverse Selection"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7595,6 +7967,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "反相蒙版"
+          }
+        }
+      }
+    },
+    "Invert Pixels / Mask" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invert Pixels / Mask"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反相像素/蒙版"
           }
         }
       }
@@ -7913,6 +8302,23 @@
         }
       }
     },
+    "Length" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Length"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "长度"
+          }
+        }
+      }
+    },
     "Lens Correction" : {
       "localizations" : {
         "zh-Hans" : {
@@ -8069,6 +8475,23 @@
         }
       }
     },
+    "Lightness" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lightness"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明度"
+          }
+        }
+      }
+    },
     "Lights" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -8122,6 +8545,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "图层彼此之间、与选区或与画布（选中时）对齐"
+          }
+        }
+      }
+    },
+    "Line Spacing" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line Spacing"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行距"
           }
         }
       }
@@ -10174,6 +10614,40 @@
         }
       }
     },
+    "Output black" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Output black"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输出黑场"
+          }
+        }
+      }
+    },
+    "Output white" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Output white"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输出白场"
+          }
+        }
+      }
+    },
     "Outside" : {
       "localizations" : {
         "zh-Hans" : {
@@ -10446,6 +10920,23 @@
         }
       }
     },
+    "Pixel Size" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixel Size"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "像素大小"
+          }
+        }
+      }
+    },
     "pixels" : {
       "localizations" : {
         "zh-Hans" : {
@@ -10545,6 +11036,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点曲线"
+          }
+        }
+      }
+    },
+    "Point Sample" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point Sample"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点取样"
           }
         }
       }
@@ -11367,6 +11874,23 @@
         }
       }
     },
+    "Remove Distortion" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Distortion"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "去除失真"
+          }
+        }
+      }
+    },
     "Remove every guide line." : {
       "localizations" : {
         "zh-Hans" : {
@@ -11769,6 +12293,23 @@
         }
       }
     },
+    "Ring" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ring"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "环"
+          }
+        }
+      }
+    },
     "Rotate" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -11946,6 +12487,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存"
+          }
+        }
+      }
+    },
+    "Save As" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save As"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存储为"
           }
         }
       }
@@ -12300,6 +12858,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "阴影"
+          }
+        }
+      }
+    },
+    "Shafts" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shafts"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "光束"
           }
         }
       }
@@ -12757,6 +13332,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "平滑"
+          }
+        }
+      }
+    },
+    "Smoothness" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smoothness"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平滑度"
           }
         }
       }
@@ -13312,6 +13904,23 @@
         }
       }
     },
+    "Text Size" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text Size"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字大小"
+          }
+        }
+      }
+    },
     "Text-editing shortcuts need Command, Option, or Control so they do not replace normal typing." : {
       "localizations" : {
         "en" : {
@@ -13451,6 +14060,23 @@
         }
       }
     },
+    "Thickness" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thickness"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "粗细"
+          }
+        }
+      }
+    },
     "This file has no lens profile" : {
       "localizations" : {
         "zh-Hans" : {
@@ -13545,6 +14171,23 @@
         }
       }
     },
+    "Toggle Clipping Mask" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toggle Clipping Mask"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换剪贴蒙版"
+          }
+        }
+      }
+    },
     "Toggle Fullscreen" : {
       "localizations" : {
         "zh-Hans" : {
@@ -13605,6 +14248,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "色调对比"
+          }
+        }
+      }
+    },
+    "Tones" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tones"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "色调"
           }
         }
       }
@@ -13701,6 +14361,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "变换图层"
+          }
+        }
+      }
+    },
+    "Transform Layer / Selection" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transform Layer / Selection"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "变换图层/选区"
           }
         }
       }
@@ -14035,6 +14712,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未命名 %lld"
+          }
+        }
+      }
+    },
+    "Up" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上"
           }
         }
       }
@@ -14536,12 +15230,46 @@
         }
       }
     },
+    "Wobble" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wobble"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "抖动"
+          }
+        }
+      }
+    },
     "Working…" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在处理…"
+          }
+        }
+      }
+    },
+    "X" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "X"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "X"
           }
         }
       }
@@ -14559,6 +15287,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "X 偏移"
+          }
+        }
+      }
+    },
+    "Y" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Y"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Y"
           }
         }
       }

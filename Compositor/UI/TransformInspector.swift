@@ -140,14 +140,15 @@ struct TransformValueField: View {
     @State private var text = ""
     @State private var stepper = ArrowStepper()
     @FocusState private var focused: Bool
+    private var localizedLabel: String { String(localized: String.LocalizationValue(label)) }
     var body: some View {
         HStack(spacing: 4) {
-            Text(label).font(.caption).foregroundStyle(.secondary)
+            Text(verbatim: localizedLabel).font(.caption).foregroundStyle(.secondary)
                 .scrubbable(sensitivity: 1, value: Binding(get: { value }, set: { newValue in
                     change(newValue)
                     text = Self.formatted(Double(newValue))
                 }), range: range, step: 1, onEnd: finish)
-            TextField(label, text: $text)
+            TextField(localizedLabel, text: $text)
                 .textFieldStyle(.roundedBorder).focused($focused)
                 .frame(width: fieldWidth)
                 .accessibilityIdentifier("transform\(label)")
