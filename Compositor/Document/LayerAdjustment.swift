@@ -42,6 +42,31 @@ enum AdjustmentKind: String, Codable, CaseIterable, Sendable {
         case .reduceNoise: return "circle.dotted.and.circle"
         }
     }
+    /// The menu and layer name; its raw value stays English, as saved projects and the automation protocol name it.
+    var title: String {
+        switch self {
+        case .hsv: return String(localized: "Hue/Saturation")
+        case .levels: return String(localized: "Levels")
+        case .curves: return String(localized: "Curves")
+        case .exposure: return String(localized: "Exposure")
+        case .gradientMap: return String(localized: "Gradient Map")
+        case .grain: return String(localized: "Grain")
+        case .addNoise: return String(localized: "Add Noise")
+        case .gaussianBlur: return String(localized: "Gaussian Blur")
+        case .motionBlur: return String(localized: "Motion Blur")
+        case .invert: return String(localized: "Invert")
+        case .blackWhite: return String(localized: "Black & White")
+        case .colorBalance: return String(localized: "Color Balance")
+        case .progressiveBlur: return String(localized: "Progressive Blur")
+        case .bloomGlow: return String(localized: "Bloom / Glow")
+        case .rgbSplit: return String(localized: "RGB Split")
+        case .vignette: return String(localized: "Vignette")
+        case .lensEffects: return String(localized: "Lens Effects")
+        case .tonalContrast: return String(localized: "Tonal Contrast")
+        case .sharpen: return String(localized: "Sharpen")
+        case .reduceNoise: return String(localized: "Reduce Noise")
+        }
+    }
     /// The filter panel that edits this kind; Levels and Hue/Saturation have panels of their own.
     /// Every kind but Invert opens an editor when its layer is double-clicked.
     var isEditable: Bool { self != .invert }
@@ -299,7 +324,7 @@ extension EditorSession {
         layer.adjustment = adjustment
         layer.parentID = activeLayer?.isGroup == true ? activeLayerID : activeLayer?.parentID
         let index = document.layers.firstIndex { $0.id == activeLayerID }.map { $0 + 1 } ?? document.layers.count
-        beginEdit("New \(kind.rawValue) Adjustment")
+        beginEdit(String(localized: "New \(kind.title) Adjustment"))
         self.document?.layers.insert(layer, at: index)
         if let parent = layer.parentID { collapsedGroupIDs.remove(parent) }
         activeLayerID = layer.id

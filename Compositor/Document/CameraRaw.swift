@@ -8,6 +8,14 @@ nonisolated
 enum CameraRawWhiteBalance: String, CaseIterable, Sendable {
     case custom = "Custom"
     case auto = "Auto"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .custom: return String(localized: "Custom")
+        case .auto: return String(localized: "Auto")
+        }
+    }
 }
 
 /// Glow's three looks. Warmth tints Diffusion and Bloom from cool to warm; Halation's fringe stays red.
@@ -18,6 +26,16 @@ enum CameraRawGlowStyle: String, CaseIterable, Sendable {
     case diffusion = "Diffusion"
     case bloom = "Bloom"
     case halation = "Halation"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .diffusion: return String(localized: "Diffusion")
+        case .bloom: return String(localized: "Bloom")
+        case .halation: return String(localized: "Halation")
+        }
+    }
+
     var kernelValue: Int32 {
         switch self {
         case .diffusion: return 0
@@ -35,6 +53,16 @@ enum CameraRawVignetteStyle: String, CaseIterable, Sendable {
     case highlightPriority = "Highlight Priority"
     case colorPriority = "Color Priority"
     case paintOverlay = "Paint Overlay"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .highlightPriority: return String(localized: "Highlight Priority")
+        case .colorPriority: return String(localized: "Color Priority")
+        case .paintOverlay: return String(localized: "Paint Overlay")
+        }
+    }
+
     var kernelValue: Int32 {
         switch self {
         case .highlightPriority: return 0
@@ -348,6 +376,23 @@ enum CameraRawScopeMode: String, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
+private final class _PreviewJobBox: @unchecked Sendable {
+    let job: FilterJob
+    init(_ job: FilterJob) { self.job = job }
+    func graded() throws -> CGImage {
+        var grade = job
+        grade.cameraRawClipping = nil
+        grade.showsShadowClipping = false
+        grade.showsHighlightClipping = false
+        grade.visualizesPointColor = -1
+        grade.showsSharpenMask = false
+        return try PixelFilter.run(grade)
+    }
+}
+
+#if compiler(>=6.2)
+nonisolated
+#endif
 struct CameraRawScope: Equatable, Sendable {
     static let binCount = 256
     static let scopeSide = 64
@@ -399,18 +444,15 @@ struct CameraRawScope: Equatable, Sendable {
 
     /// Preview image plus the scope of the grade itself, without Option-drag or indicator paint.
     static func preview(_ job: FilterJob) throws -> (image: CGImage, scope: Self) {
-        var grade = job
-        grade.cameraRawClipping = nil
-        grade.showsShadowClipping = false
-        grade.showsHighlightClipping = false
-        grade.visualizesPointColor = -1
-        grade.showsSharpenMask = false
-        let graded = try PixelFilter.run(grade)
+        // Box the large FilterJob on the heap: this runs on a detached task's cooperative stack, and copying the
+        // whole job into local stack frames trips the stack probe.
+        let box = _PreviewJobBox(job)
+        let graded = try box.graded()
         let scope = make(graded) ?? Self(red: Array(repeating: 0, count: binCount), green: Array(repeating: 0, count: binCount),
                                          blue: Array(repeating: 0, count: binCount), vectorscope: Array(repeating: 0, count: scopeSide * scopeSide))
-        if job.cameraRawClipping != nil || job.showsSharpenMask { return (try PixelFilter.run(job), scope) }
-        if job.showsShadowClipping || job.showsHighlightClipping {
-            return (try overlay(graded, shadows: job.showsShadowClipping, highlights: job.showsHighlightClipping), scope)
+        if box.job.cameraRawClipping != nil || box.job.showsSharpenMask { return (try PixelFilter.run(box.job), scope) }
+        if box.job.showsShadowClipping || box.job.showsHighlightClipping {
+            return (try overlay(graded, shadows: box.job.showsShadowClipping, highlights: box.job.showsHighlightClipping), scope)
         }
         return (graded, scope)
     }

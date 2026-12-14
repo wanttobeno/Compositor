@@ -912,9 +912,9 @@ final class CanvasView: NSView {
         guard session.document != nil, event.modifierFlags.contains(.command),
               event.modifierFlags.intersection([.control, .option]).isEmpty else { return false }
 
-        let zoomInIsDefault = ShortcutDefinition.all.first(where: { $0.isMenu && $0.title == "Zoom In" })
+        let zoomInIsDefault = ShortcutDefinition.all.first(where: { $0.isMenu && $0.key == "Zoom In" })
             .map { ShortcutSettings.shared.chord($0) == $0.original } ?? true
-        let zoomOutIsDefault = ShortcutDefinition.all.first(where: { $0.isMenu && $0.title == "Zoom Out" })
+        let zoomOutIsDefault = ShortcutDefinition.all.first(where: { $0.isMenu && $0.key == "Zoom Out" })
             .map { ShortcutSettings.shared.chord($0) == $0.original } ?? true
 
         // '+' is '=' with Shift on a Mac keyboard; the keypad has its own key codes.

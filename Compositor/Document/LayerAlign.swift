@@ -9,6 +9,18 @@ enum LayerAlignment: String, CaseIterable, Sendable {
     case left = "Left Edges", horizontalCenter = "Horizontal Centers", right = "Right Edges"
     case top = "Top Edges", verticalCenter = "Vertical Centers", bottom = "Bottom Edges"
 
+    /// The menu name; its raw value stays English, as the automation protocol names it.
+    var title: String {
+        switch self {
+        case .left: return String(localized: "Left Edges")
+        case .horizontalCenter: return String(localized: "Horizontal Centers")
+        case .right: return String(localized: "Right Edges")
+        case .top: return String(localized: "Top Edges")
+        case .verticalCenter: return String(localized: "Vertical Centers")
+        case .bottom: return String(localized: "Bottom Edges")
+        }
+    }
+
     var symbol: String {
         switch self {
         case .left: return "align.horizontal.left"
@@ -39,6 +51,16 @@ nonisolated
 enum LayerDistribution: String, CaseIterable, Sendable {
     case horizontalCenters = "Horizontal Centers", verticalCenters = "Vertical Centers"
     case horizontalSpacing = "Horizontal Spacing", verticalSpacing = "Vertical Spacing"
+
+    /// The menu name; its raw value stays English, as the automation protocol names it.
+    var title: String {
+        switch self {
+        case .horizontalCenters: return String(localized: "Horizontal Centers")
+        case .verticalCenters: return String(localized: "Vertical Centers")
+        case .horizontalSpacing: return String(localized: "Horizontal Spacing")
+        case .verticalSpacing: return String(localized: "Vertical Spacing")
+        }
+    }
 
     var symbol: String {
         switch self {
@@ -135,14 +157,14 @@ extension EditorSession {
         if let selection, !selection.isEmpty { target = selection.path.boundingBoxOfPath }
         else if items.count == 1 { target = CGRect(origin: .zero, size: document.size) }
         else { target = items.map(\.box).reduce(CGRect.null) { $0.union($1) } }
-        move(items, by: items.map { alignment.offset(of: $0.box, to: target) }, name: "Align " + alignment.rawValue)
+        move(items, by: items.map { alignment.offset(of: $0.box, to: target) }, name: String(localized: "Align \(alignment.title)"))
     }
 
     @MainActor func distributeLayers(_ distribution: LayerDistribution) {
         commitTransform()
         let items = alignmentItems
         guard items.count > 2 else { return }
-        move(items, by: distribution.offsets(of: items.map(\.box)), name: "Distribute " + distribution.rawValue)
+        move(items, by: distribution.offsets(of: items.map(\.box)), name: String(localized: "Distribute \(distribution.title)"))
     }
 
     /// Moves each item's layers by its offset, rounded to whole pixels so nothing lands between them and has to be

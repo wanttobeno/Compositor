@@ -7,6 +7,14 @@ nonisolated
 enum CameraRawUprightMode: String, CaseIterable, Sendable {
     case off = "Off"
     case guided = "Guided"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .off: return String(localized: "Off")
+        case .guided: return String(localized: "Guided")
+        }
+    }
 }
 
 #if compiler(>=6.2)
@@ -15,6 +23,14 @@ nonisolated
 enum CameraRawProjection: String, CaseIterable, Sendable {
     case perspective = "Perspective"
     case rectilinear = "Rectilinear"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .perspective: return String(localized: "Perspective")
+        case .rectilinear: return String(localized: "Rectilinear")
+        }
+    }
 }
 
 /// A guide line in normalized image coordinates, 0…1 from the lower-left of the pixel grid.
@@ -194,6 +210,18 @@ enum CameraRawProcessVersion: String, CaseIterable, Sendable {
     case version4 = "Version 4"
     case version5 = "Version 5"
     case version6 = "Version 6"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .version1: return String(localized: "Version 1")
+        case .version2: return String(localized: "Version 2")
+        case .version3: return String(localized: "Version 3")
+        case .version4: return String(localized: "Version 4")
+        case .version5: return String(localized: "Version 5")
+        case .version6: return String(localized: "Version 6")
+        }
+    }
     var kernelValue: Int32 {
         switch self {
         case .version1: return 1

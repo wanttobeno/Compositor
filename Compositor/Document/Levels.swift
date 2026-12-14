@@ -7,6 +7,16 @@ nonisolated
 enum LevelsChannel: String, CaseIterable, Sendable, Codable {
     case rgb = "RGB", red = "Red", green = "Green", blue = "Blue"
     var index: Int { Self.allCases.firstIndex(of: self)! }
+
+    /// The menu name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .rgb: return String(localized: "RGB")
+        case .red: return String(localized: "Red")
+        case .green: return String(localized: "Green")
+        case .blue: return String(localized: "Blue")
+        }
+    }
 }
 #if compiler(>=6.2)
 nonisolated
@@ -248,7 +258,7 @@ extension EditorSession {
                   let current = document?.layers[index], displayedAsset(for: current)?.image === edit.original.image,
                   pixelEditTransformMatches(current, transform: edit.transform) else { return }
             let edited = try layerByEditingPixels(current, asset: asset, transform: current.transform, mask: current.mask)
-            beginEdit("Levels")
+            beginEdit(String(localized: "Levels"))
             document?.layers[index] = edited
             endEdit()
         } catch { brushError = error.localizedDescription }

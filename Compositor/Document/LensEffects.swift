@@ -12,6 +12,17 @@ enum LensEffect: String, CaseIterable, Codable, Sendable {
     case mist = "Mist"
     case prism = "Prism"
     case bokeh = "Bokeh"
+
+    /// The menu name; its raw value stays English, as saved projects and the automation protocol name it.
+    var title: String {
+        switch self {
+        case .anamorphicFlare: return String(localized: "Anamorphic Flare")
+        case .starburst: return String(localized: "Starburst")
+        case .mist: return String(localized: "Mist")
+        case .prism: return String(localized: "Prism")
+        case .bokeh: return String(localized: "Bokeh")
+        }
+    }
 }
 
 /// The shape a lens draws its out-of-focus lights in.
@@ -27,6 +38,16 @@ enum BokehShape: String, CaseIterable, Codable, Sendable {
     case oval = "Oval"
     /// Clipped into a lemon shape toward the frame's edges, as fast and vintage lenses draw them.
     case catsEye = "Cat's Eye"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .round: return String(localized: "Round")
+        case .hexagon: return String(localized: "Hexagon")
+        case .oval: return String(localized: "Oval")
+        case .catsEye: return String(localized: "Cat's Eye")
+        }
+    }
 
     var index: UInt32 { UInt32(Self.allCases.firstIndex(of: self) ?? 0) }
 }

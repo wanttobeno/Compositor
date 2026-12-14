@@ -31,7 +31,7 @@ struct KeyboardShortcutTests {
     @Test func deleteKeyMenuShortcutsFindTheirEntries() throws {
         let settings = ShortcutSettings(defaults: try defaults())
         #expect(settings.menu(.delete, modifiers: .option) == ShortcutChord("\u{7f}", 2))
-        let fill = try #require(ShortcutDefinition.all.first { $0.title == "Fill with Foreground" })
+        let fill = try #require(ShortcutDefinition.all.first { $0.key == "Fill with Foreground" })
         settings.save([fill.id: ShortcutChord("f", 3)])
         #expect(settings.menu(.delete, modifiers: .option) == ShortcutChord("f", 3))
         // And the Delete key still reaches the menu as the Delete key.
@@ -54,7 +54,7 @@ extension KeyboardShortcutTests {
     @Test func hideCompositorAndHideOthersAreTheirOwnEntries() throws {
         let settings = ShortcutSettings(defaults: try defaults())
         let others = try #require(ShortcutDefinition.all.first { $0.original == ShortcutChord("h", 3) })
-        #expect(others.title == "Hide Others")
+        #expect(others.key == "Hide Others")
         #expect(settings.assigned("Hide Compositor") == nil)
         settings.save(["Menus:Hide Compositor": ShortcutChord("h", 5)])
         #expect(settings.assigned("Hide Compositor") == KeyboardShortcut("h", modifiers: [.command, .control]))
@@ -87,7 +87,7 @@ extension KeyboardShortcutTests {
     /// A cleared default has no key at all, rather than falling back to its default, and frees the key for another.
     @Test func aClearedShortcutHasNoKey() throws {
         let settings = ShortcutSettings(defaults: try defaults())
-        let undo = try #require(ShortcutDefinition.all.first { $0.isMenu && $0.title == "Undo" })
+        let undo = try #require(ShortcutDefinition.all.first { $0.isMenu && $0.key == "Undo" })
         let proof = "Menus:CMYK Proof Colors"
         #expect(ShortcutSettings.problem(in: [proof: ShortcutChord("z", 1)]) != nil, "⌘Z is Undo's")
         settings.save([undo.id: .unassigned, proof: ShortcutChord("z", 1)])
@@ -98,7 +98,7 @@ extension KeyboardShortcutTests {
 
     @Test func aClearedCanvasKeyDoesNothing() throws {
         let settings = ShortcutSettings(defaults: try defaults())
-        let brush = try #require(ShortcutDefinition.all.first { $0.title == "Brush tool" })
+        let brush = try #require(ShortcutDefinition.all.first { $0.key == "Brush tool" })
         settings.save([brush.id: .unassigned])
         func key(_ characters: String, _ code: UInt16) throws -> NSEvent {
             try #require(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [], timestamp: 0, windowNumber: 0,

@@ -3,24 +3,79 @@ import AppKit
 #if compiler(>=6.2)
 nonisolated
 #endif
-enum CameraRawCurvePage: String, CaseIterable, Sendable { case parametric = "Parametric", point = "Point" }
+enum CameraRawCurvePage: String, CaseIterable, Sendable {
+    case parametric = "Parametric", point = "Point"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .parametric: return String(localized: "Parametric")
+        case .point: return String(localized: "Point")
+        }
+    }
+}
 #if compiler(>=6.2)
 nonisolated
 #endif
-enum CameraRawPointChannel: String, CaseIterable, Sendable { case rgb = "RGB", red = "Red", green = "Green", blue = "Blue" }
+enum CameraRawPointChannel: String, CaseIterable, Sendable {
+    case rgb = "RGB", red = "Red", green = "Green", blue = "Blue"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .rgb: return String(localized: "RGB")
+        case .red: return String(localized: "Red")
+        case .green: return String(localized: "Green")
+        case .blue: return String(localized: "Blue")
+        }
+    }
+}
 #if compiler(>=6.2)
 nonisolated
 #endif
-enum CameraRawMixerPage: String, CaseIterable, Sendable { case hsl = "HSL", color = "Color", point = "Point Color" }
+enum CameraRawMixerPage: String, CaseIterable, Sendable {
+    case hsl = "HSL", color = "Color", point = "Point Color"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .hsl: return String(localized: "HSL")
+        case .color: return String(localized: "Color")
+        case .point: return String(localized: "Point Color")
+        }
+    }
+}
 #if compiler(>=6.2)
 nonisolated
 #endif
-enum CameraRawMixerTab: String, CaseIterable, Sendable { case hue = "Hue", saturation = "Saturation", luminance = "Luminance" }
+enum CameraRawMixerTab: String, CaseIterable, Sendable {
+    case hue = "Hue", saturation = "Saturation", luminance = "Luminance"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .hue: return String(localized: "Hue")
+        case .saturation: return String(localized: "Saturation")
+        case .luminance: return String(localized: "Luminance")
+        }
+    }
+}
 #if compiler(>=6.2)
 nonisolated
 #endif
 enum CameraRawGradePage: String, CaseIterable, Sendable {
     case threeWay = "Three-Way", shadows = "Shadows", midtones = "Midtones", highlights = "Highlights", global = "Global"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .threeWay: return String(localized: "Three-Way")
+        case .shadows: return String(localized: "Shadows")
+        case .midtones: return String(localized: "Midtones")
+        case .highlights: return String(localized: "Highlights")
+        case .global: return String(localized: "Global")
+        }
+    }
 }
 
 struct CameraRawDrag {

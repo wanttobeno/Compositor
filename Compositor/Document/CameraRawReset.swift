@@ -15,6 +15,22 @@ enum CameraRawGroup: String, CaseIterable, Sendable {
     case optics = "Optics"
     case geometry = "Geometry"
     case calibration = "Calibration"
+
+    /// The section's name, for Reset's tip; its raw value stays English.
+    var title: String {
+        switch self {
+        case .light: return String(localized: "Light")
+        case .color: return String(localized: "Color")
+        case .effects: return String(localized: "Effects")
+        case .curve: return String(localized: "Curve")
+        case .mixer: return String(localized: "Color Mixer")
+        case .grading: return String(localized: "Color Grading")
+        case .detail: return String(localized: "Detail")
+        case .optics: return String(localized: "Optics")
+        case .geometry: return String(localized: "Geometry")
+        case .calibration: return String(localized: "Calibration")
+        }
+    }
 }
 
 #if compiler(>=6.2)

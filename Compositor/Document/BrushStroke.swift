@@ -7,6 +7,15 @@ enum SpotHealingMode: String, CaseIterable, Sendable, Hashable {
     case contentAware = "Content-Aware"
     case createTexture = "Create Texture"
     case proximityMatch = "Proximity Match"
+
+    /// The menu name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .contentAware: return String(localized: "Content-Aware")
+        case .createTexture: return String(localized: "Create Texture")
+        case .proximityMatch: return String(localized: "Proximity Match")
+        }
+    }
 }
 
 /// The Brush's tips. Each works as it is, with nothing to set: the Airbrush is the soft round brush, with Hardness to
@@ -19,6 +28,16 @@ enum BrushKind: String, CaseIterable, Sendable {
     case airbrush = "Airbrush"
     case pen = "Pen"
     case pencil = "Pencil"
+
+    /// The menu name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .airbrush: return String(localized: "Airbrush")
+        case .pen: return String(localized: "Pen")
+        case .pencil: return String(localized: "Pencil")
+        }
+    }
+
     var symbol: String { self == .airbrush ? "aqi.medium" : self == .pen ? "scribble.variable" : "pencil" }
 }
 

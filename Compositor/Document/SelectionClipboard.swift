@@ -157,12 +157,12 @@ extension EditorSession {
         guard canPaste, let document else { return }
         let pasteboard = Self.pasteboard
         if let clip = pixelClipboard, pasteboard.changeCount == clip.changeCount {
-            addPixelLayer(clip.image, at: clip.origin, name: nextLayerName(), editName: "Paste", besideFolder: true)
+            addPixelLayer(clip.image, at: clip.origin, name: nextLayerName(), editName: String(localized: "Paste"), besideFolder: true)
         } else if let external = NSImage(pasteboard: pasteboard)?.cgImage(forProposedRect: nil, context: nil, hints: nil),
                   let image = try? Self.sRGBCopy(of: external) {
             let origin = CGPoint(x: floor((document.size.width - CGFloat(image.width)) / 2),
                                  y: floor((document.size.height - CGFloat(image.height)) / 2))
-            addPixelLayer(image, at: origin, name: nextLayerName(), editName: "Paste", besideFolder: true)
+            addPixelLayer(image, at: origin, name: nextLayerName(), editName: String(localized: "Paste"), besideFolder: true)
         } else { NSSound.beep() }
     }
 
@@ -210,7 +210,7 @@ extension EditorSession {
         guard !layer.isGroup else { return }
         do {
             guard let copied = try renderSelectedPixels(from: layer, mask: isMaskSelected) else { NSSound.beep(); return }
-            addPixelLayer(copied.image, at: copied.region.origin, name: nextLayerName(), editName: "Layer via Copy")
+            addPixelLayer(copied.image, at: copied.region.origin, name: nextLayerName(), editName: String(localized: "Layer via Copy"))
         } catch { brushError = error.localizedDescription }
     }
 
@@ -229,7 +229,7 @@ extension EditorSession {
     /// A copy of each layer (a folder with all it holds), as one undo step: Duplicate Layer, and Paste of layers Copy
     /// took whole. One copy sits just above its original; several stack together, in their order, above the topmost
     /// original, as Photoshop's do. The copies end up selected.
-    func duplicateLayers(_ ids: [UUID], editName: String = "Duplicate Layer") {
+    func duplicateLayers(_ ids: [UUID], editName: String = String(localized: "Duplicate Layer")) {
         guard canEditLayers, !ids.isEmpty else { return }
         let active = activeLayerID
         beginEdit(editName)
@@ -307,7 +307,7 @@ extension EditorSession {
     func duplicateLayer(_ id: UUID, in parent: UUID?, above target: UUID? = nil, atBottom: Bool = false) -> Bool {
         guard canEditLayers,
               canPlaceLayer(id, in: parent) else { return false }
-        beginEdit("Duplicate Layer")
+        beginEdit(String(localized: "Duplicate Layer"))
         defer { endEdit() }
         selectLayer(id)
         duplicateActiveLayer()
@@ -342,11 +342,14 @@ extension EditorSession {
         endEdit()
     }
 
-    func nextLayerName() -> String {
-        let names = Set(document?.layers.map(\.name) ?? [])
-        var number = 1
-        while names.contains("Layer \(number)") { number += 1 }
-        return "Layer \(number)"
+    func nextLayerName() -> String { Self.freeLayerName(after: document?.layers.map(\.name) ?? [], base: "Layer") }
+
+    /// A new layer's or folder's name: the lowest "Layer N" (or "Folder N") no other layer has, counted in English.
+    /// The Layers panel translates what it shows, so a project made in one language numbers the same in every other.
+    nonisolated static func freeLayerName(after names: [String], base: String) -> String {
+        let taken = Set(names)
+        let number = (1...).lazy.first { !taken.contains("\(base) \($0)") } ?? 1
+        return String(localized: "\(base) \(number)")
     }
 
     /// Normalizes an image from another app to the working sRGB RGBA format.

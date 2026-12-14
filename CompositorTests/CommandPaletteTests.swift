@@ -8,6 +8,15 @@ struct CommandPaletteTests {
         CommandPaletteEntry(id: id, shortcut: nil, isEnabled: enabled, perform: {})
     }
 
+    /// A menu command's path as the menu bar shows it: each menu and the item translated, in whichever language the
+    /// test host runs, with the ellipsis that opens a panel.
+    private func menuPath(_ menus: String..., item: String) -> String {
+        let opensPanel = item.hasSuffix("\u{2026}")
+        let name = opensPanel ? item.dropLast().description : item
+        return (menus.map { CommandPaletteMenu.key($0) } + [CommandPaletteMenu.key(name) + (opensPanel ? "\u{2026}" : "")])
+            .joined(separator: " › ")
+    }
+
     @Test func lettersInOrderMatchAndWordStartsCount() {
         #expect(CommandPaletteSearch.score("gb", in: "Filter › Gaussian Blur…") != nil)
         #expect(CommandPaletteSearch.score("BLUR", in: "Filter › Gaussian Blur…") != nil, "case doesn't matter")
@@ -57,15 +66,19 @@ struct CommandPaletteTests {
         let bar = try #require(NSApp.mainMenu)
         func entries() -> [CommandPaletteEntry] { CommandPaletteMenu.entries(in: bar, skipping: CommandPaletteController.skipped) }
         func gridState() -> NSControl.StateValue? {
-            bar.items.first { $0.title == "View" }?.submenu?.items.first { $0.title == "Pixel Grid (800% and above)" }?.state
+            bar.items.first { CommandPaletteMenu.key($0.title) == "View" }?.submenu?.items.first {
+                CommandPaletteMenu.key($0.title) == "Pixel Grid (800% and above)"
+            }?.state
         }
         let listed = entries()
         let titles = Set(listed.map(\.title))
-        #expect(titles.contains("Filter › Gaussian Blur…") && !titles.contains("View › Search Commands…"))
+        #expect(titles.contains(menuPath("Filter", item: "Gaussian Blur…"))
+                && !titles.contains(menuPath("View", item: "Search Commands…")))
         // The test host has no document open, so Zoom In is disabled: listed, greyed.
-        let zoom = try #require(listed.first { $0.title == "View › Zoom In" })
+        let zoom = try #require(listed.first { $0.title == menuPath("View", item: "Zoom In") })
         #expect(!zoom.isEnabled)
-        let grid = try #require(listed.first { $0.title == "View › Pixel Grid (800% and above)" })
+        // Its key comes from the menus' English names, not from its state, which SwiftUI has already translated.
+        let grid = try #require(listed.first { $0.title == menuPath("View", item: "Pixel Grid (800% and above)") })
         let before = try #require(gridState())
         grid.perform()
         try await Task.sleep(for: .milliseconds(300))

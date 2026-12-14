@@ -85,7 +85,7 @@ final class ProjectController {
             panel.allowedContentTypes = [.png]
             panel.canCreateDirectories = true
             panel.isExtensionHidden = false
-            panel.title = "Export Layer as PNG"
+            panel.title = String(localized: "Export Layer as PNG")
             panel.nameFieldStringValue = names[0]
             guard await run(panel), let url = panel.url else { return }
             urls = [url]
@@ -95,7 +95,7 @@ final class ProjectController {
             panel.canChooseDirectories = true
             panel.canChooseFiles = false
             panel.canCreateDirectories = true
-            panel.title = "Export \(layers.count) Layers as PNGs"
+            panel.title = String(localized: "Export \(layers.count) Layers as PNGs")
             panel.message = "Choose a folder for the layers’ PNGs."
             panel.prompt = "Export"
             guard await run(panel), let url = panel.url else { return }
@@ -104,10 +104,10 @@ final class ProjectController {
             let existing = urls.filter { FileManager.default.fileExists(atPath: $0.path) }
             if !existing.isEmpty {
                 let alert = NSAlert()
-                alert.messageText = existing.count == 1 ? "“\(existing[0].lastPathComponent)” already exists. Replace it?"
+                alert.messageText = existing.count == 1 ? String(localized: "“\(existing[0].lastPathComponent)” already exists. Replace it?")
                     : "\(existing.count) of these files already exist in “\(url.lastPathComponent)”. Replace them?"
-                alert.addButton(withTitle: "Replace")
-                alert.addButton(withTitle: "Cancel")
+                alert.addButton(withTitle: String(localized: "Replace"))
+                alert.addButton(withTitle: String(localized: "Cancel"))
                 guard await show(alert) == .alertFirstButtonReturn else { return }
             }
         }
@@ -124,9 +124,9 @@ final class ProjectController {
         } catch { await showError("Couldn’t export layers", error: error); return }
         if !empty.isEmpty {
             let alert = NSAlert()
-            alert.messageText = empty.count == 1 ? "“\(empty[0])” has nothing to export" : "\(empty.count) layers have nothing to export"
-            alert.informativeText = "A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG."
-            alert.addButton(withTitle: "OK")
+            alert.messageText = empty.count == 1 ? String(localized: "“\(empty[0])” has nothing to export") : String(localized: "\(empty.count) layers have nothing to export")
+            alert.informativeText = String(localized: "A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG.")
+            alert.addButton(withTitle: String(localized: "OK"))
             _ = await show(alert)
         }
     }
@@ -159,7 +159,7 @@ final class ProjectController {
             let chosen: (data: Data, format: ExportFormat)? = await withCheckedContinuation { continuation in
                 let sheet = NSWindow()
                 sheet.styleMask = [.titled, .fullSizeContentView]
-                sheet.title = "Export As"
+                sheet.title = String(localized: "Export As")
                 sheet.titleVisibility = .hidden
                 sheet.contentViewController = NSHostingController(rootView: ExportAsSheet(
                     raster: raster, deepRaster: deepRaster, hdrRaster: hdrRaster, snapshot: snapshot, session: session,
@@ -199,7 +199,7 @@ final class ProjectController {
 
     /// The name an export starts with: the project's, or the image the document began as, or Untitled.
     static func exportName(projectURL: URL?, source: URL?, format: ExportFormat) -> String {
-        ((projectURL ?? source)?.deletingPathExtension().lastPathComponent ?? "Untitled")
+        ((projectURL ?? source)?.deletingPathExtension().lastPathComponent ?? String(localized: "Untitled"))
             + "." + (format.type.preferredFilenameExtension ?? format.rawValue.lowercased())
     }
 
@@ -209,7 +209,7 @@ final class ProjectController {
         panel.allowedContentTypes = [format.type]
         panel.canCreateDirectories = true
         panel.isExtensionHidden = false
-        panel.title = "Export " + format.rawValue
+        panel.title = String(localized: "Export \(format.titleKey)")
         panel.nameFieldStringValue = Self.exportName(projectURL: session.projectURL, source: session.sourceImageURL, format: format)
         if session.projectURL == nil, let source = session.sourceImageURL {
             panel.directoryURL = source.deletingLastPathComponent()
@@ -225,7 +225,7 @@ final class ProjectController {
         let options: CanvasSizeOptions? = await withCheckedContinuation { continuation in
             let sheet = NSWindow()
             sheet.styleMask = [.titled, .fullSizeContentView]
-            sheet.title = "Canvas Size"
+            sheet.title = String(localized: "Canvas Size")
             sheet.titleVisibility = .hidden
             sheet.contentViewController = NSHostingController(rootView: CanvasSizeSheet(document: document, session: session) { options in
                 window.endSheet(sheet)
@@ -248,7 +248,7 @@ final class ProjectController {
         let options: ImageSizeOptions? = await withCheckedContinuation { continuation in
             let sheet = NSWindow()
             sheet.styleMask = [.titled, .fullSizeContentView]
-            sheet.title = "Image Size"
+            sheet.title = String(localized: "Image Size")
             sheet.titleVisibility = .hidden
             sheet.contentViewController = NSHostingController(rootView: ImageSizeSheet(document: document) { options in
                 window.endSheet(sheet)
@@ -271,7 +271,7 @@ final class ProjectController {
         let options: TrimOptions? = await withCheckedContinuation { continuation in
             let sheet = NSWindow()
             sheet.styleMask = [.titled, .fullSizeContentView]
-            sheet.title = "Trim"
+            sheet.title = String(localized: "Trim")
             sheet.titleVisibility = .hidden
             sheet.contentViewController = NSHostingController(rootView: TrimSheet { options in
                 window.endSheet(sheet)
@@ -346,7 +346,7 @@ final class ProjectController {
             panel.nameFieldStringValue = session.projectURL?.lastPathComponent
                 ?? source.map { $0.deletingPathExtension().lastPathComponent + ".comp" } ?? "Untitled.comp"
             if let source { panel.directoryURL = source.deletingLastPathComponent() }
-            panel.title = asNew ? "Save Project As" : "Save Project"
+            panel.title = asNew ? String(localized: "Save Project As") : String(localized: "Save Project")
             let response: NSApplication.ModalResponse
             if let window { response = await panel.beginSheetModal(for: window) }
             else { response = await panel.begin() }
@@ -398,7 +398,7 @@ final class ProjectController {
             panel.allowsMultipleSelection = false
             panel.canChooseDirectories = false
             panel.treatsFilePackagesAsDirectories = false
-            panel.title = "Open Project"
+            panel.title = String(localized: "Open Project")
             let response: NSApplication.ModalResponse
             if let window { response = await panel.beginSheetModal(for: window) }
             else { response = await panel.begin() }
@@ -467,7 +467,7 @@ final class ProjectController {
     /// it was opened from, an artboard's, or Untitled), so it never asks about an Untitled the tab doesn't show.
     var savePromptName: String {
         session.projectURL?.lastPathComponent
-            ?? workspace?.tabs.first { $0.controller === self }?.defaultName ?? "Untitled"
+            ?? workspace?.tabs.first { $0.controller === self }?.localizedDefaultName ?? String(localized: "Untitled")
     }
 
     private func confirmReplacement() async -> Bool {
@@ -475,11 +475,11 @@ final class ProjectController {
         await finishWriting()
         guard session.isModified, session.document != nil else { return true }
         let alert = NSAlert()
-        alert.messageText = "Save changes to \(savePromptName)?"
-        alert.informativeText = "Your changes will be lost if you don’t save them."
-        alert.addButton(withTitle: "Save")
-        alert.addButton(withTitle: "Cancel")
-        alert.addButton(withTitle: "Don’t Save")
+        alert.messageText = String(localized: "Save changes to \(savePromptName)?")
+        alert.informativeText = String(localized: "Your changes will be lost if you don’t save them.")
+        alert.addButton(withTitle: String(localized: "Save"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        alert.addButton(withTitle: String(localized: "Don’t Save"))
         let response = await show(alert)
         if response == .alertFirstButtonReturn { return await saveCurrent() }
         return response == .alertThirdButtonReturn
@@ -490,7 +490,7 @@ final class ProjectController {
         alert.alertStyle = .warning
         alert.messageText = title
         alert.informativeText = error.localizedDescription
-        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: String(localized: "OK"))
         _ = await show(alert)
     }
 
@@ -553,6 +553,20 @@ enum ExportFormat: String, CaseIterable {
     case channelPack = "Channel Pack"
     /// The layers, for Photoshop and After Effects (see `PSDWriter`). Last, as an interchange format.
     case psd = "PSD"
+    /// The format's name in panels and menus; its raw value stays English, as the saved preference names it.
+    var titleKey: String {
+        switch self {
+        case .png: "PNG"
+        case .jpeg: "JPEG"
+        case .webp: "WebP"
+        case .tiff: "TIFF"
+        case .pdf: "PDF"
+        case .gif: "GIF"
+        case .exr: "EXR"
+        case .channelPack: "Channel Pack"
+        case .psd: "PSD"
+        }
+    }
     var type: UTType {
         switch self {
         case .png, .channelPack: .png

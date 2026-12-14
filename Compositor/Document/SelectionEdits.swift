@@ -67,7 +67,7 @@ extension EditorSession {
         let color = isMaskSelected
             ? CGColor(gray: value.red, alpha: 1)
             : CGColor(colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!, components: [value.red, value.green, value.blue, 1])!
-        await applyPixelEdit(to: layer, name: isMaskSelected ? "Fill Mask" : "Fill") { try $0.fill(color) }
+        await applyPixelEdit(to: layer, name: isMaskSelected ? String(localized: "Fill Mask") : String(localized: "Fill")) { try $0.fill(color) }
     }
 
     /// Delete with a selection: image pixels become transparent; on a mask the
@@ -76,7 +76,7 @@ extension EditorSession {
         guard selection != nil, canEditPixels, let layer = activeLayer else { return }
         if isMaskSelected { await fillSelection(with: .background); return }
         guard layer.asset != nil else { return }
-        await applyPixelEdit(to: layer, name: "Clear") { try $0.clearPixels() }
+        await applyPixelEdit(to: layer, name: String(localized: "Clear")) { try $0.clearPixels() }
     }
 
     /// The Delete key: clears the selection when there is one; otherwise deletes the
@@ -150,7 +150,7 @@ extension EditorSession {
             guard let current = self.document?.layers[safe: index], current.id == layer.id else { return }
             guard pixelEditTargetMatches(current, original: layer), current.mask?.asset.image === layer.mask?.asset.image else { return }
             let edited = mask ? nil : try layerByEditingPixels(current, asset: asset, transform: current.transform, mask: current.mask)
-            beginEdit(mask ? "Invert Mask" : "Invert")
+            beginEdit(mask ? String(localized: "Invert Mask") : String(localized: "Invert"))
             if mask {
                 self.document?.layers[index].mask = current.mask.map { $0.replacing(asset) } ?? LayerMask(asset: asset)
             } else if let edited { self.document?.layers[index] = edited }
@@ -210,7 +210,7 @@ extension EditorSession {
             let moved = move.movedSelection
             do {
                 try move.applyOffset()
-                try await commitRasterEdit(move.raster, name: move.duplicate ? "Duplicate Pixels" : "Move Pixels") { self.document?.selection = moved }
+                try await commitRasterEdit(move.raster, name: move.duplicate ? String(localized: "Duplicate Pixels") : String(localized: "Move Pixels")) { self.document?.selection = moved }
             } catch { brushError = error.localizedDescription }
         }
         pixelMove = nil

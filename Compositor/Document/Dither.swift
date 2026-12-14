@@ -23,6 +23,21 @@ enum DitherStyle: String, CaseIterable, Sendable {
         [.dots, .lines, .diamonds],
         [.patterns, .ascii],
     ]
+    /// The style's menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .atkinson: return String(localized: "Atkinson (Classic Mac)")
+        case .floydSteinberg: return String(localized: "Floyd–Steinberg")
+        case .bayer2: return String(localized: "Bayer 2 × 2")
+        case .bayer4: return String(localized: "Bayer 4 × 4")
+        case .bayer8: return String(localized: "Bayer 8 × 8")
+        case .dots: return String(localized: "Halftone Dots")
+        case .lines: return String(localized: "Halftone Lines")
+        case .diamonds: return String(localized: "Halftone Diamonds")
+        case .patterns: return String(localized: "Mac Patterns")
+        case .ascii: return String(localized: "ASCII")
+        }
+    }
     var code: Int32 { Int32(Self.allCases.firstIndex(of: self)!) }
     /// Error diffusion: each pixel's rounding error is passed to its neighbors.
     var diffuses: Bool { Self.groups[0].contains(self) }
@@ -43,6 +58,14 @@ nonisolated
 enum DitherPixelShape: String, CaseIterable, Sendable {
     case square = "Square"
     case dot = "Dot"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .square: return String(localized: "Square")
+        case .dot: return String(localized: "Dot")
+        }
+    }
 }
 
 #if compiler(>=6.2)
@@ -52,6 +75,15 @@ enum DitherColors: String, CaseIterable, Sendable {
     case blackWhite = "Black & White"
     case twoColors = "Two Colors"
     case original = "Original"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .blackWhite: return String(localized: "Black & White")
+        case .twoColors: return String(localized: "Two Colors")
+        case .original: return String(localized: "Original")
+        }
+    }
 }
 
 #if compiler(>=6.2)

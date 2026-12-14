@@ -33,6 +33,36 @@ enum FilterKind: String, CaseIterable, Sendable {
     case grain = "Grain"
     case blackWhite = "Black & White"
     case colorBalance = "Color Balance"
+    /// The filter's menu name; its raw value stays English, as saved projects and the automation protocol name it.
+    var title: String {
+        switch self {
+        case .gaussianBlur: return String(localized: "Gaussian Blur")
+        case .motionBlur: return String(localized: "Motion Blur")
+        case .progressiveBlur: return String(localized: "Progressive Blur")
+        case .sharpen: return String(localized: "Sharpen")
+        case .reduceNoise: return String(localized: "Reduce Noise")
+        case .addNoise: return String(localized: "Add Noise")
+        case .vignette: return String(localized: "Vignette")
+        case .bloomGlow: return String(localized: "Bloom / Glow")
+        case .dither: return String(localized: "Dither")
+        case .scanlines: return String(localized: "Scanlines")
+        case .rgbSplit: return String(localized: "RGB Split")
+        case .lensEffects: return String(localized: "Lens Effects")
+        case .tonalContrast: return String(localized: "Tonal Contrast")
+        case .volumetricLight: return String(localized: "Volumetric Light")
+        case .rimLight: return String(localized: "Rim Light")
+        case .lensCorrection: return String(localized: "Lens Correction")
+        case .cameraRaw: return String(localized: "Camera Raw Filter")
+        case .removeBackground: return String(localized: "Remove Background")
+        case .contentAwareFill: return String(localized: "Content-Aware Fill")
+        case .curves: return String(localized: "Curves")
+        case .exposure: return String(localized: "Exposure")
+        case .gradientMap: return String(localized: "Gradient Map")
+        case .grain: return String(localized: "Grain")
+        case .blackWhite: return String(localized: "Black & White")
+        case .colorBalance: return String(localized: "Color Balance")
+        }
+    }
     var isAutomatic: Bool { self == .contentAwareFill || self == .removeBackground }
     /// The Filter menu's own filters, which Last Filter can run again; not Content-Aware Fill or the Image menu's.
     var repeatsAsLastFilter: Bool { self != .contentAwareFill && !isImageAdjustment }
@@ -72,6 +102,13 @@ nonisolated
 enum BackgroundQuality: String, CaseIterable, Sendable {
     case basic = "Basic"
     case advanced = "Advanced"
+    /// The menu name; its raw value stays English, as saved projects and the automation protocol name it.
+    var title: String {
+        switch self {
+        case .basic: return String(localized: "Basic")
+        case .advanced: return String(localized: "Advanced")
+        }
+    }
 }
 
 /// Every filter's settings; each filter reads only its own.
@@ -1246,7 +1283,7 @@ extension EditorSession {
                 mask = owned.replacing(try LayerMask.asset(from: carried))
             }
             let edited = try layerByEditingPixels(current, asset: asset, transform: made.transform ?? current.transform, mask: mask)
-            beginEdit(edit.kind.rawValue)
+            beginEdit(edit.kind.title)
             document?.layers[index] = edited
             endEdit()
         } catch { brushError = error.localizedDescription }
@@ -1281,7 +1318,7 @@ extension EditorSession {
                   let layer = document?.layers[index], displayedAsset(for: layer)?.image === edit.original.image,
                   pixelEditTransformMatches(layer, transform: edit.transform) else { return }
             let asset = try LayerMask.asset(from: made)
-            beginEdit(edit.kind.rawValue)
+            beginEdit(edit.kind.title)
             document?.layers[index].mask = layer.mask.map { $0.replacing(asset) } ?? LayerMask(asset: asset)
             document?.layers[index].mask?.isEnabled = true
             isMaskSelected = true

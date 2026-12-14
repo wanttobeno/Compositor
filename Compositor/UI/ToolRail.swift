@@ -84,7 +84,7 @@ struct ToolRailStack: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain).help(tool.label).accessibilityLabel(tool.label)
+        .buttonStyle(.plain).help(Text(verbatim: tool.label)).accessibilityLabel(Text(tool.paletteTitle))
         .foregroundStyle(.primary)
         .accessibilityAddTraits(session.tool == tool ? .isSelected : [])
     }

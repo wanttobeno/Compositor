@@ -218,7 +218,7 @@ struct ProjectTabStrip: View {
 
 @MainActor private func projectTabLabelWidth(_ tab: ProjectTab, active: Bool) -> CGFloat {
     let font = NSFont.systemFont(ofSize: 12, weight: active ? .semibold : .medium)
-    let titleWidth = (tab.title as NSString).size(withAttributes: [.font: font]).width
+    let titleWidth = (tab.localizedDefaultName as NSString).size(withAttributes: [.font: font]).width
     let dotWidth: CGFloat = tab.session.isModified ? 10 : 0 // 5 px dot and 5 px gap
     return min(155, max(35, ceil(titleWidth) + dotWidth))
 }
@@ -292,7 +292,7 @@ private struct OverflowTabsPill: View {
             guard workspace.canSwitch else { return [] }
             return hiddenIDs.compactMap { id in
                 workspace.tabs.first { $0.id == id }.map { tab in
-                    ((tab.session.isModified ? "• " : "") + tab.title, { workspace.select(tab.id) })
+                    ((tab.session.isModified ? "• " : "") + tab.localizedDefaultName, { workspace.select(tab.id) })
                 }
             }
         })
@@ -375,7 +375,7 @@ private struct ProjectTabButton: View {
                     if tab.session.isModified {
                         Circle().frame(width: 5, height: 5).accessibilityLabel("Unsaved changes")
                     }
-                    Text(tab.title).font(.system(size: 12, weight: active ? .semibold : .medium)).lineLimit(1)
+                    Text(verbatim: tab.localizedDefaultName).font(.system(size: 12, weight: active ? .semibold : .medium)).lineLimit(1)
                 }
                 .frame(width: projectTabLabelWidth(tab, active: active), alignment: .leading)
                 .padding(.leading, 11).padding(.trailing, workspace.canClose(tab) ? 8 : 11)
@@ -398,15 +398,15 @@ private struct ProjectTabButton: View {
                         .frame(width: 16, height: 28)
                         .padding(.trailing, 5)
                         .contentShape(Rectangle())
-                }.buttonStyle(.plain).help("Close \(tab.title)").disabled(!workspace.canSwitch)
-                    .accessibilityLabel("Close \(tab.title)")
+                }.buttonStyle(.plain).help("Close \(tab.localizedDefaultName)").disabled(!workspace.canSwitch)
+                    .accessibilityLabel("Close \(tab.localizedDefaultName)")
             }
         }
         .frame(height: 28)
         .foregroundStyle(active ? Color.primary : inactiveText)
         .background(tabFill, in: Capsule())
         .overlay(Capsule().strokeBorder(targeted ? Color.accentColor : .clear, lineWidth: 2))
-        .help(targeted ? "Add to \(tab.title)" : tab.title)
+        .help(targeted ? String(localized: "Add to \(tab.localizedDefaultName)") : tab.localizedDefaultName)
         .onDrop(of: [UTType.fileURL.identifier, UTType.image.identifier, ProjectWorkspace.layerType], delegate:
             ProjectTabDropDelegate(workspace: workspace, destination: tab.id, targeted: $targeted))
     }

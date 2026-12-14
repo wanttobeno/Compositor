@@ -273,6 +273,16 @@ extension EditorSession {
 
     /// Install immutable tiles immediately, including the undo entry. The next
     /// stroke and other tools can start without awaiting full-image assembly.
+    /// The name a brush stroke's undo step has: what it painted, or the edit that made it.
+    private static func strokeName(_ stroke: BrushStroke) -> String {
+        stroke.isMask ? String(localized: "Paint Mask")
+            : stroke.settings.erasing ? String(localized: "Erase")
+            : stroke.isBlur ? String(localized: "Blur")
+            : stroke.clone != nil ? String(localized: "Clone Stamp")
+            : stroke.settings.healing ? String(localized: "Spot Healing")
+            : String(localized: "Brush Stroke")
+    }
+
     func commitPaintSnapshot(_ stroke: BrushStroke) throws {
         let result = try stroke.paintSnapshot()
         guard result.transform.isValid,
@@ -287,7 +297,7 @@ extension EditorSession {
                 name: original.asset.name, raster: raster))
         }
         let edited = stroke.isMask ? nil : try layerByEditingPixels(current, asset: result.asset, transform: result.transform, mask: mask)
-        beginEdit(stroke.editName ?? (stroke.isMask ? "Paint Mask" : stroke.settings.erasing ? "Erase" : stroke.isBlur ? "Blur" : stroke.clone != nil ? "Clone Stamp" : stroke.settings.healing ? "Spot Healing" : "Brush Stroke"))
+        beginEdit(stroke.editName ?? Self.strokeName(stroke))
         if stroke.isMask {
             document?.layers[index].mask = current.mask.map { mask in
                 var painted = mask.replacing(result.asset)

@@ -24,6 +24,9 @@ struct PSDExportTests {
         return try #require(context.makeImage())
     }
 
+    /// The folder `groupSelectedLayers()` names by default, which is translated for its row in the Layers panel.
+    private var folderName: String { String(localized: "Folder 1") }
+
     /// Background, then a folder holding a masked Multiply layer and a layer clipped to it, then a hidden layer and a
     /// Levels adjustment on top.
     private func document() throws -> EditorSession {
@@ -63,9 +66,9 @@ struct PSDExportTests {
         let parsed = try PSDReader.read(written.data)
         #expect(parsed.width == 120 && parsed.height == 80)
         // Bottom to top; the adjustment layer is left out.
-        #expect(parsed.layers.map(\.name) == ["Sky", "Red", "Green", "Folder 1", "Hidden"])
+        #expect(parsed.layers.map(\.name) == ["Sky", "Red", "Green", folderName, "Hidden"])
         let byName = Dictionary(uniqueKeysWithValues: parsed.layers.map { ($0.name, $0) })
-        let folder = try #require(byName["Folder 1"])
+        let folder = try #require(byName[folderName])
         #expect(folder.isGroup && byName["Red"]?.parentID == folder.id && byName["Green"]?.parentID == folder.id)
         let red = try #require(byName["Red"])
         #expect(red.bounds == CGRect(x: 10, y: 20, width: 40, height: 30))

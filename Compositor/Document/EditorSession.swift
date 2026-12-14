@@ -103,7 +103,49 @@ enum NavigationTool: String, CaseIterable {
     /// Tools that draw and edit selections, sharing modifiers, moving, and nudging.
     var isSelectionTool: Bool { self == .marquee || self == .lasso || self == .wand }
     var symbol: String { self == .type ? "textformat" : self == .eyedropper ? "eyedropper" : self == .marquee ? "rectangle.dashed" : self == .lasso ? "lasso" : self == .wand ? "wand.and.stars" : self == .brush ? "paintbrush.pointed" : self == .spotHealing ? "bandage" : self == .cloneStamp ? "seal" : self == .blur ? "drop" : self == .gradient ? "square.bottomhalf.filled" : self == .shape ? "square.on.circle" : self == .crop ? "crop" : self == .move ? "arrow.up.left.and.arrow.down.right" : self == .hand ? "hand.raised" : "magnifyingglass" }
-    var label: String { self == .type ? "Type (T)" : self == .eyedropper ? "Eyedropper (I)" : self == .marquee ? "Marquee (M)" : self == .lasso ? "Lasso (L)" : self == .wand ? "Magic (W) · Tab switches Wand and Object" : self == .brush ? "Brush (B) · Eraser (E)" : self == .spotHealing ? "Spot Healing Brush (J)" : self == .cloneStamp ? "Clone Stamp (S) · Option-click sets the source" : self == .blur ? "Smear (R)" : self == .gradient ? "Gradient (G)" : self == .shape ? "Shape (U) · Shift-U switches Rectangle/Ellipse" : self == .crop ? "Crop (C)" : self == .move ? "Move / Transform (V)" : self == .hand ? "Hand (H)" : "Zoom (Z)" }
+    /// The tool's name in the command palette.
+    /// The tool's name in the command palette.
+    var paletteTitle: LocalizedStringKey {
+        switch self {
+        case .move: "Move / Transform"
+        case .marquee: "Marquee"
+        case .lasso: "Lasso"
+        case .wand: "Magic Wand"
+        case .crop: "Crop"
+        case .brush: "Brush"
+        case .spotHealing: "Spot Healing Brush"
+        case .cloneStamp: "Clone Stamp"
+        case .blur: "Smear"
+        case .gradient: "Gradient"
+        case .shape: "Shape"
+        case .type: "Type"
+        case .eyedropper: "Eyedropper"
+        case .hand: "Hand"
+        case .zoom: "Zoom"
+        case .idle: "No tool"
+        }
+    }
+    /// The tool rail's tip: its name and key.
+    var label: String {
+        switch self {
+        case .type: String(localized: "Type (T)")
+        case .eyedropper: String(localized: "Eyedropper (I)")
+        case .marquee: String(localized: "Marquee (M)")
+        case .lasso: String(localized: "Lasso (L)")
+        case .wand: String(localized: "Magic (W) · Tab switches Wand and Object")
+        case .brush: String(localized: "Brush (B) · Eraser (E)")
+        case .spotHealing: String(localized: "Spot Healing Brush (J)")
+        case .cloneStamp: String(localized: "Clone Stamp (S) · Option-click sets the source")
+        case .blur: String(localized: "Smear (R)")
+        case .gradient: String(localized: "Gradient (G)")
+        case .shape: String(localized: "Shape (U) · Shift-U switches Rectangle/Ellipse")
+        case .crop: String(localized: "Crop (C)")
+        case .move: String(localized: "Move / Transform (V)")
+        case .hand: String(localized: "Hand (H)")
+        case .zoom: String(localized: "Zoom (Z)")
+        case .idle: String(localized: "No tool")
+        }
+    }
 }
 
 private struct GIFLayerTimelineState {
@@ -679,7 +721,7 @@ final class EditorSession {
         let carried = selection.reduce(into: Set<UUID>()) { $0.formUnion(descendantIDs(of: $1)) }
         let targets = (document?.layers ?? []).filter { selection.contains($0.id) && !carried.contains($0.id) }.map(\.id)
         guard !targets.isEmpty else { return }
-        beginEdit(targets.count > 1 ? "Duplicate Layers" : "Duplicate Layer")
+        beginEdit(targets.count > 1 ? String(localized: "Duplicate Layers") : String(localized: "Duplicate Layer"))
         // Stacked as Duplicate Layer stacks them: several together above the topmost original.
         duplicateLayers(targets)
         let copies = selectedLayerIDs.subtracting(selection)
@@ -707,7 +749,7 @@ final class EditorSession {
         if let corners = edit.corners { commitDistort(edit, corners: corners); return }
         if let group = edit.group {
             guard edit.draft.isValid else { return }
-            beginEdit("Transform Layers")
+            beginEdit(String(localized: "Transform Layers"))
             for (id, original) in group.originals {
                 guard let index = document?.layers.firstIndex(where: { $0.id == id }) else { continue }
                 let moved = original.following(from: group.box, to: edit.draft)
@@ -722,7 +764,7 @@ final class EditorSession {
             return
         }
         guard edit.draft.isValid, let index = document?.layers.firstIndex(where: { $0.id == edit.layerID }) else { return }
-        beginEdit("Transform Layer")
+        beginEdit(String(localized: "Transform Layer"))
         if let mask = document?.layers[index].mask, let old = document?.layers[index].transform {
             document?.layers[index].mask?.placement = mask.placement(movingLayer: old, to: edit.draft)
         }
@@ -959,10 +1001,7 @@ final class EditorSession {
 
     func addBlankLayer() {
         guard canEditLayers, let document else { return }
-        let names = Set(document.layers.map(\.name))
-        var number = 1
-        while names.contains("Layer \(number)") { number += 1 }
-        var layer = ImageLayer(name: "Layer \(number)", blankSize: document.size)
+        var layer = ImageLayer(name: Self.freeLayerName(after: document.layers.map(\.name), base: "Layer"), blankSize: document.size)
         layer.parentID = activeLayer?.isGroup == true ? activeLayerID : activeLayer?.parentID
         if let parent = layer.parentID { collapsedGroupIDs.remove(parent) }
         let insertion = newLayerIndex(in: document.layers)
@@ -970,7 +1009,7 @@ final class EditorSession {
         layers.insert(layer, at: insertion)
         // Added in the middle of a clipping group, it joins the group.
         Self.adoptClipping(layer.id, in: &layers)
-        beginEdit("New Blank Layer")
+        beginEdit(String(localized: "New Blank Layer"))
         defer { endEdit() }
         self.document?.layers = layers
         activeLayerID = layer.id
@@ -1000,7 +1039,7 @@ final class EditorSession {
     func renameLayer(_ id: UUID, to name: String) {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !isProjectBusy, !isImporting, !name.isEmpty, let index = document?.layers.firstIndex(where: { $0.id == id }) else { return }
-        beginEdit("Rename Layer")
+        beginEdit(String(localized: "Rename Layer"))
         defer { endEdit() }
         document?.layers[index].name = name
     }
@@ -1008,12 +1047,12 @@ final class EditorSession {
     func toggleLayerVisibility(_ id: UUID) {
         guard canEditLayers, let index = document?.layers.firstIndex(where: { $0.id == id }) else { return }
         if let stack = hiddenClippingStack(of: id) {
-            beginEdit("Show Layers")
+            beginEdit(String(localized: "Show Layers"))
             defer { endEdit() }
             for layer in stack { setVisibilityInSwipe(layer, visible: true) }
             return
         }
-        beginEdit(document?.layers[index].isVisible == true ? "Hide Layer" : "Show Layer")
+        beginEdit(document?.layers[index].isVisible == true ? String(localized: "Hide Layer") : String(localized: "Show Layer"))
         defer { endEdit() }
         document?.layers[index].isVisible.toggle()
     }
@@ -1044,7 +1083,10 @@ final class EditorSession {
     }
     /// The menus' name for `toggleSelectedLayersVisibility`.
     var visibilityTitle: String {
-        (activeLayer?.isVisible == false ? "Show " : "Hide ") + (selectedLayerIDs.count > 1 ? "Layers" : "Layer")
+        if selectedLayerIDs.count > 1 {
+            return activeLayer?.isVisible == false ? String(localized: "Show Layers") : String(localized: "Hide Layers")
+        }
+        return activeLayer?.isVisible == false ? String(localized: "Show Layer") : String(localized: "Hide Layer")
     }
 
     /// Photoshop's eye swipe: pressing an eye shows or hides that layer, and dragging over other eyes gives them the
@@ -1052,12 +1094,12 @@ final class EditorSession {
     func beginVisibilitySwipe(_ id: UUID) -> Bool? {
         guard canEditLayers, let layer = document?.layers.first(where: { $0.id == id }) else { return nil }
         if let stack = hiddenClippingStack(of: id) {
-            beginEdit("Show Layers")
+            beginEdit(String(localized: "Show Layers"))
             for layer in stack { setVisibilityInSwipe(layer, visible: true) }
             return true
         }
         let visible = !layer.isVisible
-        beginEdit(visible ? "Show Layer" : "Hide Layer")
+        beginEdit(visible ? String(localized: "Show Layer") : String(localized: "Hide Layer"))
         setVisibilityInSwipe(id, visible: visible)
         return visible
     }
@@ -1073,7 +1115,7 @@ final class EditorSession {
               offsets.allSatisfy({ layers.indices.contains($0) }), (0...layers.count).contains(destination) else { return }
         // List order is top-to-bottom; the compositor stores bottom-to-top.
         layers.move(fromOffsets: offsets, toOffset: destination)
-        beginEdit("Reorder Layers")
+        beginEdit(String(localized: "Reorder Layers"))
         defer { endEdit() }
         document?.layers = layers.reversed()
     }
@@ -1090,7 +1132,7 @@ final class EditorSession {
         guard let index = siblings.firstIndex(where: { $0.id == activeLayer.id }),
               let a = layers.firstIndex(where: { $0.id == activeLayer.id }),
               let b = layers.firstIndex(where: { $0.id == siblings[index + offset].id }) else { return }
-        beginEdit("Reorder Layers")
+        beginEdit(String(localized: "Reorder Layers"))
         document?.layers.swapAt(a, b)
         endEdit()
     }
@@ -1142,7 +1184,7 @@ final class EditorSession {
         while !pendingImports.isEmpty {
           let request = pendingImports.removeFirst()
           let psdOnly = request.files.allSatisfy { PSDReader.matches($0.0) }
-          beginEdit(psdOnly ? "Import Photoshop File" : "Import")
+          beginEdit(psdOnly ? String(localized: "Import Photoshop File") : String(localized: "Import"))
           // No document: the first successful image determines the canvas, regardless of drop point.
           let point = document == nil ? nil : request.point
           for (url, scoped) in request.files {
@@ -1254,7 +1296,7 @@ final class EditorSession {
     }
 
     func insert(_ asset: ImportedImage, centeredAt point: CGPoint? = nil, gifAnimation: GIFAnimation? = nil, movie: MovieLink? = nil) {
-        beginEdit("Import")
+        beginEdit(String(localized: "Import"))
         defer { endEdit() }
         if document == nil {
             document = CanvasDocument(width: asset.image.width, height: asset.image.height)
@@ -1418,7 +1460,7 @@ final class EditorSession {
     }
 
     func insertPhotoshop(_ imported: PSDImport, named: String, centeredAt point: CGPoint? = nil) throws {
-        beginEdit("Import Photoshop File")
+        beginEdit(String(localized: "Import Photoshop File"))
         defer { endEdit() }
         var incoming = imported.layers
         let wrapping = document != nil
@@ -1459,7 +1501,7 @@ final class EditorSession {
     @MainActor func createDocument(width: Int, height: Int, emptyLayer: Bool = false, resolution: Double = 72, background: CGColor? = nil) {
         guard !isProjectBusy, !isImporting, (1...DocumentLimits.maxSide).contains(width), (1...DocumentLimits.maxSide).contains(height) else { return }
         commitTransform()
-        beginEdit("New Canvas")
+        beginEdit(String(localized: "New Canvas"))
         defer { endEdit() }
         var document = CanvasDocument(width: width, height: height, resolution: (1...9600).contains(resolution) ? resolution : 72)
         let layer = emptyLayer ? Self.firstLayer(size: document.size, background: background) : nil

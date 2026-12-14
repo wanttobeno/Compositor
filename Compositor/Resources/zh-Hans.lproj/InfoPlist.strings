@@ -1,0 +1,13 @@
+/* The names Finder and Spotlight show for Compositor's file types and the app's own menu commands. */
+
+"CFBundleDisplayName" = "Compositor";
+"CFBundleName" = "Compositor";
+
+"Images and Movies" = "图像与影片";
+"Compositor Project" = "Compositor 项目";
+"Folders" = "文件夹";
+
+"Compositor Layer" = "Compositor 图层";
+
+"Adobe Photoshop Document" = "Adobe Photoshop 文档";
+"Adobe Photoshop Large Document" = "Adobe Photoshop 大文档";

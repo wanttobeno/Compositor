@@ -588,7 +588,7 @@ extension EditorSession {
         guard shapeStyleEditLayerID == nil, let layer = editingShapeLayer ?? editingLineLayer, canEditLayers else { return }
         if shapeColorPickerIsOpen { closeColorPicker(commit: true) }
         finishOpacityEdit()
-        beginEdit("Shape Style")
+        beginEdit(String(localized: "Shape Style"))
         shapeStyleEditLayerID = layer.id
     }
 
@@ -745,7 +745,7 @@ extension EditorSession {
               let thumbnail = try? PixelInvert.thumbnail(of: image) else { return false }
         finishShapeStyleEdit()
         finishOpacityEdit()
-        beginEdit("Fill")
+        beginEdit(String(localized: "Fill"))
         document?.layers[index].asset = ImportedImage(image: image, thumbnail: thumbnail, name: asset.name)
         document?.layers[index].shape = LayerShape(style: style, image: image)
         endEdit()
@@ -768,7 +768,7 @@ extension EditorSession {
         change(&style)
         guard style != before else { return }
         let open = shapeStyleEditLayerID != nil
-        if !open { finishOpacityEdit(); beginEdit("Shape Style") }
+        if !open { finishOpacityEdit(); beginEdit(String(localized: "Shape Style")) }
         if !paintShape(at: index, style: style, asset: asset), !open {
             endEdit()
             return
@@ -794,7 +794,7 @@ extension EditorSession {
         }
         finishShapeStyleEdit()
         finishOpacityEdit()
-        beginEdit("Shape Style")
+        beginEdit(String(localized: "Shape Style"))
         _ = paintShape(at: index, style: style, asset: asset)
         endEdit()
     }
@@ -820,7 +820,7 @@ extension EditorSession {
         guard style != beforeStyle || transform != beforeTransform, transform.isValid,
               Int(transform.size.width) * Int(transform.size.height) <= Self.maxShapePixels else { return }
         let open = shapeStyleEditLayerID != nil
-        if !open { finishOpacityEdit(); beginEdit("Shape Style") }
+        if !open { finishOpacityEdit(); beginEdit(String(localized: "Shape Style")) }
         guard let image = try? Self.shapeImage(style, size: transform.size),
               let thumbnail = try? PixelInvert.thumbnail(of: image) else {
             if !open { endEdit() }

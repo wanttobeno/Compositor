@@ -8,6 +8,14 @@ nonisolated
 enum BrushToolMode: String, CaseIterable, Sendable {
     case paint = "Paint"
     case erase = "Erase"
+
+    /// The menu name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .paint: return String(localized: "Paint")
+        case .erase: return String(localized: "Erase")
+        }
+    }
 }
 
 #if compiler(>=6.2)
@@ -17,6 +25,15 @@ enum BlurToolMode: String, CaseIterable, Sendable {
     case liquify = "Liquify"
     case blur = "Blur"
     case smudge = "Smudge"
+
+    /// The menu name, for the tool header and the stroke's undo name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .liquify: return String(localized: "Liquify")
+        case .blur: return String(localized: "Blur")
+        case .smudge: return String(localized: "Smudge")
+        }
+    }
 }
 
 /// A Smudge or Liquify stroke in progress. It works on the active layer as the canvas shows it, at document size,
@@ -264,7 +281,7 @@ extension EditorSession {
               pixelEditTargetMatches(current, original: warp.layer) else { return }
         do {
             let stroke = try makeRasterEdit(for: current, settings: brushSettings)
-            stroke.editName = warp.mode.rawValue
+            stroke.editName = warp.mode.title
             try stroke.replace(with: result, in: touched)
             if !stroke.patches.isEmpty { try commitPaintSnapshot(stroke) }
         } catch { brushError = error.localizedDescription }

@@ -1,12 +1,16 @@
 import AppKit
+import SwiftUI
 
 /// One thing the command palette can run: a menu command or a tool.
 struct CommandPaletteEntry: Identifiable {
-    /// Unique among the entries: the title, with its position added when an earlier entry has the same title (the
-    /// View menu has two items called "Snap").
+    /// Unique among the entries: the English title, with its position added when an earlier entry has the same title
+    /// (the View menu has two items called "Snap"). Keys stay English in every language, as the command palette's
+    /// tests and history name them; `displayTitle` is what the palette shows.
     let id: String
-    /// Its full path, as the palette shows it and searches it: "Filter › Gaussian Blur…".
+    /// Its full path, as the palette searches it: "Filter › Gaussian Blur…", the English names the menu is known by.
     let title: String
+    /// Its full path as the palette shows it, translated where the app has a translation for its menu items.
+    let displayTitle: Text
     /// Its current key, "⌥⌘P", or nil.
     let shortcut: String?
     /// False when its menu item is disabled right now: listed, greyed, and never run.
@@ -16,10 +20,11 @@ struct CommandPaletteEntry: Identifiable {
     let isOn: Bool
     let perform: @MainActor () -> Void
 
-    init(id: String, title: String? = nil, shortcut: String?, isEnabled: Bool, isOn: Bool = false,
+    init(id: String, title: String? = nil, displayTitle: Text? = nil, shortcut: String?, isEnabled: Bool, isOn: Bool = false,
          perform: @escaping @MainActor () -> Void) {
         self.id = id
         self.title = title ?? id
+        self.displayTitle = displayTitle ?? Text(verbatim: title ?? id)
         self.shortcut = shortcut
         self.isEnabled = isEnabled
         self.isOn = isOn
@@ -102,14 +107,17 @@ enum CommandPaletteSearch {
 /// key and whether it's enabled now. Read afresh each time the palette opens, so titles that change with state
 /// ("Undo Brush Stroke") are current.
 enum CommandPaletteMenu {
-    /// `skipping` holds titles left out: top-level menus (Window, Help) and single items (the palette's own).
-    /// The app menu, the first in the bar, is always left out.
+    /// `skipping` holds titles left out: top-level menus (Window, Help) and single items (the palette's own), in
+    /// English, the form a menu's key takes. The app menu, the first in the bar, is always left out.
     static func entries(in menu: NSMenu, skipping: Set<String>) -> [CommandPaletteEntry] {
         var seen: [String: Int] = [:]
         return collect(menu, root: menu, path: [], skipping: skipping, seen: &seen)
     }
 
-    private static func collect(_ menu: NSMenu, root: NSMenu, path: [String], skipping: Set<String>,
+    /// Walks the menus below `menu`, which is also found again from `root` when a command is run. `path` is the menus
+    /// above the one being read, each with the English key the palette searches and the title it shows; keys stay
+    /// English in every language, so a command is the same entry whatever the menu shows.
+    private static func collect(_ menu: NSMenu, root: NSMenu, path: [(key: String, shown: String)], skipping: Set<String>,
                                 seen: inout [String: Int]) -> [CommandPaletteEntry] {
         // SwiftUI brings a menu's titles, checkmarks and enabled states up to date only when it's about to open, through
         // its delegate; ask for that, then let AppKit validate, so what's read is what the menu would show now.
@@ -118,14 +126,15 @@ enum CommandPaletteMenu {
         var result: [CommandPaletteEntry] = []
         var sameTitle: [String: Int] = [:]
         for (index, item) in menu.items.enumerated() {
-            guard !item.isSeparatorItem, !item.isHidden, !skipping.contains(item.title), !item.title.isEmpty else { continue }
+            guard !item.isSeparatorItem, !item.isHidden, !skipping.contains(Self.key(item.title)), !item.title.isEmpty else { continue }
             if let submenu = item.submenu {
                 if path.isEmpty, index == 0 { continue } // The app menu: About, Hide, Quit.
-                result += collect(submenu, root: root, path: path + [item.title], skipping: skipping, seen: &seen)
+                result += collect(submenu, root: root, path: path + [(Self.key(item.title), item.title)], skipping: skipping,
+                                  seen: &seen)
                 continue
             }
             // SwiftUI takes the action off a disabled item, so an item without one is listed greyed rather than dropped.
-            let titles = path + [item.title]
+            let titles = path.map(\.key) + [item.title]
             let title = titles.joined(separator: " › ")
             let occurrence = sameTitle[item.title, default: 0]
             sameTitle[item.title] = occurrence + 1
@@ -133,6 +142,7 @@ enum CommandPaletteMenu {
             seen[title] = count + 1
             result.append(CommandPaletteEntry(
                 id: count == 0 ? title : "\(title) (\(count + 1))", title: title,
+                displayTitle: Self.path(path.map(\.shown) + [item.title]),
                 shortcut: shortcut(of: item), isEnabled: item.isEnabled, isOn: item.state == .on,
                 // Found again by its path when run, so a menu SwiftUI has rebuilt since the palette opened still works.
                 perform: { [weak root] in
@@ -141,6 +151,26 @@ enum CommandPaletteMenu {
                 }))
         }
         return result
+    }
+
+    /// `titles` as the palette shows them, each followed by "›" but the last, which is a command's title as the menus
+    /// build it: the menu titles are the English names SwiftUI is given, translated where the app has a translation.
+    private static func path(_ titles: [String]) -> Text {
+        guard let last = titles.last else { return Text(verbatim: "") }
+        let menus = titles.dropLast().map {
+            Text(verbatim: String(localized: String.LocalizationValue($0)))
+        }
+        let opensPanel = last.hasSuffix("\u{2026}")
+        let name = opensPanel ? String(last.dropLast()) : last
+        let item = Text(verbatim: String(localized: String.LocalizationValue(name))) + (opensPanel ? Text("\u{2026}") : Text(verbatim: ""))
+        return (menus + [item]).reduce(Text(verbatim: "")) { $0 + Text(" \u{203A} ") + $1 }
+    }
+
+    /// A menu's English title as the key the palette searches: SwiftUI knows its commands by that. Undo, Redo and
+    /// Delete say what they act on, which names a command whose key is in the translation table too.
+    static func key(_ title: String) -> String {
+        let start = String.LocalizationValue(title)
+        return String(localized: start)
     }
 
     /// The menu holding the item at `titles` (menu titles, then the item's), and its position there; `occurrence`
@@ -177,9 +207,11 @@ enum CommandPaletteMenu {
         let selected = session.selection != nil
         return [
             CommandPaletteEntry(id: selected ? "Layer › Add Layer Mask from Selection" : "Layer › Add Layer Mask",
+                                displayTitle: selected ? Text("Layer › Add Layer Mask from Selection") : Text("Layer › Add Layer Mask"),
                                 shortcut: nil, isEnabled: canAdd,
                                 perform: { [weak session] in session?.addMask(revealing: true) }),
             CommandPaletteEntry(id: selected ? "Layer › Add Layer Mask Hiding Selection" : "Layer › Add Layer Mask (Hide All)",
+                                displayTitle: selected ? Text("Layer › Add Layer Mask Hiding Selection") : Text("Layer › Add Layer Mask (Hide All)"),
                                 shortcut: nil, isEnabled: canAdd,
                                 perform: { [weak session] in session?.addMask(revealing: false) }),
         ]
@@ -190,33 +222,35 @@ enum CommandPaletteMenu {
     /// command's shortcut would.
     static func tools(for session: EditorSession) -> [CommandPaletteEntry] {
         typealias Setup = @MainActor (EditorSession) -> Void
-        let tools: [(String, String, NavigationTool, Setup?)] = [
-            ("Move / Transform", "V", .move, nil),
-            ("Rectangular Marquee", "M", .marquee, { $0.marqueeKind = .rectangle }),
-            ("Elliptical Marquee", "M", .marquee, { $0.marqueeKind = .ellipse }),
-            ("Lasso", "L", .lasso, { $0.lassoKind = .freehand }),
-            ("Polygonal Lasso", "L", .lasso, { $0.lassoKind = .polygonal }),
-            ("Magic Wand", "W", .wand, { $0.wandMode = .wand }),
-            ("Object Selection", "W", .wand, { $0.wandMode = .object }),
-            ("Crop", "C", .crop, nil),
-            ("Brush", "B", .brush, { $0.brushMode = .paint }),
-            ("Eraser", "E", .brush, { $0.brushMode = .erase }),
-            ("Spot Healing Brush", "J", .spotHealing, nil),
-            ("Clone Stamp", "S", .cloneStamp, nil),
-            ("Liquify", "R", .blur, { $0.blurMode = .liquify }),
-            ("Blur", "R", .blur, { $0.blurMode = .blur }),
-            ("Smudge", "R", .blur, { $0.blurMode = .smudge }),
-            ("Gradient", "G", .gradient, nil),
-            ("Rectangle", "U", .shape, { $0.shapeKind = .rectangle }),
-            ("Ellipse", "U", .shape, { $0.shapeKind = .ellipse }),
-            ("Line", "U", .shape, { $0.shapeKind = .line }),
-            ("Type", "T", .type, nil),
-            ("Eyedropper", "I", .eyedropper, nil),
-            ("Hand", "H", .hand, nil),
-            ("Zoom", "Z", .zoom, nil),
+        // Each tool's English name, its key, its name as the palette shows it, and how to put the tool in a mode.
+        let tools: [(name: String, key: String, shown: Text, tool: NavigationTool, setup: Setup?)] = [
+            ("Move / Transform", "V", Text("Move / Transform"), .move, nil),
+            ("Rectangular Marquee", "M", Text("Rectangular Marquee"), .marquee, { $0.marqueeKind = .rectangle }),
+            ("Elliptical Marquee", "M", Text("Elliptical Marquee"), .marquee, { $0.marqueeKind = .ellipse }),
+            ("Lasso", "L", Text("Lasso"), .lasso, { $0.lassoKind = .freehand }),
+            ("Polygonal Lasso", "L", Text("Polygonal Lasso"), .lasso, { $0.lassoKind = .polygonal }),
+            ("Magic Wand", "W", Text("Magic Wand"), .wand, { $0.wandMode = .wand }),
+            ("Object Selection", "W", Text("Object Selection"), .wand, { $0.wandMode = .object }),
+            ("Crop", "C", Text("Crop"), .crop, nil),
+            ("Brush", "B", Text("Brush"), .brush, { $0.brushMode = .paint }),
+            ("Eraser", "E", Text("Eraser"), .brush, { $0.brushMode = .erase }),
+            ("Spot Healing Brush", "J", Text("Spot Healing Brush"), .spotHealing, nil),
+            ("Clone Stamp", "S", Text("Clone Stamp"), .cloneStamp, nil),
+            ("Liquify", "R", Text("Liquify"), .blur, { $0.blurMode = .liquify }),
+            ("Blur", "R", Text("Blur"), .blur, { $0.blurMode = .blur }),
+            ("Smudge", "R", Text("Smudge"), .blur, { $0.blurMode = .smudge }),
+            ("Gradient", "G", Text("Gradient"), .gradient, nil),
+            ("Rectangle", "U", Text("Rectangle"), .shape, { $0.shapeKind = .rectangle }),
+            ("Ellipse", "U", Text("Ellipse"), .shape, { $0.shapeKind = .ellipse }),
+            ("Line", "U", Text("Line"), .shape, { $0.shapeKind = .line }),
+            ("Type", "T", Text("Type"), .type, nil),
+            ("Eyedropper", "I", Text("Eyedropper"), .eyedropper, nil),
+            ("Hand", "H", Text("Hand"), .hand, nil),
+            ("Zoom", "Z", Text("Zoom"), .zoom, nil),
         ]
-        return tools.map { name, key, tool, setup in
-            CommandPaletteEntry(id: "Tool › \(name)", shortcut: key, isEnabled: session.document != nil,
+        return tools.map { name, key, shown, tool, setup in
+            CommandPaletteEntry(id: "Tool › \(name)", displayTitle: Text("Tool › ") + shown, shortcut: key,
+                                isEnabled: session.document != nil,
                                 perform: { [weak session] in
                                     guard let session else { return }
                                     session.selectTool(tool)

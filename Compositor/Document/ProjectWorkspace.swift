@@ -7,9 +7,15 @@ import UniformTypeIdentifiers
     let id = UUID()
     let session: EditorSession
     let controller: ProjectController
-    /// Shown until the project is saved: Untitled, the opened file's name, or a Photoshop artboard's.
+    /// Shown until the project is saved: Untitled, the opened file's name, or a Photoshop artboard's. "Untitled" is
+    /// English, so tabs opened in another language still share one free name; `localizedDefaultName` is what's shown.
     var defaultName: String
     var title: String { session.projectURL?.deletingPathExtension().lastPathComponent ?? defaultName }
+    /// The name the tab shows: an Untitled default in the language showing, and anything else as it is.
+    var localizedDefaultName: String {
+        guard ProjectWorkspace.untitledNumbers[defaultName] != nil else { return defaultName }
+        return String(localized: String.LocalizationValue(defaultName))
+    }
     init(name: String) {
         defaultName = name
         session = EditorSession()
@@ -30,19 +36,23 @@ final class ProjectWorkspace {
             && s.gradientEdit == nil && s.pixelMove == nil && s.colorPicker == nil
     }
     init() {
-        let first = ProjectTab(name: "Untitled")
+        let first = ProjectTab(name: Self.freeUntitledName(after: []))
         defer { attach(first) }
         first.session.skipsInitialClipboardCanvasSize = true
         tabs = [first]; selectedID = first.id
         first.controller.workspace = self
     }
     /// A new tab's name: "Untitled" if no tab shows it, otherwise the lowest "Untitled N" free, as Finder and Safari
-    /// number them. Counting up for ever, closing the last tab made Untitled 2, then 3, and on.
-    private var freeUntitledName: String {
-        let taken = Set(tabs.map(\.title))
-        guard taken.contains("Untitled") else { return "Untitled" }
-        return (2...).lazy.map { "Untitled \($0)" }.first { !taken.contains($0) }!
+    /// number them. Counting up for ever, closing the last tab made Untitled 2, then 3, and on. Both are compared in
+    /// English and translated for the tab, so tabs opened in another language still count.
+    private var freeUntitledName: String { Self.freeUntitledName(after: tabs.map(\.title)) }
+    private static func freeUntitledName(after titles: [String]) -> String {
+        guard titles.contains("Untitled") else { return "Untitled" }
+        return (2...).lazy.map { "Untitled \($0)" }.first { name in !titles.contains(name) }!
     }
+    /// The Untitled names the app numbers tabs by, in English; each is translated for the tab it names.
+    static let untitledNumbers: [String: Int] = Dictionary(uniqueKeysWithValues:
+        [("Untitled", 1)] + (2...99).map { ("Untitled \($0)", $0) })
     /// Whether a tab can close: not the only one while it's empty, the blank start it would only be replaced with.
     func canClose(_ tab: ProjectTab) -> Bool {
         !(tabs.count == 1 && tab.session.document == nil && tab.session.projectURL == nil)
@@ -234,7 +244,7 @@ final class ProjectWorkspace {
         guard !ids.isEmpty else { return false }
         if source.id == selectedID {
             guard source.session.canEditLayers else { return false }
-            source.session.duplicateLayers(ids, editName: "Paste")
+            source.session.duplicateLayers(ids, editName: String(localized: "Paste"))
             return true
         }
         let destination = selectedID
@@ -323,7 +333,7 @@ final class ProjectWorkspace {
                     gifAnimation: layer.gifAnimation)
             }
             target.session.isProjectBusy = false
-            target.session.beginEdit("Copy Layers from Project")
+            target.session.beginEdit(String(localized: "Copy Layers from Project"))
             if target.session.document == nil { target.session.createDocument(width: Int(size.width), height: Int(size.height)) }
             target.session.document?.layers.append(contentsOf: layers)
             target.session.activeLayerID = mapping[id]

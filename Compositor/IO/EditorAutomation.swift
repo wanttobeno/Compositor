@@ -237,7 +237,7 @@ final class EditorAutomation {
             if let name = args["name"] as? String { try validateName(name) }
             let kind = args["kind"] as? String ?? "pixel"
             guard kind == "pixel" || kind == "group" else { throw Failure("Use pixel or group for kind.") }
-            session.beginEdit(kind == "pixel" ? "New Blank Layer" : "New Group")
+            session.beginEdit(kind == "pixel" ? String(localized: "New Blank Layer") : String(localized: "New Group"))
             defer { session.endEdit() }
             if kind == "pixel" { session.addBlankLayer() }
             else { session.addGroup() }
@@ -313,20 +313,20 @@ final class EditorAutomation {
             guard let old = document.layers.first(where: { $0.id == id })?.adjustment,
                   let fields = args["settings"] as? [String: Any] else { throw Failure("Select an adjustment layer and provide a settings object.") }
             let value = try Self.mergedAdjustment(old, with: fields)
-            session.beginEdit("Edit \(old.kind.rawValue)")
+            session.beginEdit(String(localized: "Edit \(old.kind.title)"))
             session.updateAdjustment(id, value: value)
             session.endEdit()
         case "set_selection":
             switch args["mode"] as? String {
             case "all": session.selectAll()
-            case "none": session.setSelection(nil, name: "Deselect")
+            case "none": session.setSelection(nil, name: String(localized: "Deselect"))
             case "rectangle":
                 let bounds = CGRect(x: try number(args, "x"), y: try number(args, "y"),
                                     width: try number(args, "width"), height: try number(args, "height"))
                 guard bounds.width > 0, bounds.height > 0, !CGRect(origin: .zero, size: document.size).intersection(bounds).isEmpty else {
                     throw Failure("The rectangle must overlap the canvas and have positive dimensions.")
                 }
-                session.applySelection(CGPath(rect: bounds, transform: nil), mode: .replace, name: "Select Rectangle")
+                session.applySelection(CGPath(rect: bounds, transform: nil), mode: .replace, name: String(localized: "Select Rectangle"))
             default: throw Failure("Use all, none, or rectangle for mode.")
             }
         case "invert_pixels":
@@ -443,7 +443,7 @@ final class EditorAutomation {
             guard t.isValid else { throw Failure("Invalid layer transform.") }
             updated.transform = t
         }
-        session.beginEdit("Edit Layer")
+        session.beginEdit(String(localized: "Edit Layer"))
         session.document?.layers[index] = updated
         session.endEdit()
     }

@@ -73,16 +73,36 @@ struct ShortcutChord: Codable, Equatable, Hashable {
     }
 }
 
+/// The list's groups: "Menus" (the menu bar's keys), "Canvas & Layers" (keys on the canvas), and the text-editing keys
+/// its fields keep to themselves. A raw value, so it isn't translated where the code matches on it.
+enum ShortcutGroup: String, CaseIterable, Hashable {
+    case menus = "Menus", canvas = "Canvas & Layers", textEditing = "Text Editing"
+    /// The heading the list shows for the group.
+    var title: LocalizedStringKey {
+        switch self {
+        case .menus: "Menus"
+        case .canvas: "Canvas & Layers"
+        case .textEditing: "Text Editing"
+        }
+    }
+}
+
 struct ShortcutDefinition: Identifiable {
-    let title: String
-    let group: String
+    /// The command's English title, in the menu or the list: its stable id, kept through translations, so a key saved
+    /// before the app was translated still finds its command, and so does the code that looks one up by name.
+    let key: String
+    let group: ShortcutGroup
     let original: ShortcutChord
-    var id: String { "\(group):\(title)" }
-    var isMenu: Bool { group == "Menus" }
+    /// What the list shows: the command's translated title, or the English one where the app has no translation.
+    var title: String {
+        String(localized: String.LocalizationValue(stringLiteral: key))
+    }
+    var id: String { "\(group.rawValue):\(key)" }
+    var isMenu: Bool { group == .menus }
 
     static let all: [ShortcutDefinition] = {
         func entry(_ title: String, _ key: String, _ modifiers: Int = 0, menu: Bool = false) -> ShortcutDefinition {
-            .init(title: title, group: menu ? "Menus" : "Canvas & Layers", original: ShortcutChord(key, modifiers))
+            .init(key: title, group: menu ? .menus : .canvas, original: ShortcutChord(key, modifiers))
         }
         var result: [ShortcutDefinition] = [
             entry("Undo", "z", 1, menu: true), entry("Redo", "z", 9, menu: true),
@@ -110,10 +130,10 @@ struct ShortcutDefinition: Identifiable {
             entry("Show Rulers", "r", 1, menu: true), entry("Snap", ";", 9, menu: true),
             entry("Lock Guides", ";", 3, menu: true),
             // No key by default, so they aren't hit by mistake; Photoshop's are ⌘Y and ⇧⌘Y.
-            .init(title: "CMYK Proof Colors", group: "Menus", original: .unassigned),
-            .init(title: "CMYK Gamut Warning", group: "Menus", original: .unassigned),
+            .init(key: "CMYK Proof Colors", group: .menus, original: .unassigned),
+            .init(key: "CMYK Gamut Warning", group: .menus, original: .unassigned),
             // ⌘H belongs to Show Transform Controls, so Hide ships without a key.
-            .init(title: "Hide Compositor", group: "Menus", original: .unassigned),
+            .init(key: "Hide Compositor", group: .menus, original: .unassigned),
         ]
         for (title, key) in [("Toggle Fullscreen: the canvas alone on black (Esc also leaves)", "f"), ("Select tool", "a"), ("Move / Transform tool", "v"), ("Hand tool", "h"),
             ("Zoom tool", "z"), ("Brush tool", "b"), ("Eraser", "e"), ("Spot Healing", "j"),
@@ -130,15 +150,17 @@ struct ShortcutDefinition: Identifiable {
                    entry("Previous blend mode", "-", 8), entry("Next blend mode", "=", 8),
                    entry("Cycle shape kind", "u", 8)]
         for digit in 0...9 { result.append(entry("Opacity digit \(digit) (type two for exact %)", String(digit))) }
+        // The directions are words in the key, so the list's search finds "Nudge Left" as it does in English. The title
+        // is split so a translation can put the direction where its own order has it.
         for (direction, key) in [("Left", "\u{f702}"), ("Right", "\u{f703}"), ("Up", "\u{f700}"), ("Down", "\u{f701}")] {
             result += [entry("Nudge \(direction) 1 px", key), entry("Nudge \(direction) 10 px", key, 8),
                        entry("Move selected pixels \(direction) 1 px", key, 1), entry("Move selected pixels \(direction) 10 px", key, 9)]
         }
-        result.append(.init(title: "Finish editing text", group: "Text Editing", original: ShortcutChord("\r", 1)))
+        result.append(.init(key: "Finish editing text", group: .textEditing, original: ShortcutChord("\r", 1)))
         for (title, key) in [("Decrease tracking", "\u{f702}"), ("Increase tracking", "\u{f703}"),
                              ("Decrease leading", "\u{f700}"), ("Increase leading", "\u{f701}")] {
-            result.append(.init(title: title, group: "Text Editing", original: ShortcutChord(key, 2)))
-            result.append(.init(title: title + " by 10", group: "Text Editing", original: ShortcutChord(key, 10)))
+            result.append(.init(key: title, group: .textEditing, original: ShortcutChord(key, 2)))
+            result.append(.init(key: title + " by 10", group: .textEditing, original: ShortcutChord(key, 10)))
         }
         result.append(entry("Toggle Levels preview", "p", 2))
         return result
@@ -185,9 +207,10 @@ final class ShortcutSettings {
         guard let definition = ShortcutDefinition.all.first(where: { $0.isMenu && $0.original == original }) else { return original }
         return chord(definition)
     }
-    /// The key the person gave a menu command that ships without one, by its title in the list; nil until they do.
+    /// The key the person gave a menu command that ships without one, by its English title in the list; nil until they
+    /// do.
     func assigned(_ title: String) -> KeyboardShortcut? {
-        ShortcutDefinition.all.first { $0.isMenu && $0.original.isNone && $0.title == title }.flatMap { chord($0).keyboardShortcut }
+        ShortcutDefinition.all.first { $0.isMenu && $0.original.isNone && $0.key == title }.flatMap { chord($0).keyboardShortcut }
     }
     func native(_ key: KeyEquivalent, modifiers: EventModifiers = []) -> ShortcutChord {
         let bits = (modifiers.contains(.command) ? 1 : 0) | (modifiers.contains(.option) ? 2 : 0)
@@ -207,14 +230,14 @@ final class ShortcutSettings {
             let chord = values[definition.id] ?? definition.original
             if chord.isNone { continue }
             guard chord.key.count == 1, (0...15).contains(chord.modifiers) else { return "Choose a single key with optional modifiers." }
-            if definition.group == "Text Editing", chord.modifiers & 7 == 0 {
+            if definition.group == .textEditing, chord.modifiers & 7 == 0 {
                 return "Text-editing shortcuts need Command, Option, or Control so they do not replace normal typing."
             }
             if [ShortcutChord("q", 1), ShortcutChord(",", 1), ShortcutChord("m", 3)].contains(chord) {
                 return "\(chord.label) is reserved by macOS."
             }
-            if let other = assigned[chord] { return "\(chord.label) is assigned to both \(other) and \(definition.title)." }
-            assigned[chord] = definition.title
+            if let other = assigned[chord] { return String(localized: "\(chord.label) is assigned to both \(other) and \(definition.key).", comment: "Two shortcuts that clash, named by their keys.") }
+            assigned[chord] = definition.key
         }
         return nil
     }
@@ -226,10 +249,10 @@ final class ShortcutSettings {
         let input = ShortcutChord(event)
         // A key that types nothing (a dead key on some layouts) reads as no key, as an unassigned command's does.
         guard !overrides.isEmpty, !input.isNone else { return event }
-        if let definition = ShortcutDefinition.all.first(where: { $0.group == "Canvas & Layers" && chord($0) == input }) {
+        if let definition = ShortcutDefinition.all.first(where: { $0.group == .canvas && chord($0) == input }) {
             return definition.original == input ? event : definition.original.event(like: event)
         }
-        if ShortcutDefinition.all.contains(where: { $0.group != "Text Editing" && $0.original == input && chord($0) != input }) { return nil }
+        if ShortcutDefinition.all.contains(where: { $0.group != .textEditing && $0.original == input && chord($0) != input }) { return nil }
         // Letter tool shortcuts traditionally also accept Shift. Follow the base
         // assignment unless Shift has its own explicit command (e.g. cycle shape).
         if input.modifiers == 8 {
@@ -245,7 +268,7 @@ final class ShortcutSettings {
     func textEvent(_ event: NSEvent) -> NSEvent? {
         let input = ShortcutChord(event)
         guard !overrides.isEmpty, !input.isNone else { return event }
-        let definitions = ShortcutDefinition.all.filter { $0.group == "Text Editing" || $0.original == ShortcutChord("\u{1b}") }
+        let definitions = ShortcutDefinition.all.filter { $0.group == .textEditing || $0.original == ShortcutChord("\u{1b}") }
         if let definition = definitions.first(where: { chord($0) == input }) {
             return definition.original == input ? event : definition.original.event(like: event)
         }
@@ -274,8 +297,13 @@ struct KeyboardShortcutsSettings: View {
     @State private var search = ""
     @State private var recording: String?
     init(settings: ShortcutSettings) { self.settings = settings; _draft = State(initialValue: settings.overrides) }
-    private func matches(in group: String) -> [ShortcutDefinition] {
-        ShortcutDefinition.all.filter { $0.group == group && (search.isEmpty || $0.title.localizedCaseInsensitiveContains(search)) }
+    private func matches(in group: ShortcutGroup) -> [ShortcutDefinition] {
+        ShortcutDefinition.all.filter {
+            guard $0.group == group else { return false }
+            // A command is found by its translated title, or by its English one for someone used to the list's names.
+            return search.isEmpty || $0.title.localizedCaseInsensitiveContains(search)
+                || $0.key.localizedCaseInsensitiveContains(search)
+        }
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -285,11 +313,11 @@ struct KeyboardShortcutsSettings: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 6) {
                     // A search shows only the groups it finds something in.
-                    ForEach(["Menus", "Canvas & Layers", "Text Editing"].filter { !matches(in: $0).isEmpty }, id: \.self) { group in
-                        Text(group).font(.headline).padding(.top, 8)
+                    ForEach(ShortcutGroup.allCases.filter { !matches(in: $0).isEmpty }, id: \.self) { group in
+                        Text(group.title).font(.headline).padding(.top, 8)
                         ForEach(matches(in: group)) { definition in
                             HStack {
-                                Text(definition.title)
+                                Text(verbatim: definition.title)
                                 Spacer()
                                 ShortcutRecorder(chord: draft[definition.id] ?? definition.original,
                                     recording: recording == definition.id,

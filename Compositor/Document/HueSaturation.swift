@@ -9,6 +9,19 @@ enum ColorRange: String, CaseIterable, Sendable, Hashable, Codable {
     case master = "Master", reds = "Reds", yellows = "Yellows", greens = "Greens"
     case cyans = "Cyans", blues = "Blues", magentas = "Magentas"
 
+    /// The menu name; its raw value stays English, as the automation protocol names it.
+    var title: String {
+        switch self {
+        case .master: return String(localized: "Master")
+        case .reds: return String(localized: "Reds")
+        case .yellows: return String(localized: "Yellows")
+        case .greens: return String(localized: "Greens")
+        case .cyans: return String(localized: "Cyans")
+        case .blues: return String(localized: "Blues")
+        case .magentas: return String(localized: "Magentas")
+        }
+    }
+
     /// Photoshop's starting hue band: falloff start, range start, range end, falloff end.
     var defaultBand: HueBand {
         switch self {
@@ -604,7 +617,7 @@ extension EditorSession {
               let current = document?.layers[index], displayedAsset(for: current)?.image === edit.original.image else { return }
         do {
             let edited = try layerByEditingPixels(current, asset: asset, transform: current.transform, mask: current.mask)
-            beginEdit("Hue/Saturation")
+            beginEdit(String(localized: "Hue/Saturation"))
             document?.layers[index] = edited
             endEdit()
         } catch { brushError = error.localizedDescription }

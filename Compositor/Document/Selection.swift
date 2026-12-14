@@ -218,6 +218,14 @@ nonisolated
 enum WandMode: String, CaseIterable, Sendable {
     case wand = "Wand"
     case object = "Object"
+
+    /// The menu name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .wand: return String(localized: "Wand")
+        case .object: return String(localized: "Object")
+        }
+    }
 }
 
 #if compiler(>=6.2)
@@ -231,6 +239,16 @@ enum LassoKind: String, CaseIterable, Sendable {
     case ellipse = "Ellipse"
     static let lassoChoices: [LassoKind] = [.freehand, .polygonal]
     static let marqueeChoices: [LassoKind] = [.rectangle, .ellipse]
+
+    /// The menu name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .freehand: return String(localized: "Freehand")
+        case .polygonal: return String(localized: "Polygonal")
+        case .rectangle: return String(localized: "Rectangle")
+        case .ellipse: return String(localized: "Ellipse")
+        }
+    }
 }
 
 #if compiler(>=6.2)
@@ -240,6 +258,15 @@ enum SelectionMode: String, CaseIterable, Sendable {
     case replace = "New"
     case add = "Add"
     case subtract = "Subtract"
+
+    /// The menu name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .replace: return String(localized: "New")
+        case .add: return String(localized: "Add")
+        case .subtract: return String(localized: "Subtract")
+        }
+    }
 }
 
 /// The box a drag from `anchor` to `point` spans, in whole pixels. `square` evens the sides;
@@ -424,9 +451,14 @@ extension EditorSession {
             if draft.mode == .replace { deselect() }
             return
         }
-        applySelection(outline, mode: draft.mode,
-                       name: draft.kind == .freehand ? "Lasso" : draft.kind == .polygonal ? "Polygonal Lasso"
-                           : draft.kind == .ellipse ? "Elliptical Marquee" : "Rectangular Marquee")
+        let name: String
+        switch draft.kind {
+        case .freehand: name = String(localized: "Lasso")
+        case .polygonal: name = String(localized: "Polygonal Lasso")
+        case .ellipse: name = String(localized: "Elliptical Marquee")
+        default: name = String(localized: "Rectangular Marquee")
+        }
+        applySelection(outline, mode: draft.mode, name: name)
     }
 
     func applySelection(_ shape: CGPath, mode: SelectionMode, name: String) {
@@ -461,7 +493,7 @@ extension EditorSession {
     /// Moves the outline only (never pixels). The whole drag is one undo step.
     func beginSelectionMove() -> Bool {
         guard selectionMoveOrigin == nil, let selection, !selection.isEmpty, canEditSelection else { return false }
-        beginEdit("Move Selection")
+        beginEdit(String(localized: "Move Selection"))
         selectionMoveOrigin = selection
         return true
     }
@@ -493,6 +525,15 @@ extension EditorSession {
 
     enum SelectionAmountOperation: String, CaseIterable {
         case expand = "Expand", contract = "Contract", feather = "Feather"
+
+        /// The menu name; its raw value stays English.
+        var title: String {
+            switch self {
+            case .expand: return String(localized: "Expand")
+            case .contract: return String(localized: "Contract")
+            case .feather: return String(localized: "Feather")
+            }
+        }
     }
 
     /// Menu commands ask for an amount; the tool header applies its input directly.
@@ -518,18 +559,18 @@ extension EditorSession {
     }
 
     /// Grows the outline by `amount` pixels, keeping its corners, clipped to the canvas.
-    func expandSelection(by amount: Int) { resizeSelection(by: CGFloat(amount), name: "Expand Selection") }
+    func expandSelection(by amount: Int) { resizeSelection(by: CGFloat(amount), name: String(localized: "Expand Selection")) }
 
     /// Shrinks the outline by `amount` pixels, including away from the canvas edges.
     /// Contracting past the middle leaves an explicit empty selection.
-    func contractSelection(by amount: Int) { resizeSelection(by: -CGFloat(amount), name: "Contract Selection") }
+    func contractSelection(by amount: Int) { resizeSelection(by: -CGFloat(amount), name: String(localized: "Contract Selection")) }
 
     /// Softens the current selection's edge by `amount` pixels, as Select → Modify → Feather does. Applying it
     /// again softens further, the way Expand and Contract stack up.
     func featherSelection(by amount: Int) {
         guard canModifySelection, let current = selection, amount > 0 else { return }
         setSelection(DocumentSelection(path: current.path, antialiased: current.antialiased,
-                                       feather: min(250, current.feather + CGFloat(amount))), name: "Feather Selection")
+                                       feather: min(250, current.feather + CGFloat(amount))), name: String(localized: "Feather Selection"))
     }
 
     private func resizeSelection(by delta: CGFloat, name: String) {
@@ -547,12 +588,12 @@ extension EditorSession {
 
     func selectAll() {
         guard let document else { return }
-        setSelection(DocumentSelection(path: CGPath(rect: CGRect(origin: .zero, size: document.size), transform: nil)), name: "Select All")
+        setSelection(DocumentSelection(path: CGPath(rect: CGRect(origin: .zero, size: document.size), transform: nil)), name: String(localized: "Select All"))
     }
 
     func deselect() {
         guard selection != nil else { return }
-        setSelection(nil, name: "Deselect")
+        setSelection(nil, name: String(localized: "Deselect"))
     }
 
     func invertSelection() {
@@ -562,6 +603,6 @@ extension EditorSession {
                                         feather: current.feather)
         // The inverse of everything is no selection at all, as in Photoshop — not an invisible empty one that
         // quietly stops every brush.
-        setSelection(inverse.isEmpty ? nil : inverse, name: "Inverse")
+        setSelection(inverse.isEmpty ? nil : inverse, name: String(localized: "Inverse"))
     }
 }

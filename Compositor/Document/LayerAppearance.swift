@@ -15,6 +15,36 @@ enum LayerBlendMode: String, Codable, CaseIterable, Sendable {
     case difference = "Difference", exclusion = "Exclusion", subtract = "Subtract", divide = "Divide"
     case hue = "Hue", saturation = "Saturation", color = "Color", luminosity = "Luminosity"
 
+    /// The pop-up's name; its raw value stays English, as the project file names it.
+    var title: String {
+        switch self {
+        case .normal: return String(localized: "Normal")
+        case .darken: return String(localized: "Darken")
+        case .multiply: return String(localized: "Multiply")
+        case .colorBurn: return String(localized: "Color Burn")
+        case .linearBurn: return String(localized: "Linear Burn")
+        case .lighten: return String(localized: "Lighten")
+        case .screen: return String(localized: "Screen")
+        case .colorDodge: return String(localized: "Color Dodge")
+        case .linearDodge: return String(localized: "Linear Dodge (Add)")
+        case .overlay: return String(localized: "Overlay")
+        case .softLight: return String(localized: "Soft Light")
+        case .hardLight: return String(localized: "Hard Light")
+        case .vividLight: return String(localized: "Vivid Light")
+        case .linearLight: return String(localized: "Linear Light")
+        case .pinLight: return String(localized: "Pin Light")
+        case .hardMix: return String(localized: "Hard Mix")
+        case .difference: return String(localized: "Difference")
+        case .exclusion: return String(localized: "Exclusion")
+        case .subtract: return String(localized: "Subtract")
+        case .divide: return String(localized: "Divide")
+        case .hue: return String(localized: "Hue")
+        case .saturation: return String(localized: "Saturation")
+        case .color: return String(localized: "Color")
+        case .luminosity: return String(localized: "Luminosity")
+        }
+    }
+
     /// Photoshop's grouping: darkening modes together, then lightening, then contrast, then the
     /// comparative ones, then the component modes. The menu draws a line between each group.
     static let groups: [[LayerBlendMode]] = [
@@ -91,7 +121,7 @@ extension EditorSession {
     var canEditOpacity: Bool { canEditLayers && selectedLayerIDs.count == 1 && activeLayer != nil }
     func beginOpacityEdit() {
         guard canEditOpacity, opacityEditLayerID == nil, let id = activeLayerID else { return }
-        beginEdit("Layer Opacity")
+        beginEdit(String(localized: "Layer Opacity"))
         opacityEditLayerID = id
     }
     func finishOpacityEdit() {
@@ -104,7 +134,7 @@ extension EditorSession {
               let id = opacityEditLayerID ?? activeLayerID,
               let index = document?.layers.firstIndex(where: { $0.id == id }) else { return }
         let standalone = opacityEditLayerID == nil
-        if standalone { beginEdit("Layer Opacity") }
+        if standalone { beginEdit(String(localized: "Layer Opacity")) }
         document?.layers[index].opacity = min(1, max(0, opacity))
         if standalone { endEdit() }
     }
@@ -118,7 +148,7 @@ extension EditorSession {
         }
         guard !indices.isEmpty else { return }
         finishOpacityEdit()
-        beginEdit("Layer Opacity")
+        beginEdit(String(localized: "Layer Opacity"))
         for index in indices { self.document?.layers[index].opacity = value }
         endEdit()
     }
@@ -134,7 +164,7 @@ extension EditorSession {
         blendPreview = nil
         guard canEditAppearance, let index = document?.layers.firstIndex(where: { $0.id == activeLayerID }) else { return }
         finishOpacityEdit()
-        beginEdit("Layer Blend Mode")
+        beginEdit(String(localized: "Layer Blend Mode"))
         document?.layers[index].blendMode = mode
         endEdit()
     }

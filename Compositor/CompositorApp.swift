@@ -8,8 +8,41 @@ struct CompositorApp: App {
     @AppStorage("navigator.visible") private var showsNavigator = false
     private var session: EditorSession { applicationDelegate.session }
     private func filterMenuItem(_ kind: FilterKind) -> some View {
-        Button("\(kind.rawValue)…") { session.beginFilter(kind) }
+        // The filter's name, translated, with the ellipsis that opens its panel.
+        Button { session.beginFilter(kind) } label: {
+            Text(verbatim: kind.title + "\u{2026}")
+        }
             .disabled(!(kind == .vignette ? session.canVignette : session.canAdjustColors) || session.hueSaturation != nil)
+    }
+    /// An adjustment or filter's menu item, named by its title: its panel's, with an ellipsis if it opens one.
+    private func adjustmentMenuItem(_ kind: AdjustmentKind, opensPanel: Bool = true) -> some View {
+        Button { session.addAdjustment(kind) } label: {
+            Text(verbatim: kind.title + (opensPanel ? "…" : ""))
+        }
+    }
+    /// "Delete Layer", "Delete Layers", "Delete Layer Mask" or "Delete Fill", as the menu has it: whatever the
+    /// selection holds, which is also what `deleteLayerOrMask()` acts on.
+    private var deleteTitle: String {
+        if let kind = session.selectedEffect?.kind { return String(localized: "Delete \(kind.title)") }
+        if session.isMaskSelected, session.activeLayer.flatMap({ session.selectedMask(for: $0) }) != nil,
+           session.selectedLayerIDs.count <= 1 {
+            return String(localized: "Delete Layer Mask")
+        }
+        return session.selectedLayerIDs.count > 1 ? String(localized: "Delete Layers") : String(localized: "Delete Layer")
+    }
+    /// "Undo", or the edit it takes back, named: "Undo Add Blank Layer".
+    private var undoTitle: String {
+        session.history.canUndo ? String(localized: "Undo \(session.history.undoName)") : String(localized: "Undo")
+    }
+    /// "Redo", or the edit it puts back, named: "Redo Add Blank Layer".
+    private var redoTitle: String {
+        session.history.canRedo ? String(localized: "Redo \(session.history.redoName)") : String(localized: "Redo")
+    }
+    /// "Last Filter", or the filter it runs, named: "Last Filter: Gaussian Blur".
+    private var lastFilterTitle: String {
+        guard let name = session.lastFilter?.title else { return String(localized: "Last Filter") }
+        let prefix = String(localized: "Last Filter: ")
+        return prefix + name
     }
     var body: some Scene {
         Window("Compositor", id: "editor") {
@@ -70,14 +103,18 @@ struct CompositorApp: App {
                             .configuredKeyboardShortcut("z", modifiers: [.command, .shift]).disabled(!session.canRedoHueSaturationChange)
                     } else {
                         // A Save or Open panel's name field undoes its own typing (see `isEditingText`).
-                        Button(session.history.canUndo ? "Undo \(session.history.undoName)" : "Undo") {
+                        Button {
                             if NSApp.keyWindow is NSSavePanel { NSApp.sendAction(NSSelectorFromString("undo:"), to: nil, from: nil) }
                             else { session.undo() }
+                        } label: {
+                            Text(verbatim: undoTitle)
                         }
                             .configuredKeyboardShortcut("z").disabled(!session.canUndo)
-                        Button(session.history.canRedo ? "Redo \(session.history.redoName)" : "Redo") {
+                        Button {
                             if NSApp.keyWindow is NSSavePanel { NSApp.sendAction(NSSelectorFromString("redo:"), to: nil, from: nil) }
                             else { session.redo() }
+                        } label: {
+                            Text(verbatim: redoTitle)
                         }
                             .configuredKeyboardShortcut("z", modifiers: [.command, .shift]).disabled(!session.canRedo)
                     }
@@ -346,7 +383,7 @@ struct CompositorApp: App {
                     Button("Hue/Saturation…") { session.beginHueSaturation() }
                         .configuredKeyboardShortcut("u").disabled(!session.canAdjustColors)
                     ForEach([FilterKind.blackWhite, .colorBalance, .exposure, .gradientMap, .grain], id: \.self) { kind in
-                        Button("\(kind.rawValue)…") { session.beginFilter(kind) }
+                        Button { session.beginFilter(kind) } label: { Text(verbatim: kind.title + "\u{2026}") }
                             .disabled(!session.canAdjustColors || session.hueSaturation != nil)
                     }
                     Button(session.isMaskSelected ? "Invert Mask" : "Invert") { Task { await session.invertPixels() } }
@@ -374,8 +411,10 @@ struct CompositorApp: App {
                     }
                 }
                 CommandMenu("Filter") {
-                    Button(session.lastFilter.map { "Last Filter: " + $0.rawValue } ?? "Last Filter") {
+                    Button {
                         Task { await session.repeatLastFilter() }
+                    } label: {
+                        Text(verbatim: lastFilterTitle)
                     }
                         // ⌃⌘F, as in Photoshop; ⌘F is the command palette.
                         .configuredKeyboardShortcut("f", modifiers: [.command, .control]).disabled(!session.canRepeatLastFilter)
@@ -391,11 +430,11 @@ struct CompositorApp: App {
                     Menu("New Adjustment Layer") {
                         // The Image menu's adjustments, then the Filter menu's filters.
                         ForEach(AdjustmentKind.imageAdjustments, id: \.self) { kind in
-                            Button(kind.rawValue + (kind.isEditable ? "…" : "")) { session.addAdjustment(kind) }
+                            adjustmentMenuItem(kind, opensPanel: kind.isEditable)
                         }
                         Divider()
                         ForEach(AdjustmentKind.filters, id: \.self) { kind in
-                            Button(kind.rawValue + "…") { session.addAdjustment(kind) }
+                            adjustmentMenuItem(kind)
                         }
                     }.disabled(!session.canEditLayers || session.document == nil)
                     Button("Edit Adjustment…") {
@@ -447,20 +486,22 @@ struct CompositorApp: App {
                             .disabled(!session.canTransform)
                         Menu("Align") {
                             ForEach(LayerAlignment.allCases, id: \.self) { alignment in
-                                Button(alignment.rawValue) { session.alignLayers(alignment) }
+                                Button { session.alignLayers(alignment) } label: { Text(verbatim: alignment.title) }
                             }
                         }
                             .disabled(!session.canAlignLayers)
                         Menu("Distribute") {
                             ForEach(LayerDistribution.allCases, id: \.self) { distribution in
-                                Button(distribution.rawValue) { session.distributeLayers(distribution) }
+                                Button { session.distributeLayers(distribution) } label: { Text(verbatim: distribution.title) }
                             }
                         }
                             .disabled(!session.canDistributeLayers)
                     }
                     Divider()
-                    Button(session.selectedEffect != nil ? "Delete " + session.selectedEffect!.kind.rawValue : session.isMaskSelected && session.activeLayer.flatMap({ session.selectedMask(for: $0) }) != nil ? "Delete Layer Mask" : session.selectedLayerIDs.count > 1 ? "Delete Layers" : "Delete Layer") {
+                    Button {
                         session.deleteLayerOrMask()
+                    } label: {
+                        Text(verbatim: deleteTitle)
                     }
                         .disabled(!session.canEditLayers || session.activeLayer == nil)
                 }

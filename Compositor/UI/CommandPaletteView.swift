@@ -55,7 +55,7 @@ struct CommandPaletteView: View {
             if entry.isOn {
                 Image(systemName: "checkmark").font(.caption.weight(.semibold)).frame(width: 12)
             }
-            Text(entry.title).lineLimit(1)
+            entry.displayTitle.lineLimit(1)
             Spacer()
             if let shortcut = entry.shortcut { Text(shortcut).font(.callout.monospaced()).foregroundStyle(.secondary) }
         }
@@ -72,6 +72,8 @@ struct CommandPaletteView: View {
 final class CommandPaletteController {
     static let shared = CommandPaletteController()
     /// Left out of the palette: the palette itself and the system menus.
+    /// Menus and items the palette leaves out, as AppKit names them: the palette's own search, the bar's Window and
+    /// Help, and Services under the app menu. Read before they're translated for display.
     static let skipped: Set<String> = ["Search Commands…", "Window", "Help", "Services"]
 
     private(set) var panel: PalettePanel?

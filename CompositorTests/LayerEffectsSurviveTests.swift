@@ -119,7 +119,7 @@ struct LayerEffectsSurviveTests {
         session.updateHueSaturation(settings, preview: true)
         await session.hueSaturationTask?.value
         await session.commitHueSaturation()
-        #expect(session.history.undoName == "Hue/Saturation")
+        #expect(session.history.undoName == String(localized: "Hue/Saturation"))
         #expect(session.activeLayer?.effects == effects)
     }
 
@@ -130,14 +130,14 @@ struct LayerEffectsSurviveTests {
         session.beginLevels()
         session.updateLevels(settings, preview: true)
         await session.commitLevels()
-        #expect(session.history.undoName == "Levels")
+        #expect(session.history.undoName == String(localized: "Levels"))
         #expect(session.activeLayer?.effects == effects)
     }
 
     @Test func invertKeepsEffects() async throws {
         let session = try pixelLayer()
         await session.invertPixels()
-        #expect(session.history.undoName == "Invert")
+        #expect(session.history.undoName == String(localized: "Invert"))
         #expect(session.activeLayer?.effects == effects)
     }
 
@@ -150,7 +150,7 @@ struct LayerEffectsSurviveTests {
         draft.origin.x += 8
         session.previewTransform(draft)
         session.commitTransform()
-        #expect(session.history.undoName == "Transform Selection")
+        #expect(session.history.undoName == String(localized: "Transform Selection"))
         #expect(session.document?.layers.first { $0.id == source }?.effects == effects)
     }
 }

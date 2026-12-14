@@ -98,7 +98,11 @@ AI apps that speak MCP, such as ChatGPT, Claude and Claude Code, can work in Com
 
 ## Translations
 
-Compositor is English only for now, and translation pull requests aren't being accepted. It's maintained by one person, every new string would need translating from then on, and translations in languages I don't read can't be reviewed. I'll revisit this once the app settles; until then, please don't open localization PRs.
+Compositor is in English and Simplified Chinese (`zh-Hans`). The interface follows the Mac's language, set in System Settings › General › Language & Region, and can also be forced with `-AppleLanguages '(zh-Hans)'` in Xcode's scheme.
+
+Text shown to people lives in `Compositor/Resources/Localizable.xcstrings`, a String Catalog with `en` and `zh-Hans` side by side; names in Finder come from `Compositor/Resources/zh-Hans.lproj/InfoPlist.strings`. A new string is extracted on the next build, so it appears in the catalog with `en` filled in and `zh-Hans` left to translate. Comments above each entry say where it shows, and the catalog's **State** column marks what is still missing.
+
+Other languages are welcome as a new column in the same catalog. Keep placeholders (`%@`, `%lld`) and their order as they are, and leave the English raw values of filters, blend modes, and the like alone: they name things in saved projects and in the automation protocol.
 
 ## Other platforms
 

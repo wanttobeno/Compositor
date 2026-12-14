@@ -10,13 +10,13 @@ struct BrushControls: View {
                     if session.tool == .brush {
                         CompositorSegmentedPicker("Mode", selection: $session.brushMode,
                                                  options: BrushToolMode.allCases) {
-                            Text($0.rawValue)
+                            Text(verbatim: $0.title)
                         }.fixedSize()
                         .help("Paint with the foreground color (B), or erase pixels away (E)")
                         // After Paint and Erase, which Tab switches: the tip serves both.
                         Picker("Brush", selection: $session.brushKind) {
                             ForEach(BrushKind.allCases, id: \.self) { kind in
-                                Label(kind.rawValue, systemImage: kind.symbol).tag(kind)
+                                Label { Text(verbatim: kind.title) } icon: { Image(systemName: kind.symbol) }.tag(kind)
                             }
                         }
                         .labelsHidden().pickerStyle(.menu).fixedSize()
@@ -25,14 +25,14 @@ struct BrushControls: View {
                     if session.tool == .blur {
                         CompositorSegmentedPicker("Mode", selection: $session.blurMode,
                                                  options: BlurToolMode.allCases) {
-                            Text($0.rawValue)
+                            Text(verbatim: $0.title)
                         }.fixedSize()
                         .help("Liquify pushes pixels · Blur softens · Smudge drags color along")
                     }
                     if session.tool == .spotHealing {
                         CompositorSegmentedPicker("Type", selection: $session.spotHealingMode,
                                                  options: SpotHealingMode.allCases) {
-                            Text($0.rawValue)
+                            Text(verbatim: $0.title)
                         }.fixedSize()
                         .accessibilityIdentifier("spotHealingType")
                     }

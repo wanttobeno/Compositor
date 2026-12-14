@@ -302,7 +302,7 @@ struct MovieTimeline: View {
                 try Task.checkCancellation()
                 guard session.activeLayerID == layer.id, let index = session.document?.layers.firstIndex(where: { $0.id == layer.id }) else { return }
                 failure = nil
-                session.beginEdit("Select Movie Frame")
+                session.beginEdit(String(localized: "Select Movie Frame"))
                 session.document?.layers[index].asset = frame
                 session.document?.layers[index].movie?.seconds = min(link.duration, max(0, (time - range.start).seconds))
                 session.endEdit()
@@ -336,7 +336,7 @@ struct MovieTimeline: View {
         still.name = "\(layer.name) · \(Duration.seconds(link.seconds).formatted(.time(pattern: .minuteSecond(padMinuteToLength: 1, fractionalSecondsLength: 2))))"
         still.transform = layer.transform
         still.parentID = layer.parentID
-        session.beginEdit("Grab Movie Frame")
+        session.beginEdit(String(localized: "Grab Movie Frame"))
         session.document?.layers.insert(still, at: index + 1)
         session.endEdit()
     }
@@ -355,7 +355,7 @@ struct MovieTimeline: View {
                 let (replacement, frame) = try await MovieFramePicker.open(url, remainingPixels: DocumentLimits.documentPixelBudget)
                 guard !Task.isCancelled, let index = session.document?.layers.firstIndex(where: { $0.id == layer.id }) else { return }
                 releaseSource()
-                session.beginEdit("Relink Movie")
+                session.beginEdit(String(localized: "Relink Movie"))
                 session.document?.layers[index].movie = replacement
                 session.document?.layers[index].asset = frame
                 session.endEdit()

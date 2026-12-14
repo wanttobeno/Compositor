@@ -6,6 +6,14 @@ nonisolated
 enum GradientStyle: String, CaseIterable, Sendable {
     case foregroundToBackground = "Foreground to Background"
     case foregroundToTransparent = "Foreground to Transparent"
+
+    /// The menu name; its raw value stays English, as the automation protocol names it.
+    var title: String {
+        switch self {
+        case .foregroundToBackground: return String(localized: "Foreground to Background")
+        case .foregroundToTransparent: return String(localized: "Foreground to Transparent")
+        }
+    }
 }
 
 /// Linear runs from start to end; radial is centered on the start with the end on its rim.
@@ -15,6 +23,14 @@ nonisolated
 enum GradientShape: String, CaseIterable, Sendable {
     case linear = "Linear"
     case radial = "Radial"
+
+    /// The menu name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .linear: return String(localized: "Linear")
+        case .radial: return String(localized: "Radial")
+        }
+    }
 }
 
 #if compiler(>=6.2)
@@ -122,7 +138,7 @@ extension EditorSession {
         guard edit.hasLine else { cancelGradient(); return }
         do {
             try edit.applyFill()
-            try await commitRasterEdit(edit.raster, name: edit.raster.isMask ? "Gradient Mask" : "Gradient")
+            try await commitRasterEdit(edit.raster, name: edit.raster.isMask ? String(localized: "Gradient Mask") : String(localized: "Gradient"))
         } catch { brushError = error.localizedDescription }
         if gradientEdit === edit { cancelGradient() }
     }

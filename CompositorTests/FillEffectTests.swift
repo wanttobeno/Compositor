@@ -240,7 +240,7 @@ import Testing
         for size in 1...20 { session.changeEffects { $0.stroke?.size = CGFloat(size) } }
         #expect(session.activeEffects.stroke?.size == 20, "the canvas shows each change as it is made")
         session.finishEffectsEditing(commit: true)
-        #expect(session.history.undoCount == count + 1 && session.history.undoName == "Add Stroke")
+        #expect(session.history.undoCount == count + 1 && session.history.undoName == String(localized: "Add Stroke"))
         session.undo()
         #expect(session.activeEffects.stroke == nil)
         session.redo()
@@ -251,7 +251,7 @@ import Testing
         session.selectEffect(.stroke, on: id, editing: true)
         for size in 21...30 { session.changeEffects { $0.stroke?.size = CGFloat(size) } }
         session.finishEffectsEditing(commit: true)
-        #expect(session.history.undoCount == count + 2 && session.history.undoName == "Edit Stroke")
+        #expect(session.history.undoCount == count + 2 && session.history.undoName == String(localized: "Edit Stroke"))
         session.undo()
         #expect(session.activeEffects.stroke?.size == 20)
     }

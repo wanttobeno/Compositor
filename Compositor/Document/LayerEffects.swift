@@ -287,6 +287,18 @@ nonisolated
 enum LayerEffectKind: String, CaseIterable, Sendable {
     case fill = "Fill"
     case stroke = "Stroke", shadow = "Drop Shadow", colorOverlay = "Color Overlay", innerShadow = "Inner Shadow", outerGlow = "Outer Glow", innerGlow = "Inner Glow"
+    /// The menu name; its raw value stays English, as the layer's name.
+    var title: String {
+        switch self {
+        case .fill: return String(localized: "Fill")
+        case .stroke: return String(localized: "Stroke")
+        case .shadow: return String(localized: "Drop Shadow")
+        case .colorOverlay: return String(localized: "Color Overlay")
+        case .innerShadow: return String(localized: "Inner Shadow")
+        case .outerGlow: return String(localized: "Outer Glow")
+        case .innerGlow: return String(localized: "Inner Glow")
+        }
+    }
 }
 
 struct LayerEffectSelection: Equatable {
@@ -386,7 +398,7 @@ extension EditorSession {
         document?.layers[index].effects = effects.isEmpty ? nil : effects
     }
 
-    func setEffects(_ effects: LayerEffects, on id: UUID? = nil, name: String = "Layer Effects") {
+    func setEffects(_ effects: LayerEffects, on id: UUID? = nil, name: String = String(localized: "Layer Effects")) {
         guard canEditLayers, effects.isValid,
               let index = document?.layers.firstIndex(where: { $0.id == (id ?? activeLayerID) }),
               document?.layers[index].isGroup == false, document?.layers[index].asset != nil,
@@ -424,7 +436,7 @@ extension EditorSession {
         }
         var effects = document?.layers.first(where: { $0.id == target })?.effects ?? LayerEffects()
         effects.take(kind, from: original)
-        setEffects(effects, on: target, name: "Copy " + kind.rawValue)
+        setEffects(effects, on: target, name: String(localized: "Copy \(kind.title)"))
         selectEffect(kind, on: target)
     }
 
@@ -442,7 +454,7 @@ extension EditorSession {
         guard var effects = document?.layers.first(where: { $0.id == selectedEffect.layerID })?.effects,
               effects.contains(selectedEffect.kind) else { effectSelection = nil; return }
         effects.remove(selectedEffect.kind)
-        setEffects(effects, on: selectedEffect.layerID, name: "Remove " + selectedEffect.kind.rawValue)
+        setEffects(effects, on: selectedEffect.layerID, name: String(localized: "Remove \(selectedEffect.kind.title)"))
         effectSelection = nil
     }
 }

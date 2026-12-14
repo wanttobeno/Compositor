@@ -103,8 +103,9 @@ struct RawDevelopSheet: View {
 
     private func slider(_ title: String, value: Binding<Float>, range: ClosedRange<Float>,
                         unit: String, precision: Int) -> some View {
-        HStack(spacing: 10) {
-            Text(title).frame(width: 110, alignment: .leading)
+        let titleText = String(localized: String.LocalizationValue(title))
+        return HStack(spacing: 10) {
+            Text(verbatim: titleText).frame(width: 110, alignment: .leading)
             AppSlider(value: value, in: range).frame(width: 300)
             Text(String(format: "%.\(precision)f%@", value.wrappedValue, unit))
                 .monospacedDigit().foregroundStyle(.secondary)
