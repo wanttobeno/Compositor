@@ -8,6 +8,16 @@ enum LayerSampling: String, CaseIterable, Codable, Sendable {
     case nearest = "Nearest"
     case smooth = "Smooth"
     case high = "High quality"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .nearest: return String(localized: "Nearest")
+        case .smooth: return String(localized: "Smooth")
+        case .high: return String(localized: "High quality")
+        }
+    }
+
     var quality: CGInterpolationQuality {
         switch self {
         case .nearest: return .none

@@ -7,6 +7,15 @@ enum ShapeKind: String, CaseIterable, Codable, Sendable {
     case rectangle = "Rectangle"
     case ellipse = "Ellipse"
     case line = "Line"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .rectangle: return String(localized: "Rectangle")
+        case .ellipse: return String(localized: "Ellipse")
+        case .line: return String(localized: "Line")
+        }
+    }
     /// The shape filling `rect`. A rectangle's corners round by `cornerRadius`, at most half its shorter
     /// side (so a large radius makes a pill); ellipses ignore it. A line runs corner to corner and is stroked,
     /// not filled (see `linePath`).
@@ -66,6 +75,16 @@ enum ShapeLineStyle: String, CaseIterable, Codable, Sendable {
     case dashed = "Dashed"
     case longDash = "Long Dash"
 
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .solid: return String(localized: "Solid")
+        case .dotted: return String(localized: "Dotted")
+        case .dashed: return String(localized: "Dashed")
+        case .longDash: return String(localized: "Long Dash")
+        }
+    }
+
     /// Alternating dash and gap lengths, in multiples of the line's width, as they look with their caps on: a dot
     /// is exactly as long as the line is wide. Empty for a solid line.
     var pattern: [CGFloat] {
@@ -94,6 +113,15 @@ nonisolated
 enum ShapeLineCap: String, CaseIterable, Codable, Sendable {
     case square = "Square"
     case round = "Round"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .square: return String(localized: "Square")
+        case .round: return String(localized: "Round")
+        }
+    }
+
     var cgLineCap: CGLineCap { self == .round ? .round : .square }
 
     /// How far past its two points a line of `width` reaches along each axis. A round cap reaches half the width

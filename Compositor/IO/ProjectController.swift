@@ -567,6 +567,9 @@ enum ExportFormat: String, CaseIterable {
         case .psd: "PSD"
         }
     }
+
+    /// The localized menu/sheet name.
+    var title: String { String(localized: String.LocalizationValue(titleKey)) }
     var type: UTType {
         switch self {
         case .png, .channelPack: .png

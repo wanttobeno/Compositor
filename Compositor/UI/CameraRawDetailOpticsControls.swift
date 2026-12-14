@@ -45,8 +45,9 @@ struct CameraRawDetailControls: View {
                                decimals: Int, reset: Double, maskingPreview: Bool = false, help: String) -> some View {
         let step = pow(10, Double(decimals))
         let value = raw.detail[keyPath: key]
+        let titleText = String(localized: String.LocalizationValue(title))
         return HStack(spacing: 10) {
-            Text(title).frame(minWidth: CameraRawControls.labelWidth, alignment: .leading).help(help)
+            Text(verbatim: titleText).frame(minWidth: CameraRawControls.labelWidth, alignment: .leading).help(help)
                 .scrubbable(sensitivity: 1 / step,
                             value: Binding(get: { raw.detail[keyPath: key] },
                                            set: { assignDetail(key, $0, maskingPreview: false) }), range: range)
@@ -56,7 +57,7 @@ struct CameraRawDetailControls: View {
                                 assignDetail(key, stepped, maskingPreview: maskingPreview)
                             },
                             onReset: { assignDetail(key, reset, maskingPreview: false) })
-            TextField(title, value: Binding(get: { raw.detail[keyPath: key] }, set: { assignDetail(key, $0, maskingPreview: false) }),
+            TextField(titleText, value: Binding(get: { raw.detail[keyPath: key] }, set: { assignDetail(key, $0, maskingPreview: false) }),
                       format: .number.precision(.fractionLength(0...decimals)))
                 .frame(width: 56).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).help(help)
                 .arrowSteps(ArrowStep.step(in: range), value: { raw.detail[keyPath: key] }, change: { stepped in

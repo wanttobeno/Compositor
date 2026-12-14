@@ -73,6 +73,22 @@ struct GridAppearance: Equatable {
              custom = "Custom"
         var id: Self { self }
 
+        /// The menu name; its raw value stays English, as saved settings name it.
+        var title: String {
+            switch self {
+            case .lightGray: return String(localized: "Light Gray")
+            case .lightBlue: return String(localized: "Light Blue")
+            case .lightRed: return String(localized: "Light Red")
+            case .green: return String(localized: "Green")
+            case .mediumBlue: return String(localized: "Medium Blue")
+            case .yellow: return String(localized: "Yellow")
+            case .magenta: return String(localized: "Magenta")
+            case .cyan: return String(localized: "Cyan")
+            case .black: return String(localized: "Black")
+            case .custom: return String(localized: "Custom")
+            }
+        }
+
         /// Nil for Custom, which uses the appearance's own color.
         var color: PaletteColor? {
             switch self {
@@ -94,6 +110,15 @@ struct GridAppearance: Equatable {
     enum Style: String, CaseIterable, Identifiable {
         case lines = "Lines", dashedLines = "Dashed Lines", dots = "Dots"
         var id: Self { self }
+
+        /// The menu name; its raw value stays English, as saved settings name it.
+        var title: String {
+            switch self {
+            case .lines: return String(localized: "Lines")
+            case .dashedLines: return String(localized: "Dashed Lines")
+            case .dots: return String(localized: "Dots")
+            }
+        }
 
         /// On and off lengths in screen points; empty for a solid line.
         var dashes: [CGFloat] {

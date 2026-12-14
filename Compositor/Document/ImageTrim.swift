@@ -7,6 +7,15 @@ public enum TrimBasedOn: String, CaseIterable, Identifiable, Sendable {
     case bottomRightPixelColor = "Bottom Right Pixel Color"
 
     public var id: String { rawValue }
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .transparentPixels: return String(localized: "Transparent Pixels")
+        case .topLeftPixelColor: return String(localized: "Top Left Pixel Color")
+        case .bottomRightPixelColor: return String(localized: "Bottom Right Pixel Color")
+        }
+    }
 }
 
 #if compiler(>=6.2)

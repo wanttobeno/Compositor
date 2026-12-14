@@ -3,12 +3,32 @@ import AppKit
 #if compiler(>=6.2)
 nonisolated
 #endif
-enum LevelsSample: String, CaseIterable { case black = "Black", gray = "Gray", white = "White" }
+enum LevelsSample: String, CaseIterable {
+    case black = "Black", gray = "Gray", white = "White"
+    /// The button name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .black: return String(localized: "Black")
+        case .gray: return String(localized: "Gray")
+        case .white: return String(localized: "White")
+        }
+    }
+}
 #if compiler(>=6.2)
 nonisolated
 #endif
 enum LevelsAuto: String, CaseIterable {
     case contrast = "Contrast", color = "Color", neutral = "Color + neutral midtones"
+
+    /// The menu name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .contrast: return String(localized: "Contrast")
+        case .color: return String(localized: "Color")
+        case .neutral: return String(localized: "Color + neutral midtones")
+        }
+    }
+
     func settings(histogram: [[Double]]) -> LevelsSettings {
         var result = LevelsSettings()
         func endpoints(_ bins: [Double]) -> (Double, Double)? {

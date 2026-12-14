@@ -619,14 +619,15 @@ struct GradientMapControls: View {
     private func color(_ value: AdjustmentColor) -> Color { Color(.sRGB, red: value.red, green: value.green, blue: value.blue) }
 
     private func swatch(_ title: String, _ value: AdjustmentColor, action: @escaping () -> Void) -> some View {
+        let titleText = String(localized: String.LocalizationValue(title))
         return HStack(spacing: 8) {
             Button(action: action) {
                 ColorSwatch(color: color(value))
             }
             .buttonStyle(.plain)
             .help("Choose the \(title.lowercased()) color")
-            .accessibilityLabel("\(title) color")
-            Text(title)
+            .accessibilityLabel("\(titleText) color")
+            Text(verbatim: titleText)
         }
     }
 }

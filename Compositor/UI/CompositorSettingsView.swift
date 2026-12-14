@@ -5,6 +5,14 @@ struct CompositorSettingsView: View {
     private enum Page: String, CaseIterable {
         case general = "General", shortcuts = "Shortcuts", updates = "Updates"
 
+        var title: String {
+            switch self {
+            case .general: return String(localized: "General")
+            case .shortcuts: return String(localized: "Shortcuts")
+            case .updates: return String(localized: "Updates")
+            }
+        }
+
         var symbol: String {
             switch self {
             case .general: "gearshape"
@@ -26,7 +34,7 @@ struct CompositorSettingsView: View {
                     } label: {
                         VStack(spacing: 4) {
                             Image(systemName: tab.symbol).font(.system(size: 20)).frame(height: 24)
-                            Text(tab.rawValue)
+                            Text(verbatim: tab.title)
                         }
                         .frame(width: 78, height: 52)
                         .foregroundStyle(page == tab ? .primary : .secondary)
@@ -35,7 +43,7 @@ struct CompositorSettingsView: View {
                         .contentShape(.rect(cornerRadius: 8))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(tab.rawValue)
+                    .accessibilityLabel(tab.title)
                     .accessibilityAddTraits(page == tab ? .isSelected : [])
                 }
             }
@@ -72,7 +80,7 @@ struct SettingsWindowMarker: NSViewRepresentable {
             window?.identifier = SettingsWindowMarker.identifier
             DispatchQueue.main.async { [weak self] in
                 guard let window = self?.window else { return }
-                PanelTitleBar.install(in: window, title: "Settings", showsCloseButton: true)
+                PanelTitleBar.install(in: window, title: String(localized: "Settings"), showsCloseButton: true)
             }
         }
     }
@@ -94,7 +102,7 @@ private struct GeneralSettings: View {
                         CompositorSegmentedPicker("Appearance", selection: Binding(get: { appearance }, set: { option in
                             appearance = option
                             option.apply()
-                        }), options: CompositorAppearance.allCases) { Text($0.rawValue) }
+                        }), options: CompositorAppearance.allCases) { Text($0.title) }
                         .fixedSize()
                     }
                 }
@@ -154,7 +162,7 @@ private struct UpdateSettings: View {
                 SettingsCard {
                     Text("Software Update").font(.headline)
                     detail("Installed version", value: installedVersion)
-                    detail("Last checked", value: lastChecked?.formatted(date: .abbreviated, time: .shortened) ?? "Never")
+                    detail("Last checked", value: lastChecked?.formatted(date: .abbreviated, time: .shortened) ?? String(localized: "Never"))
                     Divider()
                     Toggle("Check for updates automatically", isOn: Binding(get: { checksAutomatically }, set: {
                         checksAutomatically = $0
@@ -191,8 +199,8 @@ private struct UpdateSettings: View {
 
     private func detail(_ label: String, value: String) -> some View {
         HStack(spacing: 8) {
-            Text(label).foregroundStyle(.secondary)
-            Text(value)
+            Text(verbatim: String(localized: String.LocalizationValue(label))).foregroundStyle(.secondary)
+            Text(verbatim: value)
         }
     }
 }
@@ -201,6 +209,8 @@ private struct UpdateSettings: View {
 /// a line pasted into Terminal, which the sandboxed app can't run itself.
 private enum MCPClient: String, CaseIterable {
     case chatGPT = "ChatGPT", claude = "Claude", claudeCode = "Claude Code"
+
+    var title: String { rawValue }
 }
 
 private struct MCPClientRow: View {
@@ -217,23 +227,23 @@ private struct MCPClientRow: View {
     private var note: String {
         if !allowed {
             switch client {
-            case .chatGPT: return "Adds Compositor to ChatGPT."
-            case .claude: return "Adds Compositor to Claude as an extension."
-            case .claudeCode: return "Paste into Terminal."
+            case .chatGPT: return String(localized: "Adds Compositor to ChatGPT.")
+            case .claude: return String(localized: "Adds Compositor to Claude as an extension.")
+            case .claudeCode: return String(localized: "Paste into Terminal.")
             }
         }
         switch client {
         case .chatGPT:
-            if MCPConnect.installed(MCPConnect.chatGPTBundleIDs) == nil { return "ChatGPT isn't on this Mac." }
-            if !connect.chatGPTConnected { return "Adds Compositor to ChatGPT." }
-            return connect.chatGPTNeedsRestart ? "Connected. Restart ChatGPT to start using it." : "Connected. Ask ChatGPT in a new chat."
+            if MCPConnect.installed(MCPConnect.chatGPTBundleIDs) == nil { return String(localized: "ChatGPT isn't on this Mac.") }
+            if !connect.chatGPTConnected { return String(localized: "Adds Compositor to ChatGPT.") }
+            return connect.chatGPTNeedsRestart ? String(localized: "Connected. Restart ChatGPT to start using it.") : String(localized: "Connected. Ask ChatGPT in a new chat.")
         case .claude:
-            if MCPConnect.installed([MCPConnect.claudeBundleID]) == nil { return "Claude isn't on this Mac." }
-            if connect.claudeConnected { return "Connected. Ask Claude in a new chat." }
-            if connect.claudeInstalled { return "Disconnected. To remove it from Claude too, use Claude's Settings › Plugins." }
-            return connect.claudeWaiting ? "Click Install in Claude to finish." : "Adds Compositor to Claude as an extension."
+            if MCPConnect.installed([MCPConnect.claudeBundleID]) == nil { return String(localized: "Claude isn't on this Mac.") }
+            if connect.claudeConnected { return String(localized: "Connected. Ask Claude in a new chat.") }
+            if connect.claudeInstalled { return String(localized: "Disconnected. To remove it from Claude too, use Claude's Settings › Plugins.") }
+            return connect.claudeWaiting ? String(localized: "Click Install in Claude to finish.") : String(localized: "Adds Compositor to Claude as an extension.")
         case .claudeCode:
-            return "Paste into Terminal."
+            return String(localized: "Paste into Terminal.")
         }
     }
 
@@ -241,7 +251,7 @@ private struct MCPClientRow: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 5) {
-                    Text(client.rawValue).font(SettingsText.name)
+                    Text(verbatim: client.title).font(SettingsText.name)
                     if allowed, client == .chatGPT ? connect.chatGPTConnected : client == .claude && connect.claudeConnected {
                         Circle().fill(.green).frame(width: 6, height: 6).accessibilityLabel("Connected")
                     }

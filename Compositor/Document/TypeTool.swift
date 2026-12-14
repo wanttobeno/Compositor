@@ -5,6 +5,15 @@ nonisolated
 #endif
 enum TextAlignment: String, Codable, CaseIterable, Sendable {
     case left = "Left", center = "Center", right = "Right"
+
+    /// The menu name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .left: return String(localized: "Left")
+        case .center: return String(localized: "Center")
+        case .right: return String(localized: "Right")
+        }
+    }
 }
 
 #if compiler(>=6.2)

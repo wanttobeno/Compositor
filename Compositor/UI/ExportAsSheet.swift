@@ -145,7 +145,7 @@ struct ExportAsSheet: View {
                     HStack(spacing: 12) {
                         CompositorSegmentedPicker("Format", selection: $format,
                                                  options: [ExportFormat.jpeg, .png]) {
-                            Text($0.rawValue)
+                            Text(verbatim: $0.title)
                         }.fixedSize()
                         moreFormats
                     }
@@ -212,7 +212,7 @@ struct ExportAsSheet: View {
                 if format == .channelPack {
                     ForEach(Array(ChannelPack.Channel.allCases.enumerated()), id: \.offset) { index, channel in
                         GridRow {
-                            Text(channel.rawValue)
+                            Text(channel.title)
                             channelPicker(index, channel: channel)
                         }
                     }
@@ -424,11 +424,11 @@ struct ExportAsSheet: View {
         let chosen = others.contains(format)
         let menu = Menu {
             Picker("More formats", selection: $format) {
-                ForEach(others, id: \.self) { Text($0.rawValue).tag($0) }
+                ForEach(others, id: \.self) { Text(verbatim: $0.title).tag($0) }
             }
             .pickerStyle(.inline).labelsHidden()
         } label: {
-            Text(chosen ? format.rawValue : "More")
+            Text(verbatim: chosen ? format.title : String(localized: "More"))
         }
         .menuStyle(.button).fixedSize()
         .help("Other formats: WebP for the web, TIFF, PDF and GIF\(others.contains(.exr) ? ", EXR to keep light brighter than white" : ""), Channel Pack for game textures, and PSD to keep the layers for Photoshop")
@@ -438,7 +438,7 @@ struct ExportAsSheet: View {
     /// A channel's source: one of the document's layers or groups, top first, or solid black or white.
     private func channelPicker(_ index: Int, channel: ChannelPack.Channel) -> some View {
         let layers = snapshot?.manifest.layers ?? []
-        return Picker(channel.rawValue, selection: $channels[index]) {
+        return Picker(channel.title, selection: $channels[index]) {
             Text("Black").tag(ChannelPack.Source.black)
             Text("White").tag(ChannelPack.Source.white)
             Divider()
@@ -447,7 +447,7 @@ struct ExportAsSheet: View {
             }
         }
         .labelsHidden().frame(width: 260)
-        .help("What fills the \(channel.rawValue.lowercased()) channel: a layer or group read as grayscale, or solid black or white")
+        .help("What fills the \(channel.title.lowercased()) channel: a layer or group read as grayscale, or solid black or white")
     }
 
     private func sizeField(_ value: Int, set: @escaping (Int) -> Void) -> some View {

@@ -12,10 +12,20 @@ enum NewCanvasUnit: String, CaseIterable, Sendable {
     /// The unit written out, for the summary line's pill.
     var name: String {
         switch self {
-        case .pixels: "Pixels"
-        case .inches: "Inches"
-        case .centimeters: "Centimeters"
-        case .millimeters: "Millimeters"
+        case .pixels: return String(localized: "Pixels")
+        case .inches: return String(localized: "Inches")
+        case .centimeters: return String(localized: "Centimeters")
+        case .millimeters: return String(localized: "Millimeters")
+        }
+    }
+
+    /// The short unit label shown beside dimension fields; raw value stays English for persistence/identity.
+    var abbreviation: String {
+        switch self {
+        case .pixels: return String(localized: "px")
+        case .inches: return String(localized: "in")
+        case .centimeters: return String(localized: "cm")
+        case .millimeters: return String(localized: "mm")
         }
     }
     /// The next unit, for the pill: px → in → cm → mm → px.
@@ -50,7 +60,14 @@ nonisolated
 #endif
 enum NewCanvasBackground: String, CaseIterable, Sendable {
     case transparent, white, black
-    var title: String { "\(rawValue.capitalized) canvas" }
+    /// The name shown in the UI; its raw value stays English for persistence.
+    var title: String {
+        switch self {
+        case .transparent: return String(localized: "Transparent canvas")
+        case .white: return String(localized: "White canvas")
+        case .black: return String(localized: "Black canvas")
+        }
+    }
     var next: NewCanvasBackground { Self.allCases[(Self.allCases.firstIndex(of: self)! + 1) % Self.allCases.count] }
     var color: CGColor? {
         switch self {
@@ -210,13 +227,14 @@ struct NewCanvasSheet: View {
         return nil
     }
     private func dimension(_ title: String, text: Binding<String>, field: Field) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.callout.weight(.medium))
+        let titleText = String(localized: String.LocalizationValue(title))
+        return VStack(alignment: .leading, spacing: 8) {
+            Text(verbatim: titleText).font(.callout.weight(.medium))
             HStack {
-                TextField(title, text: text).textFieldStyle(.plain)
+                TextField(titleText, text: text).textFieldStyle(.plain)
                     .focused($focusedField, equals: field)
                     .accessibilityIdentifier(title.lowercased() + "Input")
-                Text(unit.rawValue).foregroundStyle(.secondary)
+                Text(verbatim: unit.abbreviation).foregroundStyle(.secondary)
             }
             // In Light, white at 60% over the surround: a gray field read as disabled, and solid white glared. Dark keeps
             // its faint tint.

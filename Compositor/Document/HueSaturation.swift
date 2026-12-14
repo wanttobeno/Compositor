@@ -156,6 +156,16 @@ nonisolated
 #endif
 enum HueSampleMode: String, CaseIterable, Sendable {
     case replace = "Sample", add = "Add", remove = "Remove"
+
+    /// The menu name; its raw value stays English.
+    var title: String {
+        switch self {
+        case .replace: return String(localized: "Sample")
+        case .add: return String(localized: "Add")
+        case .remove: return String(localized: "Remove")
+        }
+    }
+
     /// All three are eyedroppers; Add and Remove carry a small badge.
     var symbol: String { "eyedropper" }
     var badge: String? {
@@ -167,9 +177,9 @@ enum HueSampleMode: String, CaseIterable, Sendable {
     }
     var help: String {
         switch self {
-        case .replace: "Click the image to center this range on that color"
-        case .add: "Click the image to widen this range to include that color"
-        case .remove: "Click the image to narrow this range to exclude that color"
+        case .replace: return String(localized: "Click the image to center this range on that color")
+        case .add: return String(localized: "Click the image to widen this range to include that color")
+        case .remove: return String(localized: "Click the image to narrow this range to exclude that color")
         }
     }
 }

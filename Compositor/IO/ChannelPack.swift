@@ -11,6 +11,16 @@ nonisolated
 enum ChannelPack {
     enum Channel: String, CaseIterable, Sendable {
         case red = "Red", green = "Green", blue = "Blue", alpha = "Alpha"
+
+        /// The menu name; its raw value stays English.
+        var title: String {
+            switch self {
+            case .red: return String(localized: "Red")
+            case .green: return String(localized: "Green")
+            case .blue: return String(localized: "Blue")
+            case .alpha: return String(localized: "Alpha")
+            }
+        }
         /// Layer names that pick a layer for this channel without being asked.
         var names: Set<String> {
             switch self {

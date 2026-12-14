@@ -6,6 +6,16 @@ nonisolated
 #endif
 enum CanvasUnit: String, CaseIterable, Sendable {
     case pixels = "Pixels", percent = "Percent", inches = "Inches", centimeters = "Centimeters"
+
+    /// The menu name; its raw value stays English, as saved projects name it.
+    var title: String {
+        switch self {
+        case .pixels: return String(localized: "Pixels")
+        case .percent: return String(localized: "Percent")
+        case .inches: return String(localized: "Inches")
+        case .centimeters: return String(localized: "Centimeters")
+        }
+    }
 }
 
 #if compiler(>=6.2)

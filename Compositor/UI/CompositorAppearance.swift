@@ -4,6 +4,15 @@ import SwiftUI
 enum CompositorAppearance: String, CaseIterable {
     case auto = "Auto", dark = "Dark", light = "Light"
 
+    /// The picker name; its raw value stays English, as saved settings name it.
+    var title: String {
+        switch self {
+        case .auto: return String(localized: "Auto")
+        case .dark: return String(localized: "Dark")
+        case .light: return String(localized: "Light")
+        }
+    }
+
     static let defaultsKey = "compositorAppearance"
     static var saved: Self {
         UserDefaults.standard.string(forKey: defaultsKey).flatMap(Self.init(rawValue:)) ?? .dark
