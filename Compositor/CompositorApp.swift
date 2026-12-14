@@ -7,6 +7,11 @@ struct CompositorApp: App {
     @NSApplicationDelegateAdaptor(CompositorApplicationDelegate.self) private var applicationDelegate
     @AppStorage("navigator.visible") private var showsNavigator = false
     private var session: EditorSession { applicationDelegate.session }
+
+    init() {
+        // The language must be in place before any localized title, menu or catalog is resolved.
+        AppLanguage.saved.apply()
+    }
     private func filterMenuItem(_ kind: FilterKind) -> some View {
         // The filter's name, translated, with the ellipsis that opens its panel.
         Button { session.beginFilter(kind) } label: {

@@ -88,7 +88,9 @@ struct SettingsWindowMarker: NSViewRepresentable {
 
 private struct GeneralSettings: View {
     @AppStorage(CompositorAppearance.defaultsKey) private var appearance = CompositorAppearance.dark
+    @AppStorage(AppLanguage.defaultsKey) private var language = AppLanguage.saved.rawValue
     @AppStorage(MCPAccess.defaultsKey) private var access = MCPAccess.undecided
+    @State private var languageChanged = false
     private let mcpDescription = "Lets AI apps view and edit your open projects."
 
     var body: some View {
@@ -104,6 +106,25 @@ private struct GeneralSettings: View {
                             option.apply()
                         }), options: CompositorAppearance.allCases) { Text($0.title) }
                         .fixedSize()
+                    }
+                }
+                SettingsCard {
+                    HStack {
+                        Text("Language").font(SettingsText.title)
+                        Spacer()
+                        CompositorSegmentedPicker("Language", selection: Binding(get: { AppLanguage(rawValue: language) ?? .system }, set: { option in
+                            language = option.rawValue
+                            option.apply()
+                            languageChanged = true
+                        }), options: AppLanguage.allCases) { Text(verbatim: $0.title) }
+                        .fixedSize()
+                    }
+                    if languageChanged {
+                        HStack(spacing: 8) {
+                            Text("Restart Compositor to apply the new language.").font(SettingsText.note).foregroundStyle(.secondary)
+                            Spacer()
+                            Button("Restart…") { NSApp.terminate(nil) }.controlSize(.small)
+                        }
                     }
                 }
                 SettingsCard {
