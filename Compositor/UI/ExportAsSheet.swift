@@ -499,7 +499,6 @@ struct JPEGPreview: View {
     @Binding var zoom: Double?
     @Environment(\.displayScale) private var displayScale
     @Environment(\.colorScheme) private var colorScheme
-    @State private var position = ScrollPosition()
     @State private var offset = CGPoint.zero
     @State private var dragStart: CGPoint?
 
@@ -517,27 +516,80 @@ struct JPEGPreview: View {
         GeometryReader { geometry in
             if let zoom {
                 let size = shownSize(zoom)
-                ScrollView([.horizontal, .vertical]) {
-                    // Nearest-neighbor from 100% up, so each pixel of the JPEG and its artifacts shows as it is.
-                    Image(decorative: image, scale: 1).resizable().interpolation(zoom >= 1 ? .none : .high)
-                        .frame(width: size.width, height: size.height)
-                        .background { checkerboard }
-                        .frame(minWidth: geometry.size.width, minHeight: geometry.size.height)
+                let contentSize = CGSize(width: max(size.width, geometry.size.width),
+                                         height: max(size.height, geometry.size.height))
+                ZStack(alignment: .topLeading) {
+                    Color.clear
+                    ZStack(alignment: .topLeading) {
+                        checkerboard.frame(width: contentSize.width, height: contentSize.height)
+                        // Nearest-neighbor from 100% up, so each pixel of the JPEG and its artifacts shows as it is.
+                        Image(decorative: image, scale: 1).resizable().interpolation(zoom >= 1 ? .none : .high)
+                            .frame(width: size.width, height: size.height)
+                    }
+                    .frame(width: contentSize.width, height: contentSize.height)
+                    .offset(x: -offset.x, y: -offset.y)
                 }
-                .scrollIndicators(.visible)
-                .scrollPosition($position)
-                .onScrollGeometryChange(for: CGPoint.self, of: { $0.contentOffset }) { _, new in offset = new }
+                .frame(width: geometry.size.width, height: geometry.size.height)
+                .clipped()
+                .contentShape(Rectangle())
                 .gesture(DragGesture(minimumDistance: 1)
                     .onChanged { drag in
                         let start = dragStart ?? offset
                         dragStart = start
-                        position.scrollTo(point: CGPoint(x: start.x - drag.translation.width, y: start.y - drag.translation.height))
+                        offset = clamped(CGPoint(x: start.x - drag.translation.width, y: start.y - drag.translation.height),
+                                         in: size, view: geometry.size)
                     }
                     .onEnded { _ in dragStart = nil })
                 .onTapGesture(count: 2) { self.zoom = nil }
                 .onAppear { keepCentered(from: nil, to: zoom, in: geometry.size) }
                 .onChange(of: zoom) { old, new in keepCentered(from: old, to: new, in: geometry.size) }
-                .pointerStyle(dragStart == nil ? .grabIdle : .grabActive)
+                .modifier(_PointerCursorModifier(cursor: dragStart == nil ? .grabIdle : .grabActive))
+                .overlay(alignment: .bottom) {
+                    let maxX = max(0, contentSize.width - geometry.size.width)
+                    if maxX > 0 {
+                        let trackWidth = max(0, geometry.size.width - 12)
+                        let thumbWidth = min(trackWidth, max(24, trackWidth * geometry.size.width / contentSize.width))
+                        let travel = max(0, trackWidth - thumbWidth)
+                        let thumbX = (min(max(0, offset.x / maxX), 1)) * travel
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(CompositorAppearance.ink.opacity(0.08))
+                            Capsule().fill(CompositorAppearance.ink.opacity(0.32))
+                                .frame(width: thumbWidth, height: 4)
+                                .offset(x: thumbX)
+                        }
+                        .frame(width: trackWidth, height: 8)
+                        .padding(.horizontal, 4).padding(.bottom, 4)
+                        .contentShape(Rectangle())
+                        .gesture(DragGesture(minimumDistance: 0)
+                            .onChanged { value in
+                                guard travel > 0 else { return }
+                                offset.x = min(max(0, value.location.x - thumbWidth / 2), travel) / travel * maxX
+                            })
+                    }
+                }
+                .overlay(alignment: .trailing) {
+                    let maxY = max(0, contentSize.height - geometry.size.height)
+                    if maxY > 0 {
+                        let trackHeight = max(0, geometry.size.height - 12)
+                        let thumbHeight = min(trackHeight, max(24, trackHeight * geometry.size.height / contentSize.height))
+                        let travel = max(0, trackHeight - thumbHeight)
+                        let thumbY = (min(max(0, offset.y / maxY), 1)) * travel
+                        ZStack(alignment: .top) {
+                            Capsule().fill(CompositorAppearance.ink.opacity(0.08))
+                            Capsule().fill(CompositorAppearance.ink.opacity(0.32))
+                                .frame(width: 4, height: thumbHeight)
+                                .offset(y: thumbY)
+                        }
+                        .frame(width: 8, height: trackHeight)
+                        .padding(.trailing, 4).padding(.vertical, 4)
+                        .contentShape(Rectangle())
+                        .gesture(DragGesture(minimumDistance: 0)
+                            .onChanged { value in
+                                guard travel > 0 else { return }
+                                offset.y = min(max(0, value.location.y - thumbHeight / 2), travel) / travel * maxY
+                            })
+                    }
+                }
             } else {
                 Image(decorative: image, scale: 1).resizable().interpolation(.high).scaledToFit()
                     .background { checkerboard }
@@ -588,7 +640,11 @@ struct JPEGPreview: View {
             let fy = before.height > 0 ? (offset.y + min(view.height, before.height) / 2) / before.height : 0.5
             middle = CGPoint(x: fx * size.width, y: fy * size.height)
         }
-        position.scrollTo(point: CGPoint(x: min(max(0, middle.x - view.width / 2), max(0, size.width - view.width)),
-                                         y: min(max(0, middle.y - view.height / 2), max(0, size.height - view.height))))
+        offset = clamped(CGPoint(x: middle.x - view.width / 2, y: middle.y - view.height / 2), in: size, view: view)
+    }
+
+    private func clamped(_ point: CGPoint, in size: CGSize, view: CGSize) -> CGPoint {
+        CGPoint(x: min(max(0, point.x), max(0, size.width - view.width)),
+                y: min(max(0, point.y), max(0, size.height - view.height)))
     }
 }

@@ -128,17 +128,15 @@ struct LassoControls: View {
                 .frame(width: ToolHeaderStyle.threeDigits).textFieldStyle(.roundedBorder)
                 .arrowSteps(value: { Double(session.selectionModifyAmount) },
                             change: { session.selectionModifyAmount = Int(min(500, max(1, $0.rounded()))) })
-            ToolHeaderPill {
-                ForEach(EditorSession.SelectionAmountOperation.allCases, id: \.self) { operation in
-                    Button {
-                        session.modifySelection(operation, by: session.selectionModifyAmount)
-                    } label: {
-                        SelectionModifyIcon(operation: operation).frame(width: 14, height: 14)
-                    }
-                    .accessibilityLabel(Text(verbatim: operation.title))
-                    .help("\(operation.title) the selection by this many pixels")
+            ToolHeaderPill(segments: EditorSession.SelectionAmountOperation.allCases.map { operation in
+                AnyView(Button {
+                    session.modifySelection(operation, by: session.selectionModifyAmount)
+                } label: {
+                    SelectionModifyIcon(operation: operation).frame(width: 14, height: 14)
                 }
-            }
+                .accessibilityLabel(Text(verbatim: operation.title))
+                .help("\(operation.title) the selection by this many pixels"))
+            })
         }
         .help("How many pixels to expand, contract or feather the selection by")
         .disabled(!session.canModifySelection)

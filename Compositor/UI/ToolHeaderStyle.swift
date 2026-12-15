@@ -12,18 +12,16 @@ enum ToolHeaderStyle {
 }
 
 /// Related icon buttons joined into one pill, with a thin divider between them.
-struct ToolHeaderPill<Content: View>: View {
+struct ToolHeaderPill: View {
     var segmentWidth: CGFloat = 28
-    @ViewBuilder let content: Content
+    let segments: [AnyView]
     @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
         HStack(spacing: 0) {
-            Group(subviews: content) { segments in
-                ForEach(segments.indices, id: \.self) { index in
-                    if index > 0 { Rectangle().fill(CompositorAppearance.ink.opacity(isEnabled ? 0.12 : 0.06)).frame(width: 1, height: 12) }
-                    segments[index]
-                }
+            ForEach(segments.indices, id: \.self) { index in
+                if index > 0 { Rectangle().fill(CompositorAppearance.ink.opacity(isEnabled ? 0.12 : 0.06)).frame(width: 1, height: 12) }
+                segments[index]
             }
         }
         .buttonStyle(ToolHeaderPillButtonStyle(width: segmentWidth))

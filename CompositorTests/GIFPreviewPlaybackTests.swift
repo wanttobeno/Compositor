@@ -1,6 +1,5 @@
 import CoreGraphics
 import Foundation
-import Synchronization
 import Testing
 @testable import Compositor
 
@@ -18,16 +17,22 @@ private final class TestClock: Clock {
         var now = Instant()
         var sleeps = 0
     }
-    private let state = Mutex(State())
-    var now: Instant { state.withLock { $0.now } }
+    private let lock = NSLock()
+    private var state = State()
+    private func withState<Value>(_ body: (inout State) throws -> Value) rethrows -> Value {
+        lock.lock()
+        defer { lock.unlock() }
+        return try body(&state)
+    }
+    var now: Instant { withState { $0.now } }
     var minimumResolution: Duration { .nanoseconds(1) }
-    var sleeps: Int { state.withLock { $0.sleeps } }
+    var sleeps: Int { withState { $0.sleeps } }
     var elapsed: Double { now.offset / .seconds(1) }
 
-    func advance(by duration: Duration) { state.withLock { $0.now = $0.now.advanced(by: duration) } }
+    func advance(by duration: Duration) { withState { $0.now = $0.now.advanced(by: duration) } }
     func sleep(until deadline: Instant, tolerance: Duration?) async throws {
         try Task.checkCancellation()
-        try state.withLock {
+        try withState {
             $0.sleeps += 1
             guard $0.sleeps < 100 else { throw Stop.excessiveSleeps }
             if deadline > $0.now { $0.now = deadline }

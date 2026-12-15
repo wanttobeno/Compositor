@@ -1,6 +1,19 @@
 import Foundation
 import Metal
-import Synchronization
+
+/// `Synchronization.Mutex` is macOS 15+, so Camera Raw's shared buffer needs its own lock on 14.
+private final class LockedValue<Value>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value: Value
+
+    init(_ value: Value) { self.value = value }
+
+    func withLock<Result>(_ body: (inout Value) -> Result) -> Result {
+        lock.lock()
+        defer { lock.unlock() }
+        return body(&value)
+    }
+}
 
 /// The existing composed color table on Metal. Values close to an 8-bit rounding boundary are repaired by
 /// the CPU's double-precision lookup, so a precision difference cannot accumulate through later effects.
@@ -18,7 +31,7 @@ final class MetalCameraRawLookup: Sendable {
         let uncertain: MTLBuffer
         let lookup: MTLBuffer
     }
-    private let buffers = Mutex<Buffers?>(nil)
+    private let buffers = LockedValue<Buffers?>(nil)
 
     /// Called on a worker when a Camera Raw session closes, so large scratch buffers don't remain resident.
     func discardBuffers() { buffers.withLock { $0 = nil } }

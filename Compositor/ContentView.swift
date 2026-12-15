@@ -117,7 +117,12 @@ struct ContentView: View {
                                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                             }
                         }
-                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("editor")) } action: { canvasFrame = $0 }
+                        .background {
+                            GeometryReader { inner in
+                                Color.clear.preference(key: FramePreferenceKey.self, value: inner.frame(in: .named("editor")))
+                            }
+                        }
+                        .onPreferenceChange(FramePreferenceKey.self) { canvasFrame = $0 }
                     }
                     if !session.canvasOnly, let layer = session.activeLayer, let movie = layer.movie {
                         Divider()
@@ -153,7 +158,12 @@ struct ContentView: View {
                     PanelResizeEdge(width: $layersPanelWidth, range: LayersPanel.widths)
                     // Clamped: a width saved when the panel could go narrower is brought into range.
                     LayersPanel(session: session, width: min(LayersPanel.widths.upperBound, max(LayersPanel.widths.lowerBound, layersPanelWidth)))
-                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { session.layersPanelFrame = $0 }
+                        .background {
+                            GeometryReader { inner in
+                                Color.clear.preference(key: FramePreferenceKey.self, value: inner.frame(in: .global))
+                            }
+                        }
+                        .onPreferenceChange(FramePreferenceKey.self) { session.layersPanelFrame = $0 }
                 }
             }
             if !session.canvasOnly {
@@ -407,7 +417,7 @@ private struct PanelResizeEdge: View {
     var body: some View {
         Divider().overlay {
             Color.clear.frame(width: 8).contentShape(Rectangle())
-                .pointerStyle(.columnResize)
+                .modifier(_PointerCursorModifier(cursor: .columnResize))
                 .gesture(DragGesture(minimumDistance: 1, coordinateSpace: .global)
                     .onChanged { value in
                         let start = startWidth ?? width
@@ -524,7 +534,13 @@ extension View {
 private struct WidthReader: ViewModifier {
     @Binding var width: CGFloat
     func body(content: Content) -> some View {
-        content.onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        content
+            .background {
+                GeometryReader { inner in
+                    Color.clear.preference(key: CGFloatPreferenceKey.self, value: inner.size.width)
+                }
+            }
+            .onPreferenceChange(CGFloatPreferenceKey.self) { width = $0 }
     }
 }
 

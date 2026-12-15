@@ -13,6 +13,7 @@ import Sparkle
         return environment["XCTestConfigurationFilePath"] != nil || environment["XCTestBundlePath"] != nil
             || NSClassFromString("XCTestCase") != nil
     }
+    private static let firstWindowFrameKey = "compositor.firstWindowFramed"
     /// Checks the update feed and installs new versions (Sparkle), offering each one with what's new listed in it.
     /// Started only after launch: its first-run prompt, shown during launch, kept the editor window from ever opening.
     private let updateDriver = UpdateDriver()
@@ -71,6 +72,18 @@ import Sparkle
         // beside Canvas Only (F), which does the same job without the slow slide into a new space. Taken out once the menus exist, and again whenever the
         // menu bar is opened, in case SwiftUI has rebuilt them since.
         DispatchQueue.main.async { Self.removeSystemExtras() }
+        // On macOS 15, `defaultWindowPlacement` fills the screen at first launch. macOS 14 has no such SwiftUI API,
+        // so the first editor window is sized here instead; later launches reopen at the frame the app saved.
+        NotificationCenter.default.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: nil) { note in
+            MainActor.assumeIsolated {
+                guard !Self.runsTests, !UserDefaults.standard.bool(forKey: Self.firstWindowFrameKey),
+                      let window = note.object as? NSWindow,
+                      window.identifier?.rawValue.hasPrefix("editor") == true,
+                      let screen = window.screen ?? NSScreen.main else { return }
+                UserDefaults.standard.set(true, forKey: Self.firstWindowFrameKey)
+                window.setFrame(screen.visibleFrame, display: true)
+            }
+        }
         // View › Canvas Only's key is a plain F, and the menu takes a plain letter even while something is being
         // typed. So an F meant for a text field (the palette's search, a layer's name, a number) goes straight to it,
         // before the menu sees it.

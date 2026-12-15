@@ -119,7 +119,12 @@ struct ProjectTabStrip: View {
             ForEach(layout.visible) { slot in tabView(for: slot, contentWidth: contentWidth) }
             if dragging {
                 NewTabDropSlot(workspace: workspace, targeted: $newTargeted)
-                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { dropSlotWidth = $0 }
+                    .background {
+                        GeometryReader { inner in
+                            Color.clear.preference(key: CGFloatPreferenceKey.self, value: inner.size.width)
+                        }
+                    }
+                    .onPreferenceChange(CGFloatPreferenceKey.self) { dropSlotWidth = $0 }
                     .offset(x: layout.contentWidth + projectTabSpacing, y: 3)
             }
         }

@@ -61,10 +61,21 @@ struct CompositorSettingsView: View {
         .frame(width: 560, height: 580)
         .panelSurface()
         .panelTitle("Settings")
-        .toolbar(removing: .title)
-        // The toolbar's glass blurred the header drawn under it.
-        .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+        .settingsToolbar()
         .background(SettingsWindowMarker())
+    }
+}
+
+extension View {
+    @ViewBuilder
+    fileprivate func settingsToolbar() -> some View {
+        if #available(macOS 15.0, *) {
+            self.toolbar(removing: .title)
+                // The toolbar's glass blurred the header drawn under it.
+                .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+        } else {
+            self
+        }
     }
 }
 
