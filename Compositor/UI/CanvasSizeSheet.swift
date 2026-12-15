@@ -10,6 +10,7 @@ struct CanvasSizeSheet: View {
     @State private var extensionChoice = "Transparent"
     @State private var customColor = PaletteColor.white
     private let anchorNames = ["Top left", "Top center", "Top right", "Middle left", "Center", "Middle right", "Bottom left", "Bottom center", "Bottom right"]
+    private func anchorName(_ index: Int) -> String { String(localized: String.LocalizationValue(anchorNames[index])) }
 
     init(document: CanvasDocument, session: EditorSession, finish: @escaping (CanvasSizeOptions?) -> Void) {
         self.foreground = session.foregroundColor
@@ -72,8 +73,8 @@ struct CanvasSizeSheet: View {
     @ViewBuilder private var sheet: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Canvas Size").font(.title2.bold()).modifier(PanelTitleColor())
-            Text("Current: \(draft.originalWidth) × \(draft.originalHeight) pixels")
-            Text("\(bytes(draft.originalWidth, draft.originalHeight)) uncompressed RGBA canvas")
+            Text(verbatim: String(format: String(localized: "Current: %lld × %lld pixels"), draft.originalWidth, draft.originalHeight))
+            Text(verbatim: String(format: String(localized: "%@ uncompressed RGBA canvas"), bytes(draft.originalWidth, draft.originalHeight)))
                 .font(.callout).foregroundStyle(.secondary)
             Divider()
             Picker("Units", selection: $draft.unit) {
@@ -97,10 +98,10 @@ struct CanvasSizeSheet: View {
                     if locked { draft.set(draft.displayed(widthAxis: true), widthAxis: true) }
                 }
             if draft.valid {
-                Text("New: \(Int(draft.width.rounded())) × \(Int(draft.height.rounded())) pixels · \(bytes(Int(draft.width.rounded()), Int(draft.height.rounded()))) uncompressed")
+                Text(verbatim: String(format: String(localized: "New: %lld × %lld pixels · %@ uncompressed"), Int(draft.width.rounded()), Int(draft.height.rounded()), bytes(Int(draft.width.rounded()), Int(draft.height.rounded()))))
                     .font(.callout).foregroundStyle(.secondary)
             } else {
-                Text("Final dimensions must be 1–\(DocumentLimits.maxSide.formatted()) pixels per side.")
+                Text(verbatim: String(format: String(localized: "Final dimensions must be 1–%@ pixels per side."), DocumentLimits.maxSide.formatted()))
                     .font(.callout).foregroundStyle(.orange)
             }
             HStack(alignment: .top, spacing: 24) {
@@ -116,7 +117,7 @@ struct CanvasSizeSheet: View {
                                             .frame(width: 25, height: 25)
                                     }
                                     .tint(index == anchor ? .accentColor : .secondary)
-                                    .help(anchorNames[index]).accessibilityLabel(anchorNames[index])
+                                    .help(anchorName(index)).accessibilityLabel(anchorName(index))
                                     .accessibilityValue(index == anchor ? "Selected" : "")
                                 }
                             }
@@ -124,7 +125,7 @@ struct CanvasSizeSheet: View {
                     }
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(anchorNames[anchor]).font(.callout.bold())
+                    Text(verbatim: anchorName(anchor)).font(.callout.bold())
                     Text("Keeps this point fixed. Artwork is not scaled; cropped content remains outside the canvas.")
                         .font(.callout).foregroundStyle(.secondary)
                 }.padding(.top, 28)

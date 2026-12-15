@@ -427,7 +427,7 @@ struct FilterSheet: View {
         ForEach(Array(rim.lights.enumerated()), id: \.element.id) { index, light in
             Divider()
             HStack(spacing: 8) {
-                Text("Light \(index + 1)").font(.headline)
+                Text(verbatim: String(format: String(localized: "Light %lld"), index + 1)).font(.headline)
                 Spacer()
                 let color = light.color
                 Button { session.openRimLightColorPicker(index: index) } label: {

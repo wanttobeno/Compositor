@@ -62,7 +62,7 @@ struct LevelsSheet: View {
                 }
             }
             if let mode = edit?.sampleMode {
-                Text("Click the original layer to set \(mode.title.lowercased()). Click the eyedropper again to stop.")
+                Text(verbatim: String(format: String(localized: "Click the original layer to set %@. Click the eyedropper again to stop."), mode.title.lowercased()))
                     .font(.caption).foregroundStyle(.secondary)
             }
             VStack(alignment: .leading, spacing: 6) {

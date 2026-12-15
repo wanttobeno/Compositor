@@ -259,7 +259,7 @@ struct SelectionAmountSheet: View {
                                 change: { input = String(min(maximum, max(1, Int($0.rounded())))) })
                     .unitSuffix("px")
             }
-            Text("Enter a whole number from 1 to \(maximum) px.")
+            Text(verbatim: String(format: String(localized: "Enter a whole number from 1 to %lld px."), maximum))
                 .font(.callout).foregroundStyle(.secondary)
                 .opacity(amount == nil ? 1 : 0)
             Divider()

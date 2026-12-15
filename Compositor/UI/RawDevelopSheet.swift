@@ -19,7 +19,7 @@ struct RawDevelopSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Develop “\(url.lastPathComponent)”")
+            Text(verbatim: String(format: String(localized: "Develop “%@”"), url.lastPathComponent))
                 .font(.title2.bold())
                 .modifier(PanelTitleColor())
                 .lineLimit(1)

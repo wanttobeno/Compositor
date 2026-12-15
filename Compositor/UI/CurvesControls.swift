@@ -95,7 +95,7 @@ struct CurvesControls: View {
             Text("Click to add a point. Drag to adjust.").font(.caption).foregroundStyle(.secondary)
             HStack {
                 if let selected, points.indices.contains(selected) {
-                    Text("Input \(Int(points[selected].x)) · Output \(Int(points[selected].y))").monospacedDigit()
+                    Text(verbatim: String(format: String(localized: "Input %lld · Output %lld"), Int(points[selected].x), Int(points[selected].y))).monospacedDigit()
                 }
                 Spacer()
                 Button("Remove point") {

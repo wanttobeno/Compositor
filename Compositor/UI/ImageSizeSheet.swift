@@ -118,9 +118,9 @@ struct ImageSizeSheet: View {
     @ViewBuilder private var sheet: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text("Image Size").font(.title2.bold()).modifier(PanelTitleColor())
-            Text("Current: \(document.width) × \(document.height) pixels").foregroundStyle(.secondary)
+            Text(verbatim: String(format: String(localized: "Current: %lld × %lld pixels"), document.width, document.height)).foregroundStyle(.secondary)
             Picker("Units", selection: $unit) {
-                ForEach(units.filter { resample || ($0 != "Pixels" && $0 != "Percent") }, id: \.self) { Text($0) }
+                ForEach(units.filter { resample || ($0 != "Pixels" && $0 != "Percent") }, id: \.self) { Text(verbatim: String(localized: String.LocalizationValue($0))) }
             }
             HStack {
                 Text("Width").frame(width: 75, alignment: .leading)
@@ -171,7 +171,9 @@ struct ImageSizeSheet: View {
                 Text("Only print dimensions and resolution change. Pixels stay unchanged.")
                     .font(.callout).foregroundStyle(.secondary)
             }
-            Text(valid ? "Result: \(Int(width.rounded())) × \(Int(height.rounded())) pixels" : "Use 1–\(DocumentLimits.maxSide.formatted()) pixels per side, up to \(DocumentLimits.maxSurfaceMegapixels) megapixels, and 1–9,600 pixels/inch.")
+            Text(verbatim: valid
+                ? String(format: String(localized: "Result: %lld × %lld pixels"), Int(width.rounded()), Int(height.rounded()))
+                : String(format: String(localized: "Use 1–%@ pixels per side, up to %lld megapixels, and 1–9,600 pixels/inch."), DocumentLimits.maxSide.formatted(), Int(DocumentLimits.maxSurfaceMegapixels)))
                 .foregroundStyle(valid ? Color.secondary : Color.orange).font(.callout)
             HStack {
                 Button("Cancel") { finish(nil) }.configuredNativeShortcut(.escape)
