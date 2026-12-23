@@ -84,7 +84,8 @@ struct PerformanceBehaviorTests {
         try await store.save(try #require(session.projectSnapshot()), to: other)
         let loaded = try await store.load(from: other)
         for (index, id) in ids.enumerated() {
-            #expect(try red(try #require(loaded.images[id]).image) == red(try #require(session.document?.layers[index].asset).image))
+            let layer = try #require(session.document?.layers[index])
+            #expect(try red(try #require(loaded.images[id]).image) == red(try #require(layer.asset).image))
         }
     }
 

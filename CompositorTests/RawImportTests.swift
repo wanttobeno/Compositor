@@ -38,7 +38,8 @@ struct RawImportTests {
         brighter.exposure = 1
         await queue.prepare(file, settings: shot)
         let changed = try await queue.layer(file, settings: brighter)
-        #expect(bytes(changed.deep) == bytes(try RawImporter.layer(file, settings: brighter).deep))
+        let direct = try RawImporter.layer(file, settings: brighter)
+        #expect(bytes(changed.deep) == bytes(direct.deep))
         #expect(bytes(changed.deep) != bytes(plain.deep))
     }
 

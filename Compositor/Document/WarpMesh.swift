@@ -283,7 +283,7 @@ extension EditorSession {
             } else if mask?.placement == nil {
                 mask?.placement = layer.transform
             }
-            beginEdit("Warp Layer")
+            beginEdit(String(localized: "Warp Layer"))
             document?.layers[index].asset = asset
             document?.layers[index].transform = warped.transform
             document?.layers[index].mask = mask

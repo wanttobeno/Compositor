@@ -196,7 +196,7 @@ extension EditorSession {
             }.value
             cropRect = nil
             cropCorners = nil
-            applyDocumentSize(result, actionName: "Perspective Crop")
+            applyDocumentSize(result, actionName: String(localized: "Perspective Crop"))
         } catch { cropError = error.localizedDescription }
     }
 }

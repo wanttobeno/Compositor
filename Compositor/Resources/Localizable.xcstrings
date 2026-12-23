@@ -15818,6 +15818,2006 @@
           }
         }
       }
+    },
+    "1 frame · Still canvas" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 帧 · 静态画布"
+          }
+        }
+      }
+    },
+    "Align " : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "对齐 "
+          }
+        }
+      }
+    },
+    "Allow MCP control?" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许 MCP 控制？"
+          }
+        }
+      }
+    },
+    "Animated GIF: select it to show its frames under the canvas" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "动画 GIF：选中它可在画布下方显示其帧"
+          }
+        }
+      }
+    },
+    "Background color" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背景色"
+          }
+        }
+      }
+    },
+    "Blend mode" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "混合模式"
+          }
+        }
+      }
+    },
+    "Canvas text" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画布文本"
+          }
+        }
+      }
+    },
+    "Choose a CMYK ICC profile, such as the one your printer gave you" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择 CMYK ICC 配置文件，例如打印机提供的配置文件"
+          }
+        }
+      }
+    },
+    "Choose a folder for the layers’ PNGs." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择用于存放图层 PNG 的文件夹。"
+          }
+        }
+      }
+    },
+    "Choose a JPEG, PNG, GIF, HEIC, HEIF, TIFF, WebP, PDF, or Photoshop (PSD) file." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择 JPEG、PNG、GIF、HEIC、HEIF、TIFF、WebP、PDF 或 Photoshop (PSD) 文件。"
+          }
+        }
+      }
+    },
+    "Choose the dark color" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择深色"
+          }
+        }
+      }
+    },
+    "Choose the light color" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择浅色"
+          }
+        }
+      }
+    },
+    "Choose the lines' color" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择线条颜色"
+          }
+        }
+      }
+    },
+    "Choose the screen's color" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择网线颜色"
+          }
+        }
+      }
+    },
+    "Clear Exclusions" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除排除区域"
+          }
+        }
+      }
+    },
+    "Clear search" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除搜索"
+          }
+        }
+      }
+    },
+    "Click the image to add that color to the selection" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按图像以将该颜色添加到选区"
+          }
+        }
+      }
+    },
+    "Click the image to select that color" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按图像以选择该颜色"
+          }
+        }
+      }
+    },
+    "Click the image to take that color out of the selection" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按图像以从选区中移除该颜色"
+          }
+        }
+      }
+    },
+    "Click to select; double-click to edit; Option-drag to copy " : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按以选择；双击以编辑；Option-拖动以复制 "
+          }
+        }
+      }
+    },
+    "CMYK Proof" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CMYK 校样"
+          }
+        }
+      }
+    },
+    "Color Separation" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分色"
+          }
+        }
+      }
+    },
+    "Couldn't add Compositor to ChatGPT's settings." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法将 Compositor 添加到 ChatGPT 设置。"
+          }
+        }
+      }
+    },
+    "Couldn't make the Claude extension." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法创建 Claude 扩展。"
+          }
+        }
+      }
+    },
+    "Couldn't take Compositor out of ChatGPT's settings." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法从 ChatGPT 设置中移除 Compositor。"
+          }
+        }
+      }
+    },
+    "Create clipping mask" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建剪贴蒙版"
+          }
+        }
+      }
+    },
+    "Don’t Allow" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不允许"
+          }
+        }
+      }
+    },
+    "Dot Size" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "网点大小"
+          }
+        }
+      }
+    },
+    "Drag each corner onto the edge of something square · Drag inside to move · Enter apply · Escape cancel" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将各角拖到方形物体的边缘 · 在内部拖动以移动 · Enter 应用 · Escape 取消"
+          }
+        }
+      }
+    },
+    "Drag over anything the fill should avoid copying." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖动标出填充时要避免复制的内容。"
+          }
+        }
+      }
+    },
+    "Drag squares to reshape or circles to bend edges. Option-click a square to pin or release it." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖动方块以调整形状，或拖动圆点以弯曲边缘。Option-点按方块可固定或取消固定。"
+          }
+        }
+      }
+    },
+    "Editable text" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可编辑文本"
+          }
+        }
+      }
+    },
+    "Editable text layer" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可编辑文本图层"
+          }
+        }
+      }
+    },
+    "Exclude Areas…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "排除区域…"
+          }
+        }
+      }
+    },
+    "Expand or collapse folder" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "展开或折叠文件夹"
+          }
+        }
+      }
+    },
+    "Filter & Adjustment Layer" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滤镜与调整图层"
+          }
+        }
+      }
+    },
+    "Filter Only" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅滤镜"
+          }
+        }
+      }
+    },
+    "Filters" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滤镜"
+          }
+        }
+      }
+    },
+    "Foreground color" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前景色"
+          }
+        }
+      }
+    },
+    "HDR layer: keeps light brighter than white, shown as white" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HDR 图层：保留比白色更亮的光，显示为白色"
+          }
+        }
+      }
+    },
+    "Hide the gamut warning" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏色域警告"
+          }
+        }
+      }
+    },
+    "Horizontal ruler" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水平标尺"
+          }
+        }
+      }
+    },
+    "Hue Range" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "色相范围"
+          }
+        }
+      }
+    },
+    "Hue Shift" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "色相偏移"
+          }
+        }
+      }
+    },
+    "Luminance Range" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "亮度范围"
+          }
+        }
+      }
+    },
+    "Luminance Shift" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "亮度偏移"
+          }
+        }
+      }
+    },
+    "Link layer and mask so they move together" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "链接图层与蒙版，使其一起移动"
+          }
+        }
+      }
+    },
+    "Local MCP clients can view and edit open projects, import media, and save or export your work. You can change this in Settings → General." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本地 MCP 客户端可以查看和编辑打开的项目、导入媒体以及保存或导出作品。可在“设置 → 通用”中更改。"
+          }
+        }
+      }
+    },
+    "Missing source" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缺少源"
+          }
+        }
+      }
+    },
+    "Movie unavailable. Right-click the timeline to relink and play." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "影片不可用。右键点按时间线以重新链接并播放。"
+          }
+        }
+      }
+    },
+    "Movie unavailable. Right-click the timeline to relink and scrub." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "影片不可用。右键点按时间线以重新链接并浏览帧。"
+          }
+        }
+      }
+    },
+    "Open one project at a time" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一次只打开一个项目"
+          }
+        }
+      }
+    },
+    "Perspective Crop" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "透视裁剪"
+          }
+        }
+      }
+    },
+    "Perspective Crop can’t resample an animated GIF layer. Crop it with the frame instead." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“透视裁剪”无法重新采样动画 GIF 图层。请连同其帧一起裁剪。"
+          }
+        }
+      }
+    },
+    "Pixelate" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "像素化"
+          }
+        }
+      }
+    },
+    "Release clipping mask" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "释放剪贴蒙版"
+          }
+        }
+      }
+    },
+    "Reset Warp" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重置变形"
+          }
+        }
+      }
+    },
+    "Retro Print" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复古印刷"
+          }
+        }
+      }
+    },
+    "Same for all" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部相同"
+          }
+        }
+      }
+    },
+    "Saturation Range" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "饱和度范围"
+          }
+        }
+      }
+    },
+    "Saturation Shift" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "饱和度偏移"
+          }
+        }
+      }
+    },
+    "Search Fonts" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索字体"
+          }
+        }
+      }
+    },
+    "Search Layers" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索图层"
+          }
+        }
+      }
+    },
+    "Select image pixels" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择图像像素"
+          }
+        }
+      }
+    },
+    "Select layer; Cmd-click to select its pixels (Cmd-Shift adds, Cmd-Option subtracts)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择图层；Cmd-点按可选择其像素（Cmd-Shift 添加，Cmd-Option 减去）"
+          }
+        }
+      }
+    },
+    "Select layer mask; Option-click to view it alone; Shift-click to enable/disable; Cmd-click to select its black areas (Cmd-Shift adds, Cmd-Option subtracts)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择图层蒙版；Option-点按可单独查看；Shift-点按可启用/停用；Cmd-点按可选择其黑色区域（Cmd-Shift 添加，Cmd-Option 减去）"
+          }
+        }
+      }
+    },
+    "Show mask alone" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单独显示蒙版"
+          }
+        }
+      }
+    },
+    "Show the document's own colors again" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新显示文档自身的颜色"
+          }
+        }
+      }
+    },
+    "Show the image again (or Option-click the mask thumbnail)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新显示图像（或 Option-点按蒙版缩略图）"
+          }
+        }
+      }
+    },
+    "Show %@ in menus" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在菜单中显示%@"
+          }
+        }
+      }
+    },
+    "Start see-through, or with a white or black Background layer. Click to switch." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可从透明开始，或添加白色或黑色背景图层。点按可切换。"
+          }
+        }
+      }
+    },
+    "Stop proofing" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止校样"
+          }
+        }
+      }
+    },
+    "Stop viewing the mask" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止查看蒙版"
+          }
+        }
+      }
+    },
+    "Text · Double-click to edit" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文本 · 双击以编辑"
+          }
+        }
+      }
+    },
+    "Undo Last" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撤销上一步"
+          }
+        }
+      }
+    },
+    "Units: pixels, inches, centimeters or millimeters. Click to switch." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单位：像素、英寸、厘米或毫米。点按可切换。"
+          }
+        }
+      }
+    },
+    "Unlink layer and mask to move or transform them separately" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消链接图层与蒙版，以便分别移动或变换"
+          }
+        }
+      }
+    },
+    "Vertical ruler" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "垂直标尺"
+          }
+        }
+      }
+    },
+    "Warp a single image layer with a mesh" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用网格对单个图像图层进行变形"
+          }
+        }
+      }
+    },
+    "Warp Layer" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "变形图层"
+          }
+        }
+      }
+    },
+    "What’s new\n" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新功能\n"
+          }
+        }
+      }
+    },
+    "Add flecks and fine scratches where the ink has worn away" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在油墨磨损处添加斑点和细划痕"
+          }
+        }
+      }
+    },
+    "Fine colored grain, strongest in the midtones" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "细腻的彩色颗粒，在中间调最明显"
+          }
+        }
+      }
+    },
+    "Offset the printing plates to give dots and edges colored fringes" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "偏移印版，使网点和边缘产生彩色套印偏差"
+          }
+        }
+      }
+    },
+    "Raise the threshold to make only the brightest areas cast a glow" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提高阈值，使仅最亮的区域产生辉光"
+          }
+        }
+      }
+    },
+    "Spacing of the diagonal halftone dots in layer pixels" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "对角半调网点的间距（以图层像素计）"
+          }
+        }
+      }
+    },
+    "Spread light from bright areas beneath the printed texture" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让亮部光线透过印刷纹理扩散开来"
+          }
+        }
+      }
+    },
+    "Strength of the halftone, deep shadows and warm paper highlights" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半调强度、深暗部与暖色纸张高光"
+          }
+        }
+      }
+    },
+    "Adjustment · Double-click to edit" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整图层 · 双击以编辑"
+          }
+        }
+      }
+    },
+    "Adds film grain, strongest in the middle tones." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加胶片颗粒，在中间调最明显。"
+          }
+        }
+      }
+    },
+    "Adds green or magenta to the darkest tones." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向最暗部添加绿色或洋红色。"
+          }
+        }
+      }
+    },
+    "Adds or softens contrast along broader shapes." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增强或减弱较大形状上的对比度。"
+          }
+        }
+      }
+    },
+    "Adds or softens small detail." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增强或减弱细小细节。"
+          }
+        }
+      }
+    },
+    "Adjusts the bright parts of the picture. Hold Option to see clipped highlights." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整图像的亮部。按住 Option 可查看高光溢出。"
+          }
+        }
+      }
+    },
+    "Adjusts the dark parts of the picture. Hold Option to see clipped shadows." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整图像的暗部。按住 Option 可查看暗部溢出。"
+          }
+        }
+      }
+    },
+    "Brightens or darkens the corners to counter lens falloff." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提亮或压暗四角，以补偿镜头暗角。"
+          }
+        }
+      }
+    },
+    "Brightens or darkens the whole picture, in stops of light. Hold Option to see clipped highlights." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以档为单位整体提亮或压暗图像。按住 Option 可查看高光溢出。"
+          }
+        }
+      }
+    },
+    "Brightness added by this wheel." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此色轮增加的亮度。"
+          }
+        }
+      }
+    },
+    "Chooses how bright an area must be to glow. Has no effect until Glow is raised." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设定区域发光的亮度阈值。提高“辉光”前不起作用。"
+          }
+        }
+      }
+    },
+    "Clears haze when raised, and adds haze when lowered." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提高时消除薄雾，降低时增加薄雾。"
+          }
+        }
+      }
+    },
+    "Controls how much the three tonal wheels overlap." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "控制三个色调色轮的重叠程度。"
+          }
+        }
+      }
+    },
+    "Controls how strong the sharpening is." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "控制锐化强度。"
+          }
+        }
+      }
+    },
+    "Darkens or lightens the edges. The center does not change." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "压暗或提亮边缘，中心保持不变。"
+          }
+        }
+      }
+    },
+    "Drag on the picture to move the curve for the tone under the pointer." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在图像上拖动，可移动指针所在色调的曲线。"
+          }
+        }
+      }
+    },
+    "Emphasizes fine texture over broader edges." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更突出细密纹理，而非大块边缘。"
+          }
+        }
+      }
+    },
+    "How far from each edge the sharpening reaches, in pixels." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锐化从每条边缘延伸的距离（以像素计）。"
+          }
+        }
+      }
+    },
+    "How far in brightness the adjustment reaches." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整在亮度上的影响范围。"
+          }
+        }
+      }
+    },
+    "How far in hue the adjustment reaches." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整在色相上的影响范围。"
+          }
+        }
+      }
+    },
+    "How far in saturation the adjustment reaches." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整在饱和度上的影响范围。"
+          }
+        }
+      }
+    },
+    "How much of the profile distortion correction is applied." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用配置文件畸变校正的程度。"
+          }
+        }
+      }
+    },
+    "How much of the profile vignetting correction is applied." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用配置文件暗角校正的程度。"
+          }
+        }
+      }
+    },
+    "How much the curve also changes color strength. Zero matches Photoshop; lower keeps it to brightness, higher adds more color." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "曲线同时改变色彩强度的程度。0 与 Photoshop 一致；较低值仅影响亮度，较高值会增强色彩。"
+          }
+        }
+      }
+    },
+    "Hue range where green defringe runs." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "绿色去边作用色相范围。"
+          }
+        }
+      }
+    },
+    "Hue range where purple defringe runs." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紫色去边作用色相范围。"
+          }
+        }
+      }
+    },
+    "Keeps local contrast after luminance smoothing." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在亮度平滑后保留局部对比度。"
+          }
+        }
+      }
+    },
+    "Lifts or lowers the brightest tones." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提亮或压暗最亮色调。"
+          }
+        }
+      }
+    },
+    "Lifts or lowers the dark tones." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提亮或压暗暗色调。"
+          }
+        }
+      }
+    },
+    "Lifts or lowers the darkest tones." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提亮或压暗最暗色调。"
+          }
+        }
+      }
+    },
+    "Lifts or lowers the light tones." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提亮或压暗亮色调。"
+          }
+        }
+      }
+    },
+    "Limits sharpening to stronger edges. Hold Option to see the mask." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将锐化限制在较强的边缘。按住 Option 可查看蒙版。"
+          }
+        }
+      }
+    },
+    "Makes light and dark tones more or less different, mostly around the middle." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主要在中调附近增减明暗色调的差异。"
+          }
+        }
+      }
+    },
+    "Makes the color smoothing softer or tighter." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使颜色平滑更柔和或更紧凑。"
+          }
+        }
+      }
+    },
+    "Makes the grain coarser or finer." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使颗粒更粗或更细。"
+          }
+        }
+      }
+    },
+    "Makes the grain smoother or more uneven." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使颗粒更平滑或更不均匀。"
+          }
+        }
+      }
+    },
+    "Makes the picked color lighter or darker." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使所选颜色变亮或变暗。"
+          }
+        }
+      }
+    },
+    "Makes the picked color stronger or quieter." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使所选颜色更浓或更淡。"
+          }
+        }
+      }
+    },
+    "Makes the selected color family lighter or darker." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使所选色系变亮或变暗。"
+          }
+        }
+      }
+    },
+    "Makes the selected color family stronger or quieter." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使所选色系更浓或更淡。"
+          }
+        }
+      }
+    },
+    "Makes the vignette rounder or more square." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使暗角更圆润或更偏方形。"
+          }
+        }
+      }
+    },
+    "Moves the picture left or right." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左右移动图像。"
+          }
+        }
+      }
+    },
+    "Moves the picture up or down." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上下移动图像。"
+          }
+        }
+      }
+    },
+    "Moves the vignette correction inward or outward." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向内或向外移动暗角校正。"
+          }
+        }
+      }
+    },
+    "Preserves colored edges while color noise is reduced." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "减少彩色噪点的同时保留彩色边缘。"
+          }
+        }
+      }
+    },
+    "Preserves fine texture while luminance noise is reduced." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "减少亮度噪点的同时保留细密纹理。"
+          }
+        }
+      }
+    },
+    "Protects bright pixels while a dark vignette is applied. Used by Highlight Priority." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用暗色暗角时保护亮部像素。用于“高光优先”。"
+          }
+        }
+      }
+    },
+    "Rotates the picture around its center." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "围绕中心旋转图像。"
+          }
+        }
+      }
+    },
+    "Sets how far the glow reaches. Has no effect until Glow is raised." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设定辉光的扩散范围。提高“辉光”前不起作用。"
+          }
+        }
+      }
+    },
+    "Sets the brightest point. Hold Option to see clipped highlights." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设定最亮点。按住 Option 可查看高光溢出。"
+          }
+        }
+      }
+    },
+    "Sets the darkest point. Hold Option to see clipped shadows." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设定最暗点。按住 Option 可查看暗部溢出。"
+          }
+        }
+      }
+    },
+    "Sets where the vignette begins, from the center outward." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设定暗角从中心向外开始的位置。"
+          }
+        }
+      }
+    },
+    "Shifts how blue is interpreted." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整蓝色的解释方式。"
+          }
+        }
+      }
+    },
+    "Shifts how green is interpreted." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整绿色的解释方式。"
+          }
+        }
+      }
+    },
+    "Shifts how red is interpreted." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整红色的解释方式。"
+          }
+        }
+      }
+    },
+    "Shifts the glow from cool to warm. Halation stays red. Has no effect until Glow is raised." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将辉光从冷色调转向暖色调。“光晕”保持红色。提高“辉光”前不起作用。"
+          }
+        }
+      }
+    },
+    "Shifts the picked color around the color wheel." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在色轮上移动所选颜色。"
+          }
+        }
+      }
+    },
+    "Shifts the picture from blue to yellow." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将图像在蓝色与黄色之间偏移。"
+          }
+        }
+      }
+    },
+    "Shifts the picture from green to mauve." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将图像在绿色与紫红色之间偏移。"
+          }
+        }
+      }
+    },
+    "Shifts the selected color family around the wheel." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在色轮上移动所选色系。"
+          }
+        }
+      }
+    },
+    "Shifts the wheels toward shadows or highlights." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将色轮偏向暗部或高光。"
+          }
+        }
+      }
+    },
+    "Smooths colored speckles." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平滑彩色斑点。"
+          }
+        }
+      }
+    },
+    "Smooths grain and noise in brightness." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平滑亮度上的颗粒与噪点。"
+          }
+        }
+      }
+    },
+    "Softens the edge of the vignette." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "柔化暗角边缘。"
+          }
+        }
+      }
+    },
+    "Spreads a glow from the bright areas." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从亮部扩散出辉光。"
+          }
+        }
+      }
+    },
+    "Straightens barrel or pincushion bending." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "校正桶形或枕形畸变。"
+          }
+        }
+      }
+    },
+    "Straightens horizontal lines toward the center." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将水平线向中心校正。"
+          }
+        }
+      }
+    },
+    "Straightens vertical lines toward the center." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将垂直线向中心校正。"
+          }
+        }
+      }
+    },
+    "Strengthens or weakens every color by the same amount." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以相同幅度增强或减弱所有颜色。"
+          }
+        }
+      }
+    },
+    "Strengthens or weakens the blue primary." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增强或减弱蓝色原色。"
+          }
+        }
+      }
+    },
+    "Strengthens or weakens the green primary." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增强或减弱绿色原色。"
+          }
+        }
+      }
+    },
+    "Strengthens or weakens the red primary." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增强或减弱红色原色。"
+          }
+        }
+      }
+    },
+    "Strengthens quiet colors more than colors that are already strong, and protects skin tones." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "对较淡的颜色增强更多，并保护肤色。"
+          }
+        }
+      }
+    },
+    "Weakens green fringes inside the green hue range." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "减弱绿色色相范围内的绿色边缘。"
+          }
+        }
+      }
+    },
+    "Weakens purple fringes inside the purple hue range." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "减弱紫色色相范围内的紫色边缘。"
+          }
+        }
+      }
+    },
+    "Zooms the transformed picture within the frame." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在画面内缩放变换后的图像。"
+          }
+        }
+      }
+    },
+    "An image could not be saved. The previous project has not been replaced." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "某张图像无法保存。先前的项目未被替换。"
+          }
+        }
+      }
+    },
+    "An image inside the project is missing or damaged. The current document has not been replaced." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目中的某张图像缺失或损坏。当前文档未被替换。"
+          }
+        }
+      }
+    },
+    "Canvas Extension" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扩展画布"
+          }
+        }
+      }
+    },
+    "Channel Pack" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通道包"
+          }
+        }
+      }
+    },
+    "Couldn’t change canvas size" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法更改画布大小"
+          }
+        }
+      }
+    },
+    "Couldn’t export" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法导出"
+          }
+        }
+      }
+    },
+    "Couldn’t export PNG" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法导出 PNG"
+          }
+        }
+      }
+    },
+    "Couldn’t export layers" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法导出图层"
+          }
+        }
+      }
+    },
+    "Couldn’t open the project" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开项目"
+          }
+        }
+      }
+    },
+    "Couldn’t resize the image" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法调整图像大小"
+          }
+        }
+      }
+    },
+    "Couldn’t save the project" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法保存项目"
+          }
+        }
+      }
+    },
+    "Couldn’t trim image" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法裁切图像"
+          }
+        }
+      }
+    },
+    "No content remained after trimming." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裁切后没有剩余内容。"
+          }
+        }
+      }
+    },
+    "No foreground subject was detected in this layer. Try an image with a more distinct subject." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未在此图层中检测到前景主体。请尝试主体更清晰的图像。"
+          }
+        }
+      }
+    },
+    "Not enough unselected, opaque image pixels to synthesize a fill. Use a smaller selection with some surrounding image." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未选中的不透明图像像素不足，无法合成填充。请使用周围仍有图像的较小选区。"
+          }
+        }
+      }
+    },
+    "Nothing is selected, so there’s nowhere to paint. Choose Select › Deselect (⌘D) to paint anywhere." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前没有选区，无法绘制。请选择“选择 › 取消选择 (⌘D)”以便任意绘制。"
+          }
+        }
+      }
+    },
+    "Object Selection requires macOS 14 or later." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“对象选择”需要 macOS 14 或更高版本。"
+          }
+        }
+      }
+    },
+    "Option-click where Clone Stamp should copy from first." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先 Option-点按以设定仿制图章的取样位置。"
+          }
+        }
+      }
+    },
+    "Several layers are selected. Select just one to paint on it." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已选中多个图层。请仅选择一个图层进行绘制。"
+          }
+        }
+      }
+    },
+    "Smudge and Liquify work on a layer's pixels, not its mask." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“涂抹”和“液化”作用于图层像素，而非蒙版。"
+          }
+        }
+      }
+    },
+    "Some dropped items couldn’t be read. Drag JPEG, PNG, GIF, HEIC, HEIF, TIFF, WebP, PDF, or Photoshop (PSD) files from Finder." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分拖入的项目无法读取。请从 Finder 拖入 JPEG、PNG、GIF、HEIC、HEIF、TIFF、WebP、PDF 或 Photoshop (PSD) 文件。"
+          }
+        }
+      }
+    },
+    "That profile isn’t a CMYK output profile." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该配置文件不是 CMYK 输出配置文件。"
+          }
+        }
+      }
+    },
+    "That selection is too detailed to outline. Try a different Tolerance, or turn on Contiguous." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该选区细节过多，无法生成轮廓。请调整“容差”，或启用“连续”。"
+          }
+        }
+      }
+    },
+    "The canvas could not be rendered. Try a smaller canvas." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法渲染画布。请尝试更小的画布。"
+          }
+        }
+      }
+    },
+    "The copied GIFs exceed this project’s animation memory limit." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制的 GIF 超出了此项目的动画内存上限。"
+          }
+        }
+      }
+    },
+    "The image could not be encoded." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法编码图像。"
+          }
+        }
+      }
+    },
+    "The image could not be read. It may be damaged or unavailable." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取图像。图像可能已损坏或不可用。"
+          }
+        }
+      }
+    },
+    "The layer mask is turned off. Shift-click its thumbnail to turn it on, then paint." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图层蒙版已停用。Shift-点按其缩略图以启用，然后再绘制。"
+          }
+        }
+      }
+    },
+    "The object mask could not be rendered." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法渲染对象蒙版。"
+          }
+        }
+      }
+    },
+    "The raw option requires a RAW image." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“RAW”选项需要 RAW 图像。"
+          }
+        }
+      }
+    },
+    "The selected animation timeline is missing or invalid." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所选动画时间线缺失或无效。"
+          }
+        }
+      }
+    },
+    "The trimmed image dimensions are invalid." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裁切后的图像尺寸无效。"
+          }
+        }
+      }
+    },
+    "There isn’t enough memory to make that selection." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内存不足，无法创建该选区。"
+          }
+        }
+      }
+    },
+    "This is not a valid Compositor project, or its metadata is damaged." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这不是有效的 Compositor 项目，或其元数据已损坏。"
+          }
+        }
+      }
+    },
+    "This PDF is password-protected. Save an unlocked copy, then import that." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此 PDF 受密码保护。请另存为未加密副本后再导入。"
+          }
+        }
+      }
+    },
+    "WebP images can be up to 16,383 pixels on a side. Export a smaller size." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WebP 图像单边最长 16,383 像素。请导出更小的尺寸。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

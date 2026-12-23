@@ -70,14 +70,14 @@ final class MCPConnect {
         do {
             try Self.addCompositor(in: Self.chatGPTFolder)
             chatGPTConnectedAt = Date()
-        } catch { problem = "Couldn't add Compositor to ChatGPT's settings." }
+        } catch { problem = String(localized: "Couldn't add Compositor to ChatGPT's settings.") }
         refresh()
     }
 
     func disconnectChatGPT() {
         problem = nil
         chatGPTConnectedAt = nil
-        do { try Self.removeCompositor(in: Self.chatGPTFolder) } catch { problem = "Couldn't take Compositor out of ChatGPT's settings." }
+        do { try Self.removeCompositor(in: Self.chatGPTFolder) } catch { problem = String(localized: "Couldn't take Compositor out of ChatGPT's settings.") }
         refresh()
     }
 
@@ -142,7 +142,7 @@ final class MCPConnect {
             claudeWaiting = true
             watchForClaude()
         } catch {
-            problem = "Couldn't make the Claude extension."
+            problem = String(localized: "Couldn't make the Claude extension.")
         }
     }
 
