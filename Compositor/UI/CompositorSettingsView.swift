@@ -238,7 +238,7 @@ private struct FilterVisibilityRow: View {
         .buttonStyle(.plain)
         .onHover { hovering = $0 }
         .accessibilityRepresentation {
-            Toggle("Show \(name) in menus", isOn: $isVisible)
+            Toggle(String(localized: "Show \(name) in menus"), isOn: $isVisible)
         }
     }
 }

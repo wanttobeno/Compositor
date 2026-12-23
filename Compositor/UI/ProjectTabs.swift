@@ -398,8 +398,8 @@ private struct ProjectTabButton: View {
                         .frame(width: 16, height: 28)
                         .padding(.trailing, 5)
                         .contentShape(Rectangle())
-                }.buttonStyle(.plain).help("Close \(tab.localizedDefaultName)").disabled(!workspace.canSwitch)
-                    .accessibilityLabel("Close \(tab.localizedDefaultName)")
+                }.buttonStyle(.plain).help(String(localized: "Close \(tab.localizedDefaultName)")).disabled(!workspace.canSwitch)
+                    .accessibilityLabel(String(localized: "Close \(tab.localizedDefaultName)"))
             }
         }
         .frame(height: 28)

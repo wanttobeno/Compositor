@@ -354,7 +354,7 @@ struct CameraRawMixerControls: View {
                         .overlay { Circle().stroke(edit?.cameraRawMixerSwatch == index ? Color.white : Color.clear, lineWidth: 2) }
                 }
                 .buttonStyle(.plain)
-                .help("Edit \(CameraRawMixerSettings.names[index]).")
+                .help(String(localized: "Edit \(String(localized: String.LocalizationValue(CameraRawMixerSettings.names[index])))."))
             }
         }
     }

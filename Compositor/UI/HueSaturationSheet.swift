@@ -89,7 +89,7 @@ struct HueSaturationSheet: View {
                     .background(session.hueSampleMode == mode ? Color.accentColor.opacity(0.25) : .clear,
                                 in: RoundedRectangle(cornerRadius: 4))
                     .help(mode.help)
-                    .accessibilityLabel("\(mode.rawValue) color")
+                    .accessibilityLabel(String(localized: "\(mode.title) color"))
                 }
                 Divider().frame(height: 16)
             }
@@ -130,7 +130,7 @@ struct HueSaturationSheet: View {
             Text(verbatim: titleText).frame(width: 76, alignment: .leading)
                 .onTapGesture(count: 2) { value.wrappedValue = reset }
                 .scrubbable(sensitivity: 1, value: value, range: range)
-            CameraRawSlider(value: value.wrappedValue, range: range, track: track, help: "\(titleText). Double-click to reset.",
+            CameraRawSlider(value: value.wrappedValue, range: range, track: track, help: String(localized: "\(titleText). Double-click to reset."),
                             onChange: { value.wrappedValue = $0.rounded() }, onReset: { value.wrappedValue = reset })
             TextField(titleText, value: value, format: .number.precision(.fractionLength(0)))
                 .frame(width: 48).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing)

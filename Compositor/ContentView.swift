@@ -399,11 +399,11 @@ private struct EditorStatusBar: View {
             if let document = session.document {
                 Text(session.viewport.zoom, format: .percent.precision(.fractionLength(0...1)))
                     .frame(width: 62, alignment: .leading).accessibilityIdentifier("zoomStatus")
-                Text("\(document.width) × \(document.height) px").accessibilityIdentifier("canvasDimensions")
+                Text(verbatim: String(localized: "\(document.width) × \(document.height) px")).accessibilityIdentifier("canvasDimensions")
                 if let draft = session.shapeDraft, let size = session.dragOutSize {
-                    Text("\(draft.kind == .line ? "Line" : "Shape") \(size.text)").accessibilityIdentifier("shapeDimensions")
+                    Text(verbatim: draft.kind == .line ? String(localized: "Line \(size.text)") : String(localized: "Shape \(size.text)")).accessibilityIdentifier("shapeDimensions")
                 } else if let size = session.selectionSize {
-                    Text("Selection \(size.width) × \(size.height) px" + (session.selectionFeather.map { " · Feather \($0) px" } ?? ""))
+                    Text(verbatim: String(localized: "Selection \(size.width) × \(size.height) px") + (session.selectionFeather.map { String(localized: " · Feather \($0) px") } ?? ""))
                         .accessibilityIdentifier("selectionDimensions")
                 }
                 Text("sRGB · Transparent")

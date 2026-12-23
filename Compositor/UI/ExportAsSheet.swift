@@ -120,10 +120,10 @@ struct ExportAsSheet: View {
                     .help("Show the whole image (⌘0)")
                 Button { zoomBy(1) } label: { Image(systemName: "plus.magnifyingglass") }
                     .disabled(JPEGPreview.step(from: shownZoom, in: 1) == nil)
-                    .help("Zoom in (⌘+), now \(percent). At 100% each pixel of the export is one pixel of the screen")
+                    .help(String(localized: "Zoom in (⌘+), now \(percent). At 100% each pixel of the export is one pixel of the screen"))
                 Button { zoomBy(-1) } label: { Image(systemName: "minus.magnifyingglass") }
                     .disabled(JPEGPreview.step(from: shownZoom, in: -1) == nil)
-                    .help("Zoom out (⌘−), now \(percent)")
+                    .help(String(localized: "Zoom out (⌘−), now \(percent)"))
             }
             .padding(.bottom, -8)
             ZStack {
@@ -256,7 +256,7 @@ struct ExportAsSheet: View {
                 Text(format == .psd ? "Layers, folders and masks kept · sRGB"
                      : format == .channelPack ? "Each channel from a layer, read as grayscale · PNG"
                      : format == .gif ? "Up to 256 colors · sRGB" : format == .exr ? "Brighter than white kept · Transparency kept"
-                     : takesCMYK && cmyk ? "CMYK – \(profile?.name ?? "No profile")"
+                     : takesCMYK && cmyk ? String(localized: "CMYK – \(profile?.name ?? String(localized: "No profile"))")
                      : format == .png || format == .tiff ? "Transparency kept · sRGB" : "sRGB")
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -431,7 +431,7 @@ struct ExportAsSheet: View {
             Text(verbatim: chosen ? format.title : String(localized: "More"))
         }
         .menuStyle(.button).fixedSize()
-        .help("Other formats: WebP for the web, TIFF, PDF and GIF\(others.contains(.exr) ? ", EXR to keep light brighter than white" : ""), Channel Pack for game textures, and PSD to keep the layers for Photoshop")
+        .help(String(localized: "Other formats: WebP for the web, TIFF, PDF and GIF\(others.contains(.exr) ? String(localized: ", EXR to keep light brighter than white") : ""), Channel Pack for game textures, and PSD to keep the layers for Photoshop"))
         if chosen { menu.buttonStyle(.borderedProminent) } else { menu.buttonStyle(.bordered) }
     }
 
@@ -447,7 +447,7 @@ struct ExportAsSheet: View {
             }
         }
         .labelsHidden().frame(width: 260)
-        .help("What fills the \(channel.title.lowercased()) channel: a layer or group read as grayscale, or solid black or white")
+        .help(String(localized: "What fills the \(channel.title) channel: a layer or group read as grayscale, or solid black or white"))
     }
 
     private func sizeField(_ value: Int, set: @escaping (Int) -> Void) -> some View {

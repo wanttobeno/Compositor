@@ -320,8 +320,8 @@ struct CameraRawControls: View {
             Image(systemName: shown ? "eye" : "eye.slash")
         }
         .buttonStyle(.borderless)
-        .help(shown ? "Hide \(name) in the preview" : "Show \(name) in the preview")
-        .accessibilityLabel(shown ? "Hide \(name)" : "Show \(name)")
+        .help(shown ? String(localized: "Hide \(name) in the preview") : String(localized: "Show \(name) in the preview"))
+        .accessibilityLabel(shown ? String(localized: "Hide \(name)") : String(localized: "Show \(name)"))
     }
 
     /// Puts an adjusted section back to its defaults.
@@ -331,7 +331,7 @@ struct CameraRawControls: View {
         }
         .buttonStyle(.borderless)
         .disabled(session.filterEdit?.committing == true)
-        .help("Reset \(group.title) to its defaults")
+        .help(String(localized: "Reset \(group.title) to its defaults"))
         .accessibilityLabel(Text(verbatim: String(localized: "Reset \(group.title)")))
     }
 

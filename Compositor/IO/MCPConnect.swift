@@ -64,7 +64,7 @@ final class MCPConnect {
     func connectChatGPT() {
         problem = nil
         guard FileManager.default.fileExists(atPath: Self.chatGPTFolder.path) else {
-            problem = "Open ChatGPT once first, so it makes its settings, then connect."
+            problem = String(localized: "Open ChatGPT once first, so it makes its settings, then connect.")
             return
         }
         do {

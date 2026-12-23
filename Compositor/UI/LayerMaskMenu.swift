@@ -40,7 +40,7 @@ struct ProofBadge: NSViewRepresentable {
     var gamut = false
     func makeNSView(context: Context) -> CanvasPillView {
         gamut ? CanvasPillView(symbol: "exclamationmark.triangle", closeLabel: "Hide the gamut warning",
-                               closeHelp: "Stop marking colors the profile can't print") { [session] in session.showsGamutWarning = false }
+                               closeHelp: String(localized: "Stop marking colors the profile can't print")) { [session] in session.showsGamutWarning = false }
               : CanvasPillView(symbol: "printer", closeLabel: "Stop proofing",
                                closeHelp: "Show the document's own colors again") { [session] in session.proofsColors = false }
     }

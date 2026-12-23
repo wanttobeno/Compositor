@@ -41,7 +41,7 @@ struct CameraRawGeometryControls: View {
             geometrySlider("Vertical", \.vertical, help: "Straightens vertical lines toward the center.")
             geometrySlider("Horizontal", \.horizontal, help: "Straightens horizontal lines toward the center.")
             geometrySlider("Rotate", \.rotate, range: CameraRawGeometrySettings.rotateRange, help: "Rotates the picture around its center.")
-            geometrySlider("Aspect", \.aspect, help: "Stretches width relative to height.")
+            geometrySlider("Aspect", \.aspect, help: String(localized: "Stretches width relative to height."))
             geometrySlider("Scale", \.scale, help: "Zooms the transformed picture within the frame.")
             geometrySlider("Offset X", \.offsetX, help: "Moves the picture left or right.")
             geometrySlider("Offset Y", \.offsetY, help: "Moves the picture up or down.")

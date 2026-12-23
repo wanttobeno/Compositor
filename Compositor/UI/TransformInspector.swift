@@ -74,7 +74,7 @@ struct TransformInspector: View {
                     WarpIcon()
                 }
                 .help("Warp a single image layer with a mesh")
-                .accessibilityLabel("Warp")
+                .accessibilityLabel(String(localized: "Warp"))
                 .accessibilityIdentifier("warpTransform")
             }
             .disabled(!session.canStartWarp)
@@ -227,10 +227,10 @@ private struct AlignButton: View {
     private func row(_ alignments: [LayerAlignment], _ distributions: [LayerDistribution]) -> some View {
         HStack(spacing: 2) {
             ForEach(alignments, id: \.self) { alignment in
-                icon(alignment.symbol, "Align " + alignment.title) { session.alignLayers(alignment) }
+                icon(alignment.symbol, String(localized: "Align \(alignment.title)")) { session.alignLayers(alignment) }
             }
             ForEach(distributions, id: \.self) { distribution in
-                icon(distribution.symbol, "Distribute " + distribution.title + " (three or more layers)") {
+                icon(distribution.symbol, String(localized: "Distribute \(distribution.title) (three or more layers)")) {
                     session.distributeLayers(distribution)
                 }
                 .disabled(!session.canDistributeLayers)
