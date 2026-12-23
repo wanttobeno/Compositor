@@ -375,7 +375,8 @@ extension CameraRawSettings {
     }
 
     /// Runs Curve, then Color Mixer, then Color Grading. `visualize` dims pixels outside that point color.
-    func applyCurveColor(_ pixels: UnsafeMutablePointer<UInt8>, width: Int, height: Int, stride: Int, visualize: Int) {
+    func applyCurveColor(_ pixels: UnsafeMutablePointer<UInt8>, width: Int, height: Int, stride: Int, visualize: Int,
+                         sixteenBit: Bool = false) {
         let curve = curve.normalized
         let mixer = mixer.normalized
         let grading = grading.normalized
@@ -398,7 +399,8 @@ extension CameraRawSettings {
                         mixerFloats.withUnsafeBufferPointer { mixerP in
                             pointFloats.withUnsafeBufferPointer { pointP in
                                 grade.withUnsafeBufferPointer { gradeP in
-                                    adjust_camera_raw_curve_color(pixels, width, height, stride,
+                                    (sixteenBit ? adjust_camera_raw_curve_color_16 : adjust_camera_raw_curve_color)(
+                                                                  pixels, width, height, stride,
                                                                   toneP.baseAddress, redP.baseAddress, greenP.baseAddress, blueP.baseAddress,
                                                                   curve.refineSaturation / 100, mixerP.baseAddress,
                                                                   Int32(mixer.points.count), pointP.baseAddress,

@@ -469,6 +469,7 @@ final class CanvasView: NSView {
         return (mode, NSCursor(image: image, hotSpot: hotSpot))
     })
     private var displayedCropRect: CGRect?
+    private var displayedCropCorners: [CGRect] = []
     private var displayedTransformGeometry: TransformOverlayGeometry?
     private var hoverTrackingArea: NSTrackingArea?
     /// The rotate pointer: a curved double arrow wrapped around the corner it's beside, turned to face out from the
@@ -647,6 +648,7 @@ final class CanvasView: NSView {
         let textStyle: LayerTextStyle?
         let textTransform: LayerTransform?
         /// The mask shown by itself, which may be one the composite doesn't draw (disabled, or a folder's).
+        let mesh: WarpMesh?
         let maskAlone: ObjectIdentifier?
     }
 
@@ -681,7 +683,7 @@ final class CanvasView: NSView {
                 DisplayState.FolderMask(id: $0.id, maskID: $0.mask?.enabledImage.map { ObjectIdentifier($0) },
                                         transform: session.displayedTransform(for: $0))
             }, textStyle: session.textDraft?.style, textTransform: session.textDraft == nil ? nil : inlineTextEditor?.shownTransform,
-            maskAlone: session.maskAloneLayer?.mask.map { ObjectIdentifier($0.asset.image) })
+            mesh: session.transformEdit?.mesh, maskAlone: session.maskAloneLayer?.mask.map { ObjectIdentifier($0.asset.image) })
         var changed = false
         if displayedState != state {
             if let previous = displayedState, previous.documentID == state.documentID,
@@ -730,7 +732,10 @@ final class CanvasView: NSView {
                 if placingOnCanvas { NSCursor.crosshair.set() } else { restoreToolCursor() }
             }
         }
-        if displayedCropRect != transformOverlay.cropViewRect {
+        // A perspective corner can move without changing the frame's bounds.
+        let corners = transformOverlay.cropCornerRegions
+        if displayedCropRect != transformOverlay.cropViewRect || displayedCropCorners != corners {
+            displayedCropCorners = corners
             displayedCropRect = transformOverlay.cropViewRect
             window?.invalidateCursorRects(for: self)
         }
@@ -963,15 +968,23 @@ final class CanvasView: NSView {
 
     private func syncGeometry() {
         // Defer observable mutations until after SwiftUI's layout pass.
-        DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
-            let scale = self.convertToBacking(CGSize(width: 1, height: 1)).width
-            guard self.session.viewport.viewSize != self.bounds.size ||
-                    self.session.viewport.backingScale != scale else { return }
-            self.session.viewport.resize(to: self.bounds.size, backingScale: scale,
-                                         documentSize: self.session.document?.size)
-            self.needsDisplay = true
-        }
+        DispatchQueue.main.async { [weak self] in self?.takeGeometry() }
+    }
+
+    /// Gives the viewport the view's size and scale, should they have changed.
+    private func takeGeometry() {
+        let scale = convertToBacking(CGSize(width: 1, height: 1)).width
+        guard session.viewport.viewSize != bounds.size || session.viewport.backingScale != scale else { return }
+        session.viewport.resize(to: bounds.size, backingScale: scale, documentSize: session.document?.size)
+        needsDisplay = true
+    }
+
+    /// Layout is over and nothing is drawn yet: the last chance for the frame to be at the view's own size. Left to
+    /// `syncGeometry`, which comes after it, a project just opened was drawn once around the top left corner, as if in a
+    /// view of no size, and a resized window once where the canvas had been.
+    override func viewWillDraw() {
+        if window != nil, !bounds.isEmpty, session.viewport.viewSize != bounds.size { takeGeometry() }
+        super.viewWillDraw()
     }
 
     private var surroundGray: CGFloat = 0.105
@@ -1655,6 +1668,13 @@ final class CanvasView: NSView {
         }
         addCursorRect(bounds, cursor: toolCursor)
         guard session.tool == .crop, !spaceHeld else { return }
+        if session.cropPerspective {
+            for region in transformOverlay.cropCornerRegions {
+                let rect = region.intersection(bounds)
+                if !rect.isEmpty && !rect.isNull { addCursorRect(rect, cursor: Self.distortCursor) }
+            }
+            return
+        }
         let positions: [NSCursor.FrameResizePosition] = [.topLeft, .top, .topRight, .right, .bottomRight, .bottom, .bottomLeft, .left]
         for region in transformOverlay.cropResizeRegions.reversed() {
             let rect = region.rect.intersection(bounds)
@@ -1846,6 +1866,13 @@ final class CanvasView: NSView {
         if let dragCursor { return dragCursor }
         guard !spaceHeld else { return .openHand }
         guard !session.isProjectBusy, !session.isImporting else { return .arrow }
+        if let mesh = session.transformEdit?.mesh {
+            guard let target = transformOverlay.meshHit(point) else { return .arrow }
+            if case .control(let i) = target, mesh.pins.contains(i), !flags.contains(.option) {
+                return .operationNotAllowed
+            }
+            return Self.distortCursor
+        }
         let duplicate = flags.contains(.option)
         if let geometry = transformOverlay.geometry, let hit = geometry.hit(point) {
             switch hit {
@@ -2071,6 +2098,10 @@ final class CanvasView: NSView {
         } else if session.tool == .crop {
             beginCropDrag(at: point)
         } else if session.tool == .move {
+            if session.transformEdit?.mesh != nil {
+                beginTransformDrag(at: point, modifiers: event.modifierFlags)
+                return
+            }
             // Double-click live text to edit it, without switching to the Type tool first.
             if event.clickCount >= 2, beginLiveTextEdit(at: point) { return }
             if beginGuideDrag(at: point) { return }
@@ -2211,6 +2242,16 @@ final class CanvasView: NSView {
         if let drag = transformDrag, let document = session.document {
             dragCursor?.set()
             let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
+            if let warp = drag.meshDrag {
+                var delta = WarpMesh.Vector(pixel.x - drag.start.x, pixel.y - drag.start.y)
+                if event.modifierFlags.contains(.shift) {
+                    if abs(delta.x) > abs(delta.y) { delta.y = 0 } else { delta.x = 0 }
+                }
+                session.transformEdit?.mesh = warp.mesh.moved(warp.target, by: delta)
+                transformOverlay.needsDisplay = true
+                needsDisplay = true
+                return
+            }
             if duplicatesTransformOnDrag {
                 duplicatesTransformOnDrag = false
                 session.beginDuplicateTransform()
@@ -2838,15 +2879,26 @@ final class CanvasView: NSView {
         let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
         let rect = session.visibleCropRect ?? CGRect(origin: pixel, size: .zero)
         let mode: CropDrag.Mode
-        if let region = transformOverlay.cropResizeRegions.first(where: { $0.rect.contains(point) }) {
+        let corners = session.visibleCropCorners
+        if let corners {
+            // Perspective: a corner moves on its own, inside moves them all, and outside starts a new frame.
+            let shape = CGMutablePath()
+            shape.addLines(between: corners)
+            shape.closeSubpath()
+            if let index = transformOverlay.cropCornerRegions.firstIndex(where: { $0.contains(point) }) {
+                mode = .corner(index)
+            } else if shape.contains(pixel) { mode = .move }
+            else { mode = .create; session.cropRect = nil; session.cropCorners = nil }
+        } else if let region = transformOverlay.cropResizeRegions.first(where: { $0.rect.contains(point) }) {
             mode = .resize(region.index)
         } else if session.cropRect?.contains(pixel) == true,
                   rect != CGRect(origin: .zero, size: document.size) { mode = .move }
         else { mode = .create; session.cropRect = nil }
-        cropDrag = CropDrag(start: pixel, original: rect, mode: mode)
+        cropDrag = CropDrag(start: pixel, original: rect, mode: mode, corners: corners)
         let targets = session.cropSnapTargets()
         cropSnap = CropSnap(xs: targets.xs, ys: targets.ys, tolerance: Self.cropSnapDistance / max(session.viewport.pointsPerPixel, 0.0001))
-        dragCursor = .current
+        if case .corner = mode { dragCursor = Self.distortCursor }
+        else { dragCursor = .current }
         cursorLockWindow = window
         cursorLockWindow?.disableCursorRects()
         dragCursor?.set()
@@ -2856,6 +2908,7 @@ final class CanvasView: NSView {
     /// fixed, and edges snap to nearby layer and canvas edges unless Control is held.
     private func dragCrop(_ drag: CropDrag, to point: CGPoint, flags: NSEvent.ModifierFlags, documentSize: CGSize) {
         let pixel = session.viewport.documentPoint(from: point, documentSize: documentSize)
+        if let corners = drag.updatedCorners(to: pixel) { return session.setCropCorners(corners) }
         let symmetric = flags.contains(.option)
         var next = drag.updated(to: pixel, ratio: session.cropRatio, symmetric: symmetric)
         if let cropSnap, session.snappingEnabled, !flags.contains(.control) {
@@ -2904,6 +2957,21 @@ final class CanvasView: NSView {
     private func beginTransformDrag(at point: CGPoint, modifiers: NSEvent.ModifierFlags) {
         guard session.canEditLayers || session.transformEdit != nil, let document = session.document else { return }
         let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
+        if let edit = session.transformEdit, var mesh = edit.mesh {
+            guard let target = transformOverlay.meshHit(point) else { return }
+            if case .control(let i) = target {
+                if modifiers.contains(.option), i < 16 {
+                    if !mesh.pins.insert(i).inserted { mesh.pins.remove(i) }
+                    session.transformEdit?.mesh = mesh
+                    transformOverlay.needsDisplay = true
+                    return
+                }
+                guard !mesh.pins.contains(i) else { return }
+            }
+            transformDrag = TransformDrag(original: edit.draft, start: pixel, mode: .move, meshDrag: (mesh, target))
+            dragCursor = Self.distortCursor
+            return
+        }
         var mode = transformOverlay.geometry?.hit(point)
         if mode == nil, let target = transformPressLayer(at: pixel, flags: modifiers) {
             // Cmd-Shift-click adds the layer under the pointer to the selection (and takes it out again); Cmd-click
@@ -2960,7 +3028,7 @@ extension CanvasView {
     func drawOnGPU(_ dirtyRect: NSRect) -> Bool {
         // Only on screen: a snapshot of the view (a test's, or a print) is drawn with Core Graphics.
         guard allowsGPU, !snapshotting, !Self.gpuDisabled, window != nil, NSGraphicsContext.current?.isDrawingToScreen == true,
-              let renderer = GPUCanvasRenderer.shared, let document = session.document else {
+              let document = session.document, let renderer = GPUCanvasRenderer.shared else {
             return hideGPUView(dirtyRect)
         }
         let view = gpuView ?? makeGPUView()
@@ -3169,8 +3237,11 @@ extension CanvasView {
         }
         // What the picture so far was made from, a line per part: an adjustment's cached result is good while these
         // match. A part drawn from something in progress — a stroke, a drag, a preview, a draft — gets a line of its
-        // own each frame, which matches nothing.
+        // own each frame, which matches nothing. Nothing reads them without an adjustment, and describing every layer took
+        // longer than placing it, so then there are none.
         var prints: [String] = []
+        let printing = document.layers.contains { $0.adjustment != nil }
+        func note(_ line: @autoclosure () -> String) { if printing { prints.append(line()) } }
         func transient() -> String { "transient \(UUID())" }
         // Folder masks, placed once each.
         var folderMasks: [UUID: CIImage?] = [:]
@@ -3183,7 +3254,7 @@ extension CanvasView {
             }
             folderMasks[id] = placed
             if let folder = byID[id], let mask = folder.mask, mask.isEnabled {
-                prints.append(liveMaskEdit(for: id) != nil ? transient()
+                note(liveMaskEdit(for: id) != nil ? transient()
                     : "folder \(id) \(ObjectIdentifier(mask.asset.image)) \(session.displayedTransform(for: folder))")
             }
             return placed
@@ -3369,7 +3440,7 @@ extension CanvasView {
         func own(_ layer: ImageLayer) -> CIImage? {
             ownPrint = nil
             let image = ownImage(layer)
-            prints.append(ownPrint ?? transient())
+            note(ownPrint ?? transient())
             return image
         }
         func ownImage(_ layer: ImageLayer) -> CIImage? {
@@ -3481,7 +3552,7 @@ extension CanvasView {
                     }) {
                 let grown = effects.placement ?? LayerEffectsRenderer.placed(transform, image: effects.image, inset: effects.inset)
                 guard let image = placement.place(effects.image, transform: grown) else { unsupported = true; return nil }
-                ownPrint = "effects \(layer.id) \(ObjectIdentifier(effects.image)) \(grown) \(opacity)"
+                if printing { ownPrint = "effects \(layer.id) \(ObjectIdentifier(effects.image)) \(grown) \(opacity)" }
                 return GPUBlend.faded(image, opacity)
             }
             let placed: CIImage?
@@ -3509,7 +3580,7 @@ extension CanvasView {
             let previewing = session.shapeTransformPreview(for: layer, transform: transform) != nil
                 || session.hueSaturation?.previewImage(for: layer.id) != nil || session.levels?.previewImage(for: layer.id) != nil
                 || session.filterEdit?.previewImage(for: layer.id) != nil || session.maskDistortPreview(for: layer) != nil
-            if !previewing, let asset = displayedAsset {
+            if printing, !previewing, let asset = displayedAsset {
                 let maskPrint = displayedMask.map {
                     "\(ObjectIdentifier($0.asset.image)) \($0.asset.raster.map { ObjectIdentifier($0) }.debugDescription) \($0.isEnabled) "
                         + "\(session.displayedMaskPlacement(for: layer).debugDescription) \(session.transformEdit != nil)"
@@ -3602,12 +3673,12 @@ extension CanvasView {
             var result = image
             if let shape = shapeDraftImage(placement: placement) {
                 result = shape.composited(over: result)
-                prints.append(transient())
+                note(transient())
             }
             if session.textDraft?.layerID == nil, let text = draftText, let placed = placement.place(text.image, transform: text.transform) {
                 result = placed.composited(over: result)
                 drewNewText = true
-                prints.append(transient())
+                note(transient())
             }
             return result
         }
@@ -3621,14 +3692,14 @@ extension CanvasView {
             return "adjustment \(layer.id) \(adjustment) \(mask) \(layer.transform) \(layer.effectiveOpacity(in: byID)) "
                 + "\(session.displayedBlendMode(for: layer))"
         }
-        prints.append("frame \(placement.mapping) \(placement.scale) \(hasHDR) \(document.size)")
+        note("frame \(placement.mapping) \(placement.scale) \(hasHDR) \(document.size)")
         var cached = Set<UUID>()
         defer { if cachesAdjustments { adjustmentCache = adjustmentCache.filter { cached.contains($0.key) } } }
         var result = place == .bottom ? drafts(over: CIImage.empty()) : CIImage.empty()
         for id in ids where !stacked.contains(id) {
             guard let layer = byID[id] else { continue }
             let mode = session.displayedBlendMode(for: layer)
-            prints.append("layer \(id) \(mode)")
+            note("layer \(id) \(mode)")
             if let adjustment = layer.adjustment {
                 guard layer.maskSourceID == nil else { continue }
                 // Its folders' masks are part of what it's drawn through.
@@ -3643,9 +3714,9 @@ extension CanvasView {
                         makeExact(id, key: key, adjustment: adjustment)
                     }
                 }
-                prints.append(adjustmentPrint(layer, adjustment))
+                note(adjustmentPrint(layer, adjustment))
                 if Self.keptExactly.contains(adjustment.kind) {
-                    prints.append(exactAdjustments[id]?.key == exactLatest[id] ? "exact" : "live")
+                    note(exactAdjustments[id]?.key == exactLatest[id] ? "exact" : "live")
                 }
                 let steady = !prints.contains { $0.hasPrefix("transient") }
                 if cachesAdjustments, steady, let entry = adjustmentCache[id], entry.key == prints {
@@ -3675,11 +3746,11 @@ extension CanvasView {
                 for childID in children {
                     guard let child = byID[childID] else { continue }
                     if let adjustment = child.adjustment {
-                        prints.append(adjustmentPrint(child, adjustment))
+                        note(adjustmentPrint(child, adjustment))
                         guard let changed = adjusted(group, by: child, adjustment: adjustment, folders: false) else { return nil }
                         group = changed
                     } else if let image = own(child) {
-                        prints.append("layer \(childID) \(session.displayedBlendMode(for: child))")
+                        note("layer \(childID) \(session.displayedBlendMode(for: child))")
                         group = GPUBlend.blend(image, over: group, mode: session.displayedBlendMode(for: child))
                     } else if unsupported { return nil }
                     // Over the top of the stack, the new layer won't be clipped: it goes over the stack, below.

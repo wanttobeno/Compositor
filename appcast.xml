@@ -3,18 +3,15 @@
   <channel>
     <title>Compositor</title>
     <item>
-      <title>Version 1.9.3</title>
-      <pubDate>Thu, 10 Dec 2026 00:45:18 +0000</pubDate>
-      <sparkle:version>89</sparkle:version>
-      <sparkle:shortVersionString>1.9.3</sparkle:shortVersionString>
+      <title>Version 2.1.1</title>
+      <pubDate>Tue, 22 Dec 2026 02:11:10 +0000</pubDate>
+      <sparkle:version>94</sparkle:version>
+      <sparkle:shortVersionString>2.1.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <link>https://github.com/robbietilton/Compositor/releases/tag/v1.9.3</link>
-      <changes><![CDATA[Arrow keys adjust numbers in every panel
-Filter values step in whole numbers
-Undo and redo inside filter and Hue/Saturation panels
-Crosshair when placing a filter's light or center on the canvas
-Fixed a stray line when letting go of a Shift brush stroke]]></changes>
-      <enclosure url="https://github.com/robbietilton/Compositor/releases/download/v1.9.3/Compositor.dmg" sparkle:edSignature="uc7O+JhzFka/uNotr+jbSRht7hJiRacOgtdXsodjfFeu+QovbuPJU8p4dmq9+Vpixj85D6v9x2PJnW0L/OU5Cw==" length="9412220" type="application/octet-stream"/>
+      <link>https://github.com/robbietilton/Compositor/releases/tag/v2.1.1</link>
+      <changes><![CDATA[Movie layers stay playable when you crop, trim, or resize the canvas.
+Gaussian, Motion, and Progressive Blur adjustment layers now keep solid edges at the canvas border, matching the filters.]]></changes>
+      <enclosure url="https://github.com/robbietilton/Compositor/releases/download/v2.1.1/Compositor.dmg" sparkle:edSignature="aHHyHVmNpHUNxD1TYbvn5Qef/vtmo3NhatcTNCx+nDdhFI4ajVrDpL7PxXZuLVBmKG6UZaCffvmAsvk0wSQyBQ==" length="9556589" type="application/octet-stream"/>
     </item>
   </channel>
 </rss>
