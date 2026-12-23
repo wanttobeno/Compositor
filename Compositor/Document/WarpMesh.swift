@@ -2,7 +2,10 @@ import AppKit
 
 /// Offsets in document pixels. Four corners carry the surface, eight tangents bend its
 /// edges, and each intersection can move locally without disturbing the other nodes.
-nonisolated struct WarpMesh: Equatable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct WarpMesh: Equatable {
     typealias Vector = SIMD2<Double>
     enum DragTarget { case control(Int), surface(CGPoint) }
     static let corners = [0, 3, 12, 15]
@@ -23,9 +26,10 @@ nonisolated struct WarpMesh: Equatable {
         let bottom = nodes[12] * (1 - u) + nodes[15] * u
         // A tangent bends its full edge, with cubic falloff toward the opposite edge.
         func falloff(_ t: Double) -> Double { t * t * t }
-        let edges = top * (1 - v) + bottom * v
-            + curve(0, u) * falloff(1 - v) + curve(2, u) * falloff(v)
-            + curve(4, v) * falloff(1 - u) + curve(6, v) * falloff(u)
+        let horizontal = top * (1 - v) + bottom * v
+        let topBend = curve(0, u) * falloff(1 - v) + curve(2, u) * falloff(v)
+        let sideBend = curve(4, v) * falloff(1 - u) + curve(6, v) * falloff(u)
+        let edges = horizontal + topBend + sideBend
         return edges + Self.surfaceOffset(surface, u, v)
     }
 

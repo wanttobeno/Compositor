@@ -109,6 +109,7 @@ enum CommandPaletteSearch {
 enum CommandPaletteMenu {
     /// `skipping` holds titles left out: top-level menus (Window, Help) and single items (the palette's own), in
     /// English, the form a menu's key takes. The app menu, the first in the bar, is always left out.
+    @MainActor
     static func entries(in menu: NSMenu, skipping: Set<String>, for session: EditorSession,
                         filters: FilterMenuSettings) -> [CommandPaletteEntry] {
         var seen: [String: Int] = [:]

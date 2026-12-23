@@ -1,7 +1,10 @@
 import CoreImage
 
 /// Filter › Retro Print. The screen and plate offsets are measured in layer pixels.
-nonisolated struct RetroPrintSettings: Equatable, Sendable {
+#if compiler(>=6.2)
+nonisolated
+#endif
+struct RetroPrintSettings: Equatable, Sendable {
     static let dotRange: ClosedRange<Double> = 3...48
     static let separationRange: ClosedRange<Double> = 0...8
     var dotSize: Double = 8.5

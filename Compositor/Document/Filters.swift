@@ -46,6 +46,8 @@ enum FilterKind: String, CaseIterable, Sendable {
         case .addNoise: return String(localized: "Add Noise")
         case .vignette: return String(localized: "Vignette")
         case .bloomGlow: return String(localized: "Bloom / Glow")
+        case .pixelate: return String(localized: "Pixelate")
+        case .retroPrint: return String(localized: "Retro Print")
         case .dither: return String(localized: "Dither")
         case .scanlines: return String(localized: "Scanlines")
         case .rgbSplit: return String(localized: "RGB Split")

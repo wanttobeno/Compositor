@@ -9,6 +9,7 @@ struct CompositorSettingsView: View {
             switch self {
             case .general: return String(localized: "General")
             case .shortcuts: return String(localized: "Shortcuts")
+            case .filters: return String(localized: "Filters")
             case .updates: return String(localized: "Updates")
             }
         }

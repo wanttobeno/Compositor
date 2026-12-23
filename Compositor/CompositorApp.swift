@@ -443,7 +443,6 @@ struct CompositorApp: App {
                                 adjustmentMenuItem(kind)
                             }
                         }
-                        }
                     }.disabled(!session.canEditLayers || !session.hasDocument)
                     Button("Edit Adjustment…") {
                         session.adjustmentEditingID = session.activeLayerID
@@ -525,6 +524,7 @@ struct CompositorApp: App {
         panel.allowedContentTypes = [UTType(filenameExtension: "icc") ?? .data, UTType(filenameExtension: "icm") ?? .data]
         panel.message = "Choose a CMYK ICC profile, such as the one your printer gave you"
         guard panel.runModal() == .OK, let url = panel.url else { return }
+        let session = applicationDelegate.session
         do { session.proofProfile = try CMYK.load(url) }
         catch { session.importError = error.localizedDescription }
     }

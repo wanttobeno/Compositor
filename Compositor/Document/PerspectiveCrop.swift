@@ -5,7 +5,10 @@ import CoreImage
 /// inside them to an upright rectangle, so a document, sign or painting photographed at an angle comes out square.
 /// Every layer is resampled through the same perspective, as Image Size resamples them: live text and shapes become
 /// plain pixels, and layers without pixels (folders, adjustments) cover the new canvas.
-nonisolated enum PerspectiveCrop {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum PerspectiveCrop {
     enum Failure: LocalizedError {
         case animation
         var errorDescription: String? { "Perspective Crop can’t resample an animated GIF layer. Crop it with the frame instead." }

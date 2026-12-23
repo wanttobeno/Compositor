@@ -2,7 +2,10 @@ import CoreGraphics
 
 /// Filter › Pixelate: the picture in square blocks, each the average of the pixels it covers, as for hiding a face or a
 /// number plate. The blocks sit on the canvas's grid, so the same size lines up across layers.
-nonisolated enum Pixelate {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum Pixelate {
     /// A block's side, in canvas pixels.
     static let sizeRange: ClosedRange<Double> = 2...500
 

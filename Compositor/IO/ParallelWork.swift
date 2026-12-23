@@ -2,7 +2,10 @@ import Foundation
 
 /// The same work on each of several images at once: encoding, decoding or packing a project's layers, which takes one
 /// core a layer at a time and is most of what saving and opening spend.
-nonisolated enum ParallelWork {
+#if compiler(>=6.2)
+nonisolated
+#endif
+enum ParallelWork {
     /// `body` for every item, a few at a time, its results in the items' order. The first item that fails, in that order
     /// among those reached, is the error thrown, and nothing further is started.
     /// `pixels` is the largest item's size: the larger, the fewer at once, as each holds copies of its pixels on the way.
