@@ -9,6 +9,12 @@ enum AppLanguage: String, CaseIterable {
     case simplifiedChinese = "zh-Hans"
 
     static let defaultsKey = "compositorLanguage"
+    /// The app's named preference domain beside `UserDefaults.standard`. A sandboxed app's standard
+    /// defaults read the container while the named suite writes the host domain; a run from a built
+    /// product elsewhere reads the named one. Applying the choice writes both so either launch finds it.
+    static var suite: UserDefaults {
+        UserDefaults(suiteName: Bundle.main.bundleIdentifier ?? "com.wonderassembly.compositor") ?? .standard
+    }
     static var saved: Self {
         UserDefaults.standard.string(forKey: defaultsKey).flatMap(Self.init(rawValue:)) ?? .system
     }
@@ -22,12 +28,18 @@ enum AppLanguage: String, CaseIterable {
         }
     }
 
-    /// Call before any localized content is resolved.
+    /// Call when the setting changes. The choice enters the preference domains macOS reads at the next
+    /// launch; rewriting it at launch instead raced the catalog already loaded.
     func apply() {
         switch self {
-        case .system: UserDefaults.standard.removeObject(forKey: "AppleLanguages")
-        case .english: UserDefaults.standard.set(["en", "zh-Hans"], forKey: "AppleLanguages")
-        case .simplifiedChinese: UserDefaults.standard.set(["zh-Hans", "en"], forKey: "AppleLanguages")
+        case .system:
+            for store in [UserDefaults.standard, Self.suite] { store.removeObject(forKey: "AppleLanguages") }
+        case .english:
+            for store in [UserDefaults.standard, Self.suite] { store.set(["en", "zh-Hans"], forKey: "AppleLanguages") }
+        case .simplifiedChinese:
+            for store in [UserDefaults.standard, Self.suite] { store.set(["zh-Hans", "en"], forKey: "AppleLanguages") }
         }
+        UserDefaults.standard.synchronize()
+        Self.suite.synchronize()
     }
 }
