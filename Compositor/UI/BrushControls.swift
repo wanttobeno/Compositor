@@ -81,7 +81,7 @@ struct BrushControls: View {
                         }
                         .disabled(session.tool == .brush && !session.brushSettings.antialiased)
                     }
-                    Text(session.tool == .blur ? "Strength" : "Opacity")
+                    Text(String(localized: session.tool == .blur ? "Strength" : "Opacity"))
                         .scrubbable(sensitivity: 0.01, value: $session.brushSettings.opacity, range: 0.01...1)
                     AppSlider(value: $session.brushSettings.opacity, in: 0.01...1).frame(width: 100)
                     TextField("Opacity", value: Binding<Double>(get: { Double(session.brushSettings.opacity * 100) },

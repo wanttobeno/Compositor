@@ -27,7 +27,7 @@ struct ShapeControls: View {
             }.fixedSize()
             .help("Shift-U (or Tab) steps through Rectangle, Ellipse and Line")
             HStack(spacing: 6) {
-                Text(showsStroke ? "Fill" : "Color")
+                Text(String(localized: showsStroke ? "Fill" : "Color"))
                 Button { session.openShapeFillPicker() } label: {
                     ColorSwatch(color: Color(nsColor: session.displayedShapeFill.nsColor))
                 }

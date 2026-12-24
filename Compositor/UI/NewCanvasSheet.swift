@@ -260,7 +260,7 @@ private struct CyclePill: View {
         }
         .buttonStyle(.plain)
         .onHover { hovering = $0 }
-        .help(help)
+        .help(String(localized: String.LocalizationValue(help)))
     }
 }
 

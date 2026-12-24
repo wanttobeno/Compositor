@@ -245,7 +245,7 @@ struct FilterSheet: View {
                 // make the panel flicker as it grows and shrinks.
                 if edit?.committing == true || (edit?.preparing == true && edit?.kind.isAutomatic == true) {
                     ProgressView().controlSize(.small)
-                    Text(edit?.committing == true ? "Applying…" : "Working…")
+                    Text(String(localized: edit?.committing == true ? "Applying…" : "Working…"))
                         .font(.callout).foregroundStyle(.secondary)
                 } else if edit?.kind == .volumetricLight, session.preparingDepth {
                     // The first time only: the depth model is downloading (about 2.6 MB).
@@ -414,7 +414,7 @@ struct FilterSheet: View {
             ColorSwatch(color: Color(.sRGB, red: color.red, green: color.green, blue: color.blue))
         }
         .buttonStyle(.plain)
-        .help(help)
+        .help(String(localized: String.LocalizationValue(help)))
     }
 
     /// Lens Effects: which effect, then its own settings.

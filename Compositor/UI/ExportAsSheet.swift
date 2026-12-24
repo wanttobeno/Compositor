@@ -113,8 +113,8 @@ struct ExportAsSheet: View {
                         isGIFPreviewPlaying.toggle()
                     } label: { Image(systemName: isGIFPreviewPlaying ? "pause.fill" : "play.fill").foregroundStyle(.white) }
                         .disabled(!isReady)
-                        .help(isGIFPreviewPlaying ? "Pause the animation preview." : "Play the animation preview.")
-                        .accessibilityLabel(isGIFPreviewPlaying ? "Pause animation preview" : "Play animation preview")
+                        .help(String(localized: isGIFPreviewPlaying ? "Pause the animation preview." : "Play the animation preview."))
+                        .accessibilityLabel(String(localized: isGIFPreviewPlaying ? "Pause animation preview" : "Play animation preview"))
                 }
                 Button("Fit") { zoom = nil }.disabled(zoom == nil)
                     .help("Show the whole image (⌘0)")
@@ -184,7 +184,7 @@ struct ExportAsSheet: View {
                             Text(format == .webp && options.quality >= 1 ? "Lossless" : "\(Int((options.quality * 100).rounded()))%")
                                 .monospacedDigit().frame(width: format == .webp ? 60 : 45, alignment: .trailing)
                         }
-                        .help(format == .webp ? "At 100%, WebP is lossless: every pixel is kept, as in a PNG." : "")
+                        .help(format == .webp ? String(localized: "At 100%, WebP is lossless: every pixel is kept, as in a PNG.") : "")
                     }
                 }
                 if format == .png, deepRaster != nil {
@@ -390,11 +390,12 @@ struct ExportAsSheet: View {
         return snapshot.gifExportLayers.contains { (snapshot.animations[$0.id]?.frames.count ?? 0) > 1 }
     }
     private var gifSummary: String {
-        guard !(snapshot?.gifExportLayers ?? []).isEmpty else { return "1 frame · Still canvas" }
+        guard !(snapshot?.gifExportLayers ?? []).isEmpty else { return String(localized: "1 frame · Still canvas") }
         guard let schedule = gifSchedule else { return "—" }
-        let count = "\(schedule.frames.count) \(schedule.frames.count == 1 ? "frame" : "frames")"
+        let count = schedule.frames.count == 1 ? String(localized: "\(schedule.frames.count) frame")
+            : String(localized: "\(schedule.frames.count) frames")
         let durations = schedule.durations
-        return "\(count) · \(durations.reduce(0, +).formatted(.number.precision(.fractionLength(0...2)))) s"
+        return String(localized: "\(count) · \(durations.reduce(0, +).formatted(.number.precision(.fractionLength(0...2)))) s")
     }
 
     /// RGB or CMYK: one small menu, as few need CMYK. The profile CMYK goes through is View › CMYK › Profile's, named in
@@ -471,7 +472,7 @@ struct ExportAsSheet: View {
     private var pageSize: String {
         let dpi = raster.resolution > 0 ? raster.resolution : 72
         let inches = { (pixels: Int) in (Double(pixels) / dpi).formatted(.number.precision(.fractionLength(0...2))) }
-        return "\(inches(width)) × \(inches(height)) in at \(Int(dpi.rounded())) DPI"
+        return String(localized: "\(inches(width)) × \(inches(height)) in at \(Int(dpi.rounded())) DPI")
     }
     private var percent: String { "\(Int((shownZoom * 100).rounded()))%" }
     private func zoomBy(_ direction: Int) {

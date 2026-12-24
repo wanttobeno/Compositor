@@ -78,8 +78,8 @@ struct CameraRawControls: View {
                 .foregroundStyle(on ? (shadows ? Color.blue : Color.red) : CompositorAppearance.ink.opacity(0.55))
         }
         .buttonStyle(.plain)
-        .help(shadows ? "Show clipped shadows in blue on the preview." : "Show clipped highlights in red on the preview.")
-        .accessibilityLabel(shadows ? "Shadow Clipping Indicator" : "Highlight Clipping Indicator")
+        .help(String(localized: shadows ? "Show clipped shadows in blue on the preview." : "Show clipped highlights in red on the preview."))
+        .accessibilityLabel(String(localized: shadows ? "Shadow Clipping Indicator" : "Highlight Clipping Indicator"))
     }
 
     private func graph(_ scope: CameraRawScope?, mode: CameraRawScopeMode) -> some View {
@@ -105,7 +105,7 @@ struct CameraRawControls: View {
                 }
             }
         }
-        .accessibilityLabel(mode == .histogram ? "RGB histogram" : "Vectorscope")
+        .accessibilityLabel(String(localized: mode == .histogram ? "RGB histogram" : "Vectorscope"))
     }
 
     private func ribbon(_ bins: [Double], color: Color, peak: Double, in context: GraphicsContext, size: CGSize) {
@@ -302,7 +302,8 @@ struct CameraRawControls: View {
     }
 
     private func eye(shown: Bool, name: String, group: PanelEye) -> some View {
-        Button {
+        let localizedName = String(localized: String.LocalizationValue(name))
+        return Button {
             switch group {
             case .light: session.filterEdit?.showsCameraRawLight.toggle()
             case .color: session.filterEdit?.showsCameraRawColor.toggle()
@@ -320,8 +321,8 @@ struct CameraRawControls: View {
             Image(systemName: shown ? "eye" : "eye.slash")
         }
         .buttonStyle(.borderless)
-        .help(shown ? String(localized: "Hide \(name) in the preview") : String(localized: "Show \(name) in the preview"))
-        .accessibilityLabel(shown ? String(localized: "Hide \(name)") : String(localized: "Show \(name)"))
+        .help(shown ? String(localized: "Hide \(localizedName) in the preview") : String(localized: "Show \(localizedName) in the preview"))
+        .accessibilityLabel(shown ? String(localized: "Hide \(localizedName)") : String(localized: "Show \(localizedName)"))
     }
 
     /// Puts an adjusted section back to its defaults.
@@ -340,27 +341,28 @@ struct CameraRawControls: View {
                         reset resetValue: Double = 0, help: String) -> some View {
         let step = pow(10, Double(decimals))
         let titleText = String(localized: String.LocalizationValue(title))
+        let helpText = String(localized: String.LocalizationValue(help))
         return HStack(spacing: 10) {
             Text(verbatim: titleText)
                 .frame(minWidth: Self.labelWidth, alignment: .leading)
-                .help(help)
+                .help(helpText)
                 .onTapGesture(count: 2) { reset(key, to: resetValue) }
                 .scrubbable(sensitivity: 1 / step,
                             value: Binding(get: { raw[keyPath: key] }, set: { assign(key, $0, clipping: nil) }),
                             range: range)
-            CameraRawSlider(value: raw[keyPath: key], range: range, track: track, help: help,
+            CameraRawSlider(value: raw[keyPath: key], range: range, track: track, help: helpText,
                             onChange: { rawValue in assign(key, (rawValue * step).rounded() / step, clipping: clipping) },
                             onReset: { reset(key, to: resetValue) })
             TextField(titleText, value: Binding(get: { raw[keyPath: key] }, set: { assign(key, $0, clipping: nil) }),
                       format: .number.precision(.fractionLength(0...decimals)))
                 .frame(width: 56).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing)
-                .help(help)
+                .help(helpText)
                 .arrowSteps(ArrowStep.step(in: range), value: { raw[keyPath: key] }, change: { stepped in
                     assign(key, min(range.upperBound, max(range.lowerBound, (stepped * step).rounded() / step)), clipping: nil)
                 })
         }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(title)
+        .accessibilityLabel(titleText)
     }
 
     private func setWhiteBalance(_ mode: CameraRawWhiteBalance) {

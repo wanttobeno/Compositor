@@ -65,18 +65,19 @@ struct CameraRawGeometryControls: View {
                                 range: ClosedRange<Double> = CameraRawGeometrySettings.toneRange, help: String) -> some View {
         let value = raw.geometry[keyPath: key]
         let titleText = String(localized: String.LocalizationValue(title))
+        let helpText = String(localized: String.LocalizationValue(help))
         return HStack(spacing: 10) {
-            Text(verbatim: titleText).frame(minWidth: CameraRawControls.labelWidth, alignment: .leading).help(help)
+            Text(verbatim: titleText).frame(minWidth: CameraRawControls.labelWidth, alignment: .leading).help(helpText)
                 .scrubbable(sensitivity: 1,
                             value: Binding(get: { raw.geometry[keyPath: key] },
                                            set: { newValue in update { $0.cameraRaw.geometry[keyPath: key] = newValue } }), range: range)
-            CameraRawSlider(value: value, range: range, track: .plain, help: help,
+            CameraRawSlider(value: value, range: range, track: .plain, help: helpText,
                             onChange: { rawValue in update { $0.cameraRaw.geometry[keyPath: key] = rawValue.rounded() } },
                             onReset: { update { $0.cameraRaw.geometry[keyPath: key] = 0 } })
             TextField(titleText, value: Binding(get: { raw.geometry[keyPath: key] },
                                             set: { newValue in update { $0.cameraRaw.geometry[keyPath: key] = newValue } }),
                       format: .number.precision(.fractionLength(0)))
-                .frame(width: 56).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).help(help)
+                .frame(width: 56).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).help(helpText)
                 .arrowSteps(value: { raw.geometry[keyPath: key] }, change: { stepped in
                     update { $0.cameraRaw.geometry[keyPath: key] = min(range.upperBound, max(range.lowerBound, stepped.rounded())) }
                 })
@@ -127,19 +128,20 @@ struct CameraRawCalibrationControls: View {
     private func calibrationSlider(_ title: String, _ key: WritableKeyPath<CameraRawCalibrationSettings, Double>, help: String) -> some View {
         let value = raw.calibration[keyPath: key]
         let titleText = String(localized: String.LocalizationValue(title))
+        let helpText = String(localized: String.LocalizationValue(help))
         return HStack(spacing: 10) {
-            Text(verbatim: titleText).frame(minWidth: CameraRawControls.labelWidth, alignment: .leading).help(help)
+            Text(verbatim: titleText).frame(minWidth: CameraRawControls.labelWidth, alignment: .leading).help(helpText)
                 .scrubbable(sensitivity: 1,
                             value: Binding(get: { raw.calibration[keyPath: key] },
                                            set: { newValue in update { $0.cameraRaw.calibration[keyPath: key] = newValue } }),
                             range: CameraRawCalibrationSettings.toneRange)
-            CameraRawSlider(value: value, range: CameraRawCalibrationSettings.toneRange, track: .plain, help: help,
+            CameraRawSlider(value: value, range: CameraRawCalibrationSettings.toneRange, track: .plain, help: helpText,
                             onChange: { rawValue in update { $0.cameraRaw.calibration[keyPath: key] = rawValue.rounded() } },
                             onReset: { update { $0.cameraRaw.calibration[keyPath: key] = 0 } })
             TextField(titleText, value: Binding(get: { raw.calibration[keyPath: key] },
                                             set: { newValue in update { $0.cameraRaw.calibration[keyPath: key] = newValue } }),
                       format: .number.precision(.fractionLength(0)))
-                .frame(width: 56).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).help(help)
+                .frame(width: 56).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).help(helpText)
                 .arrowSteps(value: { raw.calibration[keyPath: key] }, change: { stepped in
                     let range = CameraRawCalibrationSettings.toneRange
                     update { $0.cameraRaw.calibration[keyPath: key] = min(range.upperBound, max(range.lowerBound, stepped.rounded())) }

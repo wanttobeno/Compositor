@@ -121,17 +121,18 @@ struct CameraRawCurveControls: View {
 
     private func slider(_ title: String, _ key: WritableKeyPath<CameraRawCurveSettings, Double>, _ range: ClosedRange<Double>, _ reset: Double, _ help: String) -> some View {
         let titleText = String(localized: String.LocalizationValue(title))
+        let helpText = String(localized: String.LocalizationValue(help))
         return HStack {
-            Text(verbatim: titleText).frame(width: 88, alignment: .leading).help(help)
+            Text(verbatim: titleText).frame(width: 88, alignment: .leading).help(helpText)
                 .scrubbable(sensitivity: 1,
                             value: Binding(get: { raw.curve[keyPath: key] },
                                            set: { value in update { $0.curve[keyPath: key] = value } }), range: range)
-            CameraRawSlider(value: raw.curve[keyPath: key], range: range, track: .plain, help: help,
+            CameraRawSlider(value: raw.curve[keyPath: key], range: range, track: .plain, help: helpText,
                             onChange: { value in update { $0.curve[keyPath: key] = value } },
                             onReset: { update { $0.curve[keyPath: key] = reset } })
             TextField(titleText, value: Binding(get: { raw.curve[keyPath: key] }, set: { value in update { $0.curve[keyPath: key] = value } }),
                       format: .number.precision(.fractionLength(0...0)))
-                .frame(width: 48).help(help)
+                .frame(width: 48).help(helpText)
                 .arrowSteps(value: { raw.curve[keyPath: key] }, change: { stepped in
                     update { $0.curve[keyPath: key] = min(range.upperBound, max(range.lowerBound, stepped.rounded())) }
                 })
@@ -233,7 +234,7 @@ struct CameraRawCurveControls: View {
         Button(action: action) { Label("Targeted Adjustment", systemImage: "scope") }
             .buttonStyle(.bordered)
             .tint(armed ? Color.accentColor : Color.secondary)
-            .help(help)
+            .help(String(localized: String.LocalizationValue(help)))
     }
 
     private func update(_ change: (inout CameraRawSettings) -> Void) {
@@ -307,9 +308,10 @@ struct CameraRawMixerControls: View {
     private func colorSlider(_ title: String, _ key: WritableKeyPath<CameraRawMixerSettings, [Double]>, _ help: String) -> some View {
         let index = min(7, edit?.cameraRawMixerSwatch ?? 0)
         let titleText = String(localized: String.LocalizationValue(title))
+        let helpText = String(localized: String.LocalizationValue(help))
         return HStack {
-            Text(verbatim: titleText).frame(width: 88, alignment: .leading).help(help)
-            CameraRawSlider(value: raw.mixer[keyPath: key][index], range: -100...100, track: familyTrack(index, key), help: help,
+            Text(verbatim: titleText).frame(width: 88, alignment: .leading).help(helpText)
+            CameraRawSlider(value: raw.mixer[keyPath: key][index], range: -100...100, track: familyTrack(index, key), help: helpText,
                             onChange: { value in update { $0.mixer[keyPath: key][index] = value } },
                             onReset: { update { $0.mixer[keyPath: key][index] = 0 } })
         }
@@ -407,9 +409,10 @@ struct CameraRawMixerControls: View {
                              range: ClosedRange<Double> = -100...100, reset: Double = 0, track: CameraRawSliderTrack = .plain) -> some View {
         let index = edit?.cameraRawPointIndex ?? 0
         let titleText = String(localized: String.LocalizationValue(title))
+        let helpText = String(localized: String.LocalizationValue(help))
         return HStack {
-            Text(verbatim: titleText).frame(width: 110, alignment: .leading).help(help)
-            CameraRawSlider(value: raw.mixer.points[index][keyPath: key], range: range, track: track, help: help,
+            Text(verbatim: titleText).frame(width: 110, alignment: .leading).help(helpText)
+            CameraRawSlider(value: raw.mixer.points[index][keyPath: key], range: range, track: track, help: helpText,
                             onChange: { value in updatePoint { $0[keyPath: key] = value } },
                             onReset: { updatePoint { $0[keyPath: key] = reset } })
         }
@@ -495,9 +498,10 @@ struct CameraRawGradingControls: View {
 
     private func slider(_ title: String, _ value: Double, _ range: ClosedRange<Double>, _ reset: Double, _ help: String, set: @escaping (Double) -> Void) -> some View {
         let titleText = String(localized: String.LocalizationValue(title))
+        let helpText = String(localized: String.LocalizationValue(help))
         return HStack {
-            Text(verbatim: titleText).frame(width: 78, alignment: .leading).help(help)
-            CameraRawSlider(value: value, range: range, track: .plain, help: help, onChange: set, onReset: { set(reset) })
+            Text(verbatim: titleText).frame(width: 78, alignment: .leading).help(helpText)
+            CameraRawSlider(value: value, range: range, track: .plain, help: helpText, onChange: set, onReset: { set(reset) })
         }
     }
 

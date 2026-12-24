@@ -77,7 +77,7 @@ struct ColorPaletteControls: View {
         .disabled(!session.canEditPalette && session.colorPicker == nil)
         .popover(isPresented: Binding(get: { choosingMaskBackground != nil }, set: { if !$0 { choosingMaskBackground = nil } })) {
             VStack(alignment: .leading, spacing: 12) {
-                Text(choosingMaskBackground == true ? "Mask background" : "Mask foreground").font(.headline)
+                Text(String(localized: choosingMaskBackground == true ? "Mask background" : "Mask foreground")).font(.headline)
                 HStack {
                     Button("Black · Hide") { chooseMask(.black) }
                     Button("White · Reveal") { chooseMask(.white) }
@@ -94,7 +94,7 @@ struct ColorPaletteControls: View {
         }
     }
     private func swatch(background: Bool) -> some View {
-        let label = background ? "Background color" : "Foreground color"
+        let label = String(localized: background ? "Background color" : "Foreground color")
         return Button {
             // With a picker open, the swatch is one more color to sample into it, as the canvas is.
             if session.colorPicker != nil { session.sampleSwatchIntoColorPicker(background: background); return }

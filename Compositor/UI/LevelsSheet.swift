@@ -157,7 +157,7 @@ struct LevelsSheet: View {
                                 $0.current = range
                             }
                         })
-                    .accessibilityLabel(names[index])
+                    .accessibilityLabel(String(localized: String.LocalizationValue(names[index])))
             }
         }.coordinateSpace(name: output ? "levelsOutput" : "levelsInput")
     }

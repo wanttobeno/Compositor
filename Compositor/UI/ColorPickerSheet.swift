@@ -159,7 +159,7 @@ struct ColorPickerSheet: View {
                 .focused($focusedChannel, equals: channel)
                 .onSubmit { finish(true) }
                 .arrowSteps(value: { Double(channelValue.wrappedValue) }, change: { state.setChannel(channel, to: Int($0.rounded())) })
-                .accessibilityLabel(accessibilityLabel)
+                .accessibilityLabel(String(localized: String.LocalizationValue(accessibilityLabel)))
         }
     }
 }
@@ -232,7 +232,7 @@ struct DialogColorSwatch: View {
             ColorSwatch(color: color.swiftUI)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(title)
+        .accessibilityLabel(String(localized: String.LocalizationValue(title)))
         .onChange(of: session.colorPicker?.color) { _, _ in
             if session.colorPicker?.target == .dialog(title: title) { session.previewDialogColor() }
         }

@@ -46,12 +46,13 @@ struct CameraRawDetailControls: View {
         let step = pow(10, Double(decimals))
         let value = raw.detail[keyPath: key]
         let titleText = String(localized: String.LocalizationValue(title))
+        let helpText = String(localized: String.LocalizationValue(help))
         return HStack(spacing: 10) {
-            Text(verbatim: titleText).frame(minWidth: CameraRawControls.labelWidth, alignment: .leading).help(help)
+            Text(verbatim: titleText).frame(minWidth: CameraRawControls.labelWidth, alignment: .leading).help(helpText)
                 .scrubbable(sensitivity: 1 / step,
                             value: Binding(get: { raw.detail[keyPath: key] },
                                            set: { assignDetail(key, $0, maskingPreview: false) }), range: range)
-            CameraRawSlider(value: value, range: range, track: .plain, help: help,
+            CameraRawSlider(value: value, range: range, track: .plain, help: helpText,
                             onChange: { rawValue in
                                 let stepped = (rawValue * step).rounded() / step
                                 assignDetail(key, stepped, maskingPreview: maskingPreview)
@@ -59,7 +60,7 @@ struct CameraRawDetailControls: View {
                             onReset: { assignDetail(key, reset, maskingPreview: false) })
             TextField(titleText, value: Binding(get: { raw.detail[keyPath: key] }, set: { assignDetail(key, $0, maskingPreview: false) }),
                       format: .number.precision(.fractionLength(0...decimals)))
-                .frame(width: 56).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).help(help)
+                .frame(width: 56).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).help(helpText)
                 .arrowSteps(ArrowStep.step(in: range), value: { raw.detail[keyPath: key] }, change: { stepped in
                     assignDetail(key, min(range.upperBound, max(range.lowerBound, (stepped * step).rounded() / step)), maskingPreview: false)
                 })
@@ -149,12 +150,13 @@ struct CameraRawOpticsControls: View {
                               reset: Double, help: String) -> some View {
         let value = raw.optics[keyPath: key]
         let titleText = String(localized: String.LocalizationValue(title))
+        let helpText = String(localized: String.LocalizationValue(help))
         return HStack(spacing: 10) {
-            Text(verbatim: titleText).frame(minWidth: CameraRawControls.labelWidth, alignment: .leading).help(help)
+            Text(verbatim: titleText).frame(minWidth: CameraRawControls.labelWidth, alignment: .leading).help(helpText)
                 .scrubbable(sensitivity: 1,
                             value: Binding(get: { raw.optics[keyPath: key] },
                                            set: { newValue in update { $0.cameraRaw.optics[keyPath: key] = newValue } }), range: range)
-            CameraRawSlider(value: value, range: range, track: .plain, help: help,
+            CameraRawSlider(value: value, range: range, track: .plain, help: helpText,
                             onChange: { rawValue in
                                 let stepped = range.lowerBound < 0 ? rawValue : rawValue.rounded()
                                 update { $0.cameraRaw.optics[keyPath: key] = stepped }
@@ -162,7 +164,7 @@ struct CameraRawOpticsControls: View {
                             onReset: { update { $0.cameraRaw.optics[keyPath: key] = reset } })
             TextField(titleText, value: Binding(get: { raw.optics[keyPath: key] }, set: { newValue in update { $0.cameraRaw.optics[keyPath: key] = newValue } }),
                       format: .number.precision(.fractionLength(0)))
-                .frame(width: 56).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).help(help)
+                .frame(width: 56).textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).help(helpText)
                 .arrowSteps(value: { raw.optics[keyPath: key] }, change: { stepped in
                     update { $0.cameraRaw.optics[keyPath: key] = min(range.upperBound, max(range.lowerBound, stepped.rounded())) }
                 })
@@ -172,8 +174,9 @@ struct CameraRawOpticsControls: View {
     private func hueRange(_ title: String, low: WritableKeyPath<CameraRawOpticsSettings, Double>,
                           high: WritableKeyPath<CameraRawOpticsSettings, Double>, help: String) -> some View {
         let titleText = String(localized: String.LocalizationValue(title))
+        let helpText = String(localized: String.LocalizationValue(help))
         return VStack(alignment: .leading, spacing: 4) {
-            Text(verbatim: titleText).font(.caption).foregroundStyle(.secondary).help(help)
+            Text(verbatim: titleText).font(.caption).foregroundStyle(.secondary).help(helpText)
             HStack(spacing: 8) {
                 Text("Low").font(.caption2).help("Start of the hue range, in degrees.")
                 CameraRawSlider(value: raw.optics[keyPath: low], range: CameraRawOpticsSettings.hueRange, track: .plain,
