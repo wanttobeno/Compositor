@@ -121,7 +121,8 @@ enum CommandPaletteMenu {
             for kind in FilterMenuSettings.layerFilters + FilterMenuSettings.otherFilters where hidden.contains(kind) {
                 let title = "Filter › \(kind.rawValue)…"
                 guard seen[title] == nil, !skipping.contains(kind.rawValue + "…") else { continue }
-                result.append(CommandPaletteEntry(id: title, shortcut: nil, isEnabled: session.canBeginFilter(kind)) {
+                result.append(CommandPaletteEntry(id: title, displayTitle: Self.path(["Filter", "\(kind.rawValue)…"]),
+                                                  shortcut: nil, isEnabled: session.canBeginFilter(kind)) {
                     [weak session] in session?.beginFilter(kind)
                 })
             }
@@ -131,7 +132,9 @@ enum CommandPaletteMenu {
                 guard let filter = kind.filterKind, hidden.contains(filter) else { continue }
                 let title = "Layer › New Adjustment Layer › \(kind.rawValue)…"
                 guard seen[title] == nil, !skipping.contains(kind.rawValue + "…") else { continue }
-                result.append(CommandPaletteEntry(id: title, shortcut: nil, isEnabled: session.canEditLayers) {
+                result.append(CommandPaletteEntry(id: title,
+                                                  displayTitle: Self.path(["Layer", "New Adjustment Layer", "\(kind.rawValue)…"]),
+                                                  shortcut: nil, isEnabled: session.canEditLayers) {
                     [weak session] in session?.addAdjustment(kind)
                 })
             }

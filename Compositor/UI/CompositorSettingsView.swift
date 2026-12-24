@@ -206,7 +206,7 @@ private struct FilterSettingsPage: View {
                 .accessibilityAddTraits(.isHeader)
             Divider().padding(.horizontal, 7).padding(.top, 11).padding(.bottom, 6)
             ForEach(filters, id: \.self) { kind in
-                FilterVisibilityRow(name: kind.rawValue, isVisible: Binding(get: { !settings.hidden.contains(kind) }, set: {
+                FilterVisibilityRow(name: kind.title, isVisible: Binding(get: { !settings.hidden.contains(kind) }, set: {
                     settings.setVisible($0, for: kind)
                 }))
             }

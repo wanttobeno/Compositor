@@ -381,7 +381,8 @@ extension EditorSession {
             showEffects(before, on: editing.layerID)
             if commit {
                 setEffects(edited, on: editing.layerID,
-                           name: (original.contains(editing.kind) ? "Edit " : "Add ") + editing.kind.rawValue)
+                           name: original.contains(editing.kind) ? String(localized: "Edit \(editing.kind.title)")
+                               : String(localized: "Add \(editing.kind.title)"))
             }
         }
         effectsEditing = nil
@@ -444,7 +445,7 @@ extension EditorSession {
         guard var effects = document?.layers.first(where: { $0.id == id })?.effects else { return }
         let enabled = effects.isEnabled(kind)
         effects.setEnabled(!enabled, for: kind)
-        setEffects(effects, on: id, name: (enabled ? "Hide " : "Show ") + kind.rawValue)
+        setEffects(effects, on: id, name: enabled ? String(localized: "Hide \(kind.title)") : String(localized: "Show \(kind.title)"))
     }
 
     @MainActor func removeSelectedEffect() {

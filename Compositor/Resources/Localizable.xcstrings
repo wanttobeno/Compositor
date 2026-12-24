@@ -323,6 +323,22 @@
         }
       }
     },
+    "%@ effect" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ effect"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@效果"
+          }
+        }
+      }
+    },
     "%@ is assigned to both %@ and %@." : {
       "comment" : "Two shortcuts that clash, named by their keys.",
       "localizations" : {
@@ -950,6 +966,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加"
+          }
+        }
+      }
+    },
+    "Add %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加%@"
           }
         }
       }
@@ -4195,6 +4227,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点按以选择；双击以编辑；Option-拖动以复制 "
+          }
+        }
+      }
+    },
+    "Click to select; double-click to edit; Option-drag to copy %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click to select; double-click to edit; Option-drag to copy %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按以选择；双击以编辑；Option-拖动以复制%@"
           }
         }
       }
@@ -14172,6 +14220,22 @@
         }
       }
     },
+    "Link mask: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link mask: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "链接蒙版：%@"
+          }
+        }
+      }
+    },
     "Link Layer Mask" : {
       "localizations" : {
         "en" : {
@@ -20814,6 +20878,22 @@
         }
       }
     },
+    "Select image: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select image: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择图像：%@"
+          }
+        }
+      }
+    },
     "Select layer mask; Option-click to view it alone; Shift-click to enable/disable; Cmd-click to select its black areas (Cmd-Shift adds, Cmd-Option subtracts)" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -20940,6 +21020,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择主体"
+          }
+        }
+      }
+    },
+    "Select text: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select text: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择文本：%@"
           }
         }
       }
@@ -24801,6 +24897,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消链接图层与蒙版，以便分别移动或变换"
+          }
+        }
+      }
+    },
+    "Unlink mask: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlink mask: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消链接蒙版：%@"
           }
         }
       }
