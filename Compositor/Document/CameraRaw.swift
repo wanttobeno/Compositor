@@ -5,7 +5,7 @@ import AppKit
 #if compiler(>=6.2)
 nonisolated
 #endif
-enum CameraRawWhiteBalance: String, CaseIterable, Sendable {
+enum CameraRawWhiteBalance: String, CaseIterable, Codable, Sendable {
     case custom = "Custom"
     case auto = "Auto"
 
@@ -22,7 +22,7 @@ enum CameraRawWhiteBalance: String, CaseIterable, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-enum CameraRawGlowStyle: String, CaseIterable, Sendable {
+enum CameraRawGlowStyle: String, CaseIterable, Codable, Sendable {
     case diffusion = "Diffusion"
     case bloom = "Bloom"
     case halation = "Halation"
@@ -49,7 +49,7 @@ enum CameraRawGlowStyle: String, CaseIterable, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-enum CameraRawVignetteStyle: String, CaseIterable, Sendable {
+enum CameraRawVignetteStyle: String, CaseIterable, Codable, Sendable {
     case highlightPriority = "Highlight Priority"
     case colorPriority = "Color Priority"
     case paintOverlay = "Paint Overlay"
@@ -87,7 +87,7 @@ enum CameraRawClipping: Int32, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-struct CameraRawSettings: Equatable, Sendable {
+struct CameraRawSettings: Codable, Equatable, Sendable {
     static let exposureRange: ClosedRange<Double> = -5...5
     static let toneRange: ClosedRange<Double> = -100...100
     static let unitRange: ClosedRange<Double> = 0...100

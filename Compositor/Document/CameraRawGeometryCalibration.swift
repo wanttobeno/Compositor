@@ -4,7 +4,7 @@ import CoreImage
 #if compiler(>=6.2)
 nonisolated
 #endif
-enum CameraRawUprightMode: String, CaseIterable, Sendable {
+enum CameraRawUprightMode: String, CaseIterable, Codable, Sendable {
     case off = "Off"
     case guided = "Guided"
 
@@ -20,7 +20,7 @@ enum CameraRawUprightMode: String, CaseIterable, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-enum CameraRawProjection: String, CaseIterable, Sendable {
+enum CameraRawProjection: String, CaseIterable, Codable, Sendable {
     case perspective = "Perspective"
     case rectilinear = "Rectilinear"
 
@@ -50,7 +50,7 @@ struct CameraRawGeometryGuide: Equatable, Sendable, Codable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-struct CameraRawGeometrySettings: Equatable, Sendable {
+struct CameraRawGeometrySettings: Codable, Equatable, Sendable {
     var upright: CameraRawUprightMode = .off
     var projection: CameraRawProjection = .perspective
     var vertical: Double = 0
@@ -203,7 +203,7 @@ struct CameraRawGeometrySettings: Equatable, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-enum CameraRawProcessVersion: String, CaseIterable, Sendable {
+enum CameraRawProcessVersion: String, CaseIterable, Codable, Sendable {
     case version1 = "Version 1"
     case version2 = "Version 2"
     case version3 = "Version 3"
@@ -255,7 +255,7 @@ enum CameraRawProcessVersion: String, CaseIterable, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-struct CameraRawCalibrationSettings: Equatable, Sendable {
+struct CameraRawCalibrationSettings: Codable, Equatable, Sendable {
     var process: CameraRawProcessVersion = .version6
     var shadowTint: Double = 0
     var redHue: Double = 0

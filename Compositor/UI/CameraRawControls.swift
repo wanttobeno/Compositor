@@ -13,6 +13,15 @@ struct CameraRawControls: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                CameraRawPresetMenu(session: session)
+                Spacer(minLength: 12)
+                // The color under the pointer; blank off the photo.
+                Text(readout ?? "")
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .fixedSize()
+            }
             histogram
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
@@ -54,15 +63,12 @@ struct CameraRawControls: View {
             .help(mode == .histogram
                   ? "Tones from black on the left to white on the right: blacks, shadows, midtones, highlights, whites. Control-click to show the vectorscope."
                   : "Hue around the wheel, saturation outward from the center. Control-click to show the histogram.")
-            Text(readout)
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
                 .help("Red, green, and blue of the pixel under the pointer.")
         }
     }
 
-    private var readout: String {
-        guard let value = session.filterEdit?.cameraRawReadout else { return "R —   G —   B —" }
+    private var readout: String? {
+        guard let value = session.filterEdit?.cameraRawReadout else { return nil }
         return "R \(value.red)   G \(value.green)   B \(value.blue)"
     }
 

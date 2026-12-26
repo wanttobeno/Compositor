@@ -89,7 +89,7 @@ struct CameraRawDrag {
 #if compiler(>=6.2)
 nonisolated
 #endif
-struct CameraRawCurveSettings: Equatable, Sendable {
+struct CameraRawCurveSettings: Codable, Equatable, Sendable {
     var shadows: Double = 0
     var darks: Double = 0
     var lights: Double = 0
@@ -231,7 +231,7 @@ struct CameraRawCurveSettings: Equatable, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-struct CameraRawMixerSettings: Equatable, Sendable {
+struct CameraRawMixerSettings: Codable, Equatable, Sendable {
     static let names = ["Reds", "Oranges", "Yellows", "Greens", "Aquas", "Blues", "Purples", "Magentas"]
     static let centers = [0.0, 30.0, 60.0, 120.0, 180.0, 240.0, 270.0, 300.0]
     var hue = Array(repeating: 0.0, count: 8)
@@ -279,7 +279,7 @@ struct CameraRawMixerSettings: Equatable, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-struct CameraRawPointColor: Equatable, Sendable {
+struct CameraRawPointColor: Codable, Equatable, Sendable {
     var hue: Double = 0
     var saturation: Double = 0
     var luminance: Double = 0
@@ -310,7 +310,7 @@ struct CameraRawPointColor: Equatable, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-struct CameraRawGradingSettings: Equatable, Sendable {
+struct CameraRawGradingSettings: Codable, Equatable, Sendable {
     var shadows = CameraRawGradeWheel()
     var midtones = CameraRawGradeWheel()
     var highlights = CameraRawGradeWheel()
@@ -342,7 +342,7 @@ struct CameraRawGradingSettings: Equatable, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-struct CameraRawGradeWheel: Equatable, Sendable {
+struct CameraRawGradeWheel: Codable, Equatable, Sendable {
     var hue: Double = 0
     var saturation: Double = 0
     var luminance: Double = 0

@@ -4,7 +4,7 @@ import AppKit
 #if compiler(>=6.2)
 nonisolated
 #endif
-struct CameraRawDetailSettings: Equatable, Sendable {
+struct CameraRawDetailSettings: Codable, Equatable, Sendable {
     var sharpenAmount: Double = 0
     var sharpenRadius: Double = 10
     var sharpenDetail: Double = 25
@@ -46,7 +46,7 @@ struct CameraRawDetailSettings: Equatable, Sendable {
 #if compiler(>=6.2)
 nonisolated
 #endif
-struct CameraRawOpticsSettings: Equatable, Sendable {
+struct CameraRawOpticsSettings: Codable, Equatable, Sendable {
     var removeChromaticAberration = false
     var enableLensProfile = false
     var profileDistortion: Double = 100
